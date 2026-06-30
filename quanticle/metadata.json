@@ -1,0 +1,6 @@
+{
+  "name": "Quanticle",
+  "description": "AI-powered science simulation generator and ecosystem research hub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

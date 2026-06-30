@@ -1,0 +1,6 @@
+{
+  "name": "Quanticle",
+  "description": "AI-powered insights for smarter research. Literary discovery, protocol generation, epidemiological simulation, and meta-analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

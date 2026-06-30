@@ -1,0 +1,23 @@
+{
+  "entities": {
+    "ResearchLog": {
+      "title": "ResearchLog",
+      "description": "A logged research task",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "prompt": { "type": "string" },
+        "result": { "type": "object" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["userId", "type", "prompt", "result", "createdAt"]
+    }
+  },
+  "firestore": {
+    "research_logs": {
+      "schema": { "$ref": "#/entities/ResearchLog" },
+      "description": "Logs of research tasks performed by users"
+    }
+  }
+}

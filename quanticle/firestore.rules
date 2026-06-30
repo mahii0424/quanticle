@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper Functions
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+
+    // Validation for ResearchLog
+    function isValidResearchLog(data) {
+      return data.keys().hasAll(['userId', 'type', 'prompt', 'result', 'createdAt']) &&
+        data.keys().size() == 5 &&
+        data.userId is string && data.userId.size() > 0 &&
+        data.userId == request.auth.uid &&
+        data.type is string && data.type.size() > 0 &&
+        data.prompt is string && data.prompt.size() > 0 &&
+        data.result is map &&
+        data.createdAt == request.time;
+    }
+
+    match /research_logs/{logId} {
+      // Users can read only their own logs
+      allow read: if isSignedIn() && existing().userId == request.auth.uid;
+      
+      // Users can list their own logs
+      // The client must query with where("userId", "==", auth.uid)
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+
+      // Users can create a log if it applies to themselves
+      allow create: if isSignedIn() && isValidId(logId) && isValidResearchLog(incoming());
+
+      // Let's assume research logs are immutable once created
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

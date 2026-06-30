@@ -1,0 +1,36 @@
+{
+  "name": "quanticle-mvp",
+  "version": "0.1.0",
+  "description": "AI-powered protocol generator for research",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "services/protocol-generator",
+    "services/protocol-executor",
+    "packages/types",
+    "packages/schemas"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "eslint . --ext .ts,.tsx",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
+    "db:push": "cd apps/web && drizzle-kit push:pg",
+    "db:studio": "cd apps/web && drizzle-kit studio",
+    "db:generate": "cd apps/web && drizzle-kit generate:pg",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "prettier": "^3.1.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

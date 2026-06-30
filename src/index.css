@@ -1,0 +1,464 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-color: #020B12;
+  --surface-color: #071420;
+  --surface-elevated-color: #0C1F30;
+  --border-color: #1A3347;
+  --primary-accent: #00C2A8;
+  --secondary-accent: #4A9EBF;
+  --brass-accent: #C8963E;
+  --text-primary: #E8F4F8;
+  --text-secondary: #7BA3B8;
+  --text-muted: #3D6478;
+}
+
+:root.light {
+  --bg-color: #FAFAF8;
+  --surface-color: #FFFFFF;
+  --surface-elevated-color: #F4F4F0;
+  --border-color: #D8D8D0;
+  --primary-accent: #006D5B;
+  --secondary-accent: #C8963E;
+  --brass-accent: #C8963E;
+  --text-primary: #1A1A18;
+  --text-secondary: #4A4A44;
+  --text-muted: #8A8A82;
+}
+
+/* Light mode specific element rules with high contrast overrides */
+html.light {
+  color-scheme: light;
+}
+
+html.light body {
+  background-color: #FAFAF8 !important;
+  color: #1A1A18 !important;
+}
+
+/* Overriding major container background colors to guarantee lightness & high contrast */
+html.light .bg-\[\#020B12\],
+html.light .bg-nt-bg {
+  background-color: #FAFAF8 !important;
+}
+
+html.light .bg-\[\#071420\],
+html.light .bg-nt-surface {
+  background-color: #FFFFFF !important;
+}
+
+html.light .bg-\[\#0C1F30\],
+html.light .bg-nt-elevated {
+  background-color: #F4F4F0 !important;
+}
+
+html.light .border-\[\#1A3347\],
+html.light .border-nt-border {
+  border-color: #D8D8D0 !important;
+}
+
+html.light .border-2.border-\[\#1A3347\] {
+  border-color: #D8D8D0 !important;
+}
+
+html.light .text-white,
+html.light .text-\[\#E8F4F8\],
+html.light .text-slate-100,
+html.light .text-nt-text {
+  color: #1A1A18 !important;
+}
+
+html.light .text-\[\#7BA3B8\],
+html.light .text-slate-400,
+html.light .text-nt-text-sec {
+  color: #4A4A44 !important;
+}
+
+html.light .text-\[\#3D6478\],
+html.light .text-slate-500,
+html.light .text-nt-text-muted {
+  color: #8A8A82 !important;
+}
+
+/* Sidebar structure overrides in light mode */
+html.light aside {
+  background-color: #FFFFFF !important;
+  border-right: 1px solid #D8D8D0 !important;
+}
+
+html.light aside .bg-nt-bg {
+  background-color: #F4F4F0 !important;
+  border-color: #D8D8D0 !important;
+}
+
+html.light aside .sweep-nav-item.bg-nt-bg {
+  background-color: #F4F4F0 !important;
+  border-left: 3px solid #006D5B !important;
+  color: #006D5B !important;
+}
+
+html.light aside .sweep-nav-item {
+  color: #4A4A44 !important;
+}
+
+html.light aside .sweep-nav-item:hover {
+  color: #1A1A18 !important;
+}
+
+/* Nav/Header and Inputs */
+html.light header {
+  background-color: rgba(250, 250, 248, 0.92) !important;
+}
+
+html.light input,
+html.light select,
+html.light textarea {
+  background-color: #FFFFFF !important;
+  border-color: #D8D8D0 !important;
+  color: #1A1A18 !important;
+}
+
+html.light input:focus,
+html.light select:focus,
+html.light textarea:focus {
+  border-color: #006D5B !important;
+}
+
+html.light .text-nt-primary,
+html.light .text-teal-400,
+html.light .text-\[\#00C2A8\] {
+  color: #006D5B !important;
+}
+
+html.light .bg-nt-primary,
+html.light .bg-teal-400,
+html.light .bg-\[\#00C2A8\] {
+  background-color: #006D5B !important;
+}
+
+html.light .text-nt-secondary,
+html.light .text-\[\#4A9EBF\],
+html.light .text-[#4A9EBF] {
+  color: #C8963E !important;
+}
+
+html.light .text-[#C8963E],
+html.light .text-\[\#C8963E\],
+html.light .text-nt-brass {
+  color: #C8963E !important;
+}
+
+html.light .bg-[#C8963E]\/20,
+html.light .bg-\[\#C8963E\]\/20 {
+  background-color: rgba(200, 150, 62, 0.15) !important;
+}
+
+html.light .border-\[\#C8963E\]\/30 {
+  border-color: rgba(200, 150, 62, 0.3) !important;
+}
+
+@theme {
+  --font-serif: "Source Serif 4", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-nt-bg: var(--bg-color);
+  --color-nt-surface: var(--surface-color);
+  --color-nt-elevated: var(--surface-elevated-color);
+  --color-nt-border: var(--border-color);
+  --color-nt-primary: var(--primary-accent);
+  --color-nt-secondary: var(--secondary-accent);
+  --color-nt-brass: var(--brass-accent);
+  --color-nt-text: var(--text-primary);
+  --color-nt-text-sec: var(--text-secondary);
+  --color-nt-text-muted: var(--text-muted);
+}
+
+/* Custom continuous fade effects and smooth layouts styling */
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Continuous background sonar glow */
+@keyframes sonar-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.sonar-ring {
+  animation: sonar-pulse 1.8s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+/* Circular reveal wipe simulation */
+.porthole-reveal-active {
+  animation: portholeReveal 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+@keyframes portholeReveal {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    clip-path: circle(150% at 50% 50%);
+  }
+}
+
+/* Data-light mode: disable heavy animations, particles, reduce fetches */
+html.data-light .animate-fade-in {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html.data-light .sonar-ring {
+  animation: none !important;
+}
+
+html.data-light .animate-pulse,
+html.data-light .animate-ping,
+html.data-light .animate-spin,
+html.data-light .animate-bounce {
+  animation: none !important;
+}
+
+html.data-light .sweep-nav-item::after {
+  display: none !important;
+}
+
+html.data-light .glow-card::before {
+  opacity: 0 !important;
+  display: none !important;
+}
+
+html.data-light .helix-bounce-idle {
+  animation: none !important;
+}
+
+/* Base style resets to enforce prompt constraints */
+*, *::before, *::after {
+  border-radius: 0px !important; /* Sharp corners everywhere - strict requirement */
+}
+
+/* Interactive sweeping line animation */
+.sweep-nav-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.sweep-nav-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 194, 168, 0.15), transparent);
+  transition: all 0.6s ease;
+}
+
+.sweep-nav-item:hover::after {
+  left: 100%;
+}
+
+/* Cursor glow card */
+.glow-card {
+  position: relative;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  transition: border-color 0.4s ease;
+}
+
+.glow-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(250px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(0, 194, 168, 0.12), transparent 80%);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+.glow-card:hover {
+  border-color: var(--primary-accent);
+}
+
+.glow-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Scroll reveal card entry */
+.scroll-reveal-card {
+  opacity: 0;
+  transform: translateY(40px);
+  filter: blur(4px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Publication-grade Markdown Body styling */
+.markdown-body {
+  font-family: var(--font-sans);
+  line-height: 1.7;
+}
+
+.markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+.markdown-body h1 { font-size: 1.75rem; border-b: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+.markdown-body h2 { font-size: 1.35rem; border-b: 1px solid var(--border-color); padding-bottom: 0.35rem; }
+.markdown-body h3 { font-size: 1.15rem; }
+.markdown-body h4 { font-size: 1rem; }
+
+.markdown-body p {
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+  font-family: var(--font-serif);
+  font-size: 0.875rem;
+}
+
+.markdown-body strong {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.markdown-body ul, .markdown-body ol {
+  margin-bottom: 1rem;
+  padding-left: 1.25rem;
+  color: var(--text-secondary);
+  font-family: var(--font-serif);
+  font-size: 0.875rem;
+}
+
+.markdown-body ul { list-style-type: disc; }
+.markdown-body ol { list-style-type: decimal; }
+
+.markdown-body li {
+  margin-bottom: 0.35rem;
+}
+
+.markdown-body blockquote {
+  border-left: 4px solid var(--primary-accent);
+  background-color: var(--surface-elevated-color);
+  padding: 0.75rem 1rem;
+  margin: 1.25rem 0;
+  font-style: italic;
+  font-family: var(--font-serif);
+  color: var(--text-secondary);
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+}
+
+.markdown-body th, .markdown-body td {
+  border: 1px solid var(--border-color);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.markdown-body th {
+  background-color: var(--surface-elevated-color);
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.markdown-body tr:nth-child(even) td {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+:root.light .markdown-body tr:nth-child(even) td {
+  background-color: rgba(216, 216, 208, 0.15);
+}
+
+.markdown-body code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  background-color: var(--surface-elevated-color);
+  padding: 0.125rem 0.25rem;
+  color: var(--primary-accent);
+}
+
+.markdown-body pre {
+  background-color: var(--surface-elevated-color);
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+.markdown-body pre code {
+  background-color: transparent;
+  padding: 0;
+  color: var(--text-primary);
+}
+
+/* ── Custom scrollbars — replaces the ugly black OS corner ── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1A3347 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #1A3347;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #00C2A8;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
