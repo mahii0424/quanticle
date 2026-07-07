@@ -124,11 +124,11 @@ export default function BioluminescentParticles() {
 
         // Draw bioluminescent particle with glowing aura
         const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 3);
-        const tealColor = `rgba(0, 194, 168, ${p.brightness * (p.depth === 1 ? 0.8 : p.depth === 2 ? 0.6 : 0.3)})`;
-        const blueColor = `rgba(74, 158, 191, ${p.brightness * (p.depth === 1 ? 0.6 : p.depth === 2 ? 0.4 : 0.2)})`;
+        const tealColor = `rgba(139, 92, 246, ${p.brightness * (p.depth === 1 ? 0.8 : p.depth === 2 ? 0.6 : 0.3)})`;
+        const blueColor = `rgba(196, 181, 253, ${p.brightness * (p.depth === 1 ? 0.6 : p.depth === 2 ? 0.4 : 0.2)})`;
         
         gradient.addColorStop(0, p.depth === 1 ? tealColor : blueColor);
-        gradient.addColorStop(0.3, p.depth === 1 ? `rgba(0, 194, 168, ${p.brightness * 0.3})` : `rgba(74, 158, 191, ${p.brightness * 0.2})`);
+        gradient.addColorStop(0.3, p.depth === 1 ? `rgba(139, 92, 246, ${p.brightness * 0.3})` : `rgba(196, 181, 253, ${p.brightness * 0.2})`);
         gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
 
         ctx.fillStyle = gradient;
@@ -137,7 +137,7 @@ export default function BioluminescentParticles() {
         ctx.fill();
 
         // Draw core particle
-        ctx.fillStyle = p.depth === 1 ? `rgba(232, 244, 248, ${p.brightness})` : `rgba(0, 194, 168, ${p.brightness * 0.9})`;
+        ctx.fillStyle = p.depth === 1 ? `rgba(196, 181, 253, ${p.brightness})` : `rgba(139, 92, 246, ${p.brightness * 0.9})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();

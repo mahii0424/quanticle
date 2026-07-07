@@ -199,20 +199,20 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
             });
             return (
               <div
-                className="text-center py-4 px-2 bg-[#020B12] rounded overflow-x-auto"
+                className="text-center py-4 px-2 bg-[#0a080f] rounded overflow-x-auto"
                 dangerouslySetInnerHTML={{ __html: html }}
               />
             );
           } catch {
             return (
-              <div className="text-center py-4 text-[#00C2A8] font-mono text-sm bg-[#020B12] rounded">
+              <div className="text-center py-4 text-[#8b5cf6] font-mono text-base bg-[#0a080f] rounded">
                 {step.visual_content}
               </div>
             );
           }
         }
         return (
-          <div className="text-center py-4 text-[#00C2A8] font-mono text-sm bg-[#020B12] rounded">
+          <div className="text-center py-4 text-[#8b5cf6] font-mono text-base bg-[#0a080f] rounded">
             {step.visual_content}
           </div>
         );
@@ -220,7 +220,7 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
       case "svg":
         return (
           <div
-            className="bg-[#0A1628] border border-[#1A3347] p-2 rounded flex justify-center"
+            className="bg-[#0A1628] border border-[#322154] p-2 rounded flex justify-center"
             dangerouslySetInnerHTML={{ __html: step.visual_content }}
           />
         );
@@ -230,35 +230,35 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
           const chartConfig = JSON.parse(step.visual_content);
           if (chartConfig.type === "bar" || chartConfig.type === "bar") {
             return (
-              <div className="h-[220px] bg-[#020B12] p-2 rounded">
+              <div className="h-[220px] bg-[#0a080f] p-2 rounded">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartConfig.data} margin={{ top: 5, right: 5, left: -15, bottom: 5 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1A3347" />
-                    <XAxis dataKey={chartConfig.xKey} stroke="#7BA3B8" fontSize={9} />
-                    <YAxis stroke="#7BA3B8" fontSize={9} />
-                    <Tooltip contentStyle={{ backgroundColor: "#020B12", borderColor: "#1A3347" }} />
-                    <Bar dataKey={chartConfig.yKey} fill="#00C2A8" radius={[2, 2, 0, 0]} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#322154" />
+                    <XAxis dataKey={chartConfig.xKey} stroke="#8b5cf6" fontSize={9} />
+                    <YAxis stroke="#8b5cf6" fontSize={9} />
+                    <Tooltip contentStyle={{ backgroundColor: "#0a080f", borderColor: "#322154" }} />
+                    <Bar dataKey={chartConfig.yKey} fill="#8b5cf6" radius={[2, 2, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             );
           }
           return (
-            <div className="h-[220px] bg-[#020B12] p-2 rounded">
+            <div className="h-[220px] bg-[#0a080f] p-2 rounded">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartConfig.data} margin={{ top: 5, right: 5, left: -15, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1A3347" />
-                  <XAxis dataKey={chartConfig.xKey} stroke="#7BA3B8" fontSize={9} />
-                  <YAxis stroke="#7BA3B8" fontSize={9} />
-                  <Tooltip contentStyle={{ backgroundColor: "#020B12", borderColor: "#1A3347" }} />
-                  <Line type="monotone" dataKey={chartConfig.yKey} stroke="#00C2A8" strokeWidth={2} dot={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#322154" />
+                  <XAxis dataKey={chartConfig.xKey} stroke="#8b5cf6" fontSize={9} />
+                  <YAxis stroke="#8b5cf6" fontSize={9} />
+                  <Tooltip contentStyle={{ backgroundColor: "#0a080f", borderColor: "#322154" }} />
+                  <Line type="monotone" dataKey={chartConfig.yKey} stroke="#8b5cf6" strokeWidth={2} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
           );
         } catch {
           return (
-            <div className="text-center py-4 text-[#7BA3B8] text-sm bg-[#020B12] rounded">
+            <div className="text-center py-4 text-[#8b5cf6] text-base bg-[#0a080f] rounded">
               [Chart data: {step.visual_content?.substring(0, 100)}]
             </div>
           );
@@ -269,20 +269,20 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
           const tableData = JSON.parse(step.visual_content);
           if (tableData.headers && tableData.rows) {
             return (
-              <div className="overflow-x-auto bg-[#020B12] rounded border border-[#1A3347]">
-                <table className="w-full text-xs font-mono">
+              <div className="overflow-x-auto bg-[#0a080f] rounded border border-[#322154]">
+                <table className="w-full text-sm font-mono">
                   <thead>
-                    <tr className="bg-[#00C2A8]">
+                    <tr className="bg-[#8b5cf6]">
                       {tableData.headers.map((h: string, i: number) => (
                         <th key={i} className="py-2 px-3 text-[#0A1628] font-bold text-left">{h}</th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1A3347]/40">
+                  <tbody className="divide-y divide-[#322154]/40">
                     {tableData.rows.map((row: string[], ri: number) => (
                       <tr key={ri} className="hover:bg-[#0A1628]/50">
                         {row.map((cell: string, ci: number) => (
-                          <td key={ci} className="py-1.5 px-3 text-[#E8F4F8]">{cell}</td>
+                          <td key={ci} className="py-1.5 px-3 text-[#c4b5fd]">{cell}</td>
                         ))}
                       </tr>
                     ))}
@@ -293,13 +293,13 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
           }
         } catch {}
         return (
-          <div className="overflow-x-auto bg-[#020B12] rounded border border-[#1A3347]">
-            <table className="w-full text-xs font-mono">
+          <div className="overflow-x-auto bg-[#0a080f] rounded border border-[#322154]">
+            <table className="w-full text-sm font-mono">
               <tbody>
                 {step.visual_content.split("\n").map((row, idx) => (
-                  <tr key={idx} className="border-b border-[#1A3347]">
+                  <tr key={idx} className="border-b border-[#322154]">
                     {row.split("|").map((cell, cellIdx) => (
-                      <td key={cellIdx} className="py-2 px-3 text-[#E8F4F8]">{cell.trim()}</td>
+                      <td key={cellIdx} className="py-2 px-3 text-[#c4b5fd]">{cell.trim()}</td>
                     ))}
                   </tr>
                 ))}
@@ -315,23 +315,23 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
 
   if (!lesson) {
     return (
-      <div className="bg-[#071420] border-2 border-[#1A3347] p-6 space-y-4 animate-fade-in">
+      <div className="bg-[#1f1634] border-2 border-[#322154] p-6 space-y-4 animate-fade-in">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-[#00C2A8]" />
-            <h3 className="text-lg font-bold text-white">Learn This Mode</h3>
+            <BookOpen className="w-5 h-5 text-[#8b5cf6]" />
+            <h3 className="text-xl font-bold text-white">Learn This Mode</h3>
           </div>
-          <button onClick={onDismiss} className="text-[#7BA3B8] hover:text-white text-sm cursor-pointer">
+          <button onClick={onDismiss} className="text-[#8b5cf6] hover:text-white text-base cursor-pointer">
             Close
           </button>
         </div>
 
-        <p className="text-[#7BA3B8] text-sm">
+        <p className="text-[#8b5cf6] text-base">
           Generate a personalized, step-by-step lesson to master this tool. Includes comprehension checks and interactive visualizations.
         </p>
 
         {error && (
-          <div className="bg-red-900/20 border border-red-500/30 p-3 text-red-400 text-sm">
+          <div className="bg-red-900/20 border border-red-500/30 p-3 text-red-400 text-base">
             {error}
           </div>
         )}
@@ -339,7 +339,7 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
         <button
           onClick={generateLesson}
           disabled={loading}
-          className="w-full bg-[#00C2A8] text-slate-950 font-bold py-3 px-4 hover:bg-[#00C2A8]/90 transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+          className="w-full bg-[#8b5cf6] text-slate-950 font-bold py-3 px-4 hover:bg-[#8b5cf6]/90 transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
         >
           {loading ? (
             <>
@@ -361,25 +361,25 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
   const progress = ((lesson.current_step + 1) / lesson.steps.length) * 100;
 
   return (
-    <div className="bg-[#071420] border-2 border-[#1A3347] p-6 space-y-6 animate-fade-in">
+    <div className="bg-[#1f1634] border-2 border-[#322154] p-6 space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-[#1A3347] pb-4">
+      <div className="flex items-center justify-between border-b border-[#322154] pb-4">
         <div className="flex items-center gap-2">
-          <BookOpen className="w-5 h-5 text-[#00C2A8]" />
+          <BookOpen className="w-5 h-5 text-[#8b5cf6]" />
           <div>
-            <h3 className="text-lg font-bold text-white">{lesson.title}</h3>
-            <p className="text-[#7BA3B8] text-xs">Step {lesson.current_step + 1} of {lesson.steps.length}</p>
+            <h3 className="text-xl font-bold text-white">{lesson.title}</h3>
+            <p className="text-[#8b5cf6] text-sm">Step {lesson.current_step + 1} of {lesson.steps.length}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={handleResetLesson}
-            className="text-[#7BA3B8] hover:text-white text-sm flex items-center gap-1 cursor-pointer"
+            className="text-[#8b5cf6] hover:text-white text-base flex items-center gap-1 cursor-pointer"
           >
             <RotateCcw className="w-3 h-3" />
             Reset
           </button>
-          <button onClick={onDismiss} className="text-[#7BA3B8] hover:text-white text-sm cursor-pointer">
+          <button onClick={onDismiss} className="text-[#8b5cf6] hover:text-white text-base cursor-pointer">
             Close
           </button>
         </div>
@@ -406,18 +406,18 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
                 }}
                 disabled={isFuture}
                 title={step.title}
-                className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold font-mono transition-all cursor-pointer ${
+                className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold font-mono transition-all cursor-pointer ${
                   isCurrent
-                    ? "bg-[#00C2A8]/20 border-2 border-[#00C2A8] text-[#00C2A8] shadow-[0_0_12px_rgba(0,194,168,0.4)]"
+                    ? "bg-[#8b5cf6]/20 border-2 border-[#8b5cf6] text-[#8b5cf6] shadow-[0_0_12px_rgba(0,194,168,0.4)]"
                     : isCompleted
-                      ? "bg-[#00C2A8] text-slate-950 border-2 border-[#00C2A8]"
-                      : "bg-[#1A3347] text-[#7BA3B8] border-2 border-[#1A3347] cursor-not-allowed"
+                      ? "bg-[#8b5cf6] text-slate-950 border-2 border-[#8b5cf6]"
+                      : "bg-[#322154] text-[#8b5cf6] border-2 border-[#322154] cursor-not-allowed"
                 }`}
               >
                 {isCompleted ? <CheckCircle className="w-4 h-4" /> : idx + 1}
               </button>
               {idx < lesson.steps.length - 1 && (
-                <div className={`h-0.5 w-6 ${idx < lesson.current_step ? "bg-[#00C2A8]" : "bg-[#1A3347]"}`} />
+                <div className={`h-0.5 w-6 ${idx < lesson.current_step ? "bg-[#8b5cf6]" : "bg-[#322154]"}`} />
               )}
             </div>
           );
@@ -425,9 +425,9 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
       </div>
 
       {/* Progress Bar */}
-      <div className="w-full bg-[#1A3347] h-2 overflow-hidden">
+      <div className="w-full bg-[#322154] h-2 overflow-hidden">
         <div
-          className="bg-[#00C2A8] h-full transition-all duration-500 ease-out"
+          className="bg-[#8b5cf6] h-full transition-all duration-500 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -438,7 +438,7 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
           <CheckCircle className="w-6 h-6 text-green-400" />
           <div>
             <p className="text-green-400 font-bold">Lesson Complete!</p>
-            <p className="text-green-300/70 text-sm">You've mastered this tool.</p>
+            <p className="text-green-300/70 text-base">You've mastered this tool.</p>
           </div>
         </div>
       )}
@@ -449,27 +449,27 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
         key={lesson.current_step}
         className="space-y-4 animate-[slideUp_0.3s_ease-out]"
       >
-        <h4 className="text-xl font-bold text-white">{currentStep.title}</h4>
+        <h4 className="text-2xl font-bold text-white">{currentStep.title}</h4>
 
-        <div className="text-[#E8F4F8] text-sm leading-relaxed">
+        <div className="text-[#c4b5fd] text-base leading-relaxed">
           <MarkdownRenderer>{currentStep.content}</MarkdownRenderer>
         </div>
 
         {/* Visual Content */}
         {currentStep.visual_content && (
-          <div className="bg-[#0A1628] border border-[#1A3347] p-3 rounded">
+          <div className="bg-[#0A1628] border border-[#322154] p-3 rounded">
             {renderVisualContent(currentStep)}
           </div>
         )}
 
         {/* Helix Comment */}
         {currentStep.helix_comment && (
-          <div className="flex items-start gap-3 p-3 border border-[#00C2A8]/30 bg-[#00C2A8]/5 rounded-lg">
-            <div className="w-8 h-8 rounded-full bg-[#00C2A8]/20 flex items-center justify-center shrink-0">
-              <Atom className="w-4 h-4 text-[#00C2A8]" />
+          <div className="flex items-start gap-3 p-3 border border-[#8b5cf6]/30 bg-[#8b5cf6]/5 rounded-lg">
+            <div className="w-8 h-8 rounded-full bg-[#8b5cf6]/20 flex items-center justify-center shrink-0">
+              <Atom className="w-4 h-4 text-[#8b5cf6]" />
             </div>
             <div className="flex-1">
-              <p className="text-[#00C2A8] text-xs italic leading-relaxed">
+              <p className="text-[#8b5cf6] text-sm italic leading-relaxed">
                 "{currentStep.helix_comment}"
               </p>
             </div>
@@ -478,13 +478,13 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
 
         {/* Comprehension Check */}
         {currentStep.comprehension_check && (
-          <div className="bg-[#0A1628] border border-[#1A3347] p-4 space-y-3 rounded">
+          <div className="bg-[#0A1628] border border-[#322154] p-4 space-y-3 rounded">
             <div className="flex items-center gap-2">
-              <HelpCircle className="w-4 h-4 text-[#C8963E]" />
-              <p className="text-white font-bold text-sm">Check your understanding</p>
+              <HelpCircle className="w-4 h-4 text-[#a3e635]" />
+              <p className="text-white font-bold text-base">Check your understanding</p>
             </div>
 
-            <p className="text-[#E8F4F8] text-sm">{currentStep.comprehension_check.question}</p>
+            <p className="text-[#c4b5fd] text-base">{currentStep.comprehension_check.question}</p>
 
             <div className="space-y-2">
               {currentStep.comprehension_check.options.map((option, idx) => {
@@ -492,13 +492,13 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
                 const isCorrectAnswer = idx === currentStep.comprehension_check.correct_answer;
                 const showState = showExplanation;
 
-                let cardStyle = "bg-[#020B12] border-[#1A3347] text-[#E8F4F8]";
+                let cardStyle = "bg-[#0a080f] border-[#322154] text-[#c4b5fd]";
                 if (showState && isCorrectAnswer) {
                   cardStyle = "bg-green-900/30 border-green-500 text-green-400";
                 } else if (showState && isSelected && !isCorrectAnswer) {
                   cardStyle = "bg-red-900/30 border-red-500 text-red-400";
                 } else if (isSelected && !showState) {
-                  cardStyle = "bg-[#00C2A8]/10 border-[#00C2A8] text-[#00C2A8]";
+                  cardStyle = "bg-[#8b5cf6]/10 border-[#8b5cf6] text-[#8b5cf6]";
                 }
 
                 return (
@@ -506,21 +506,21 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
                     key={idx}
                     onClick={() => handleAnswerSelect(idx)}
                     disabled={showExplanation}
-                    className={`w-full text-left p-4 border rounded-lg text-sm transition-all duration-200 cursor-pointer ${
+                    className={`w-full text-left p-4 border rounded-lg text-base transition-all duration-200 cursor-pointer ${
                       showState && isCorrectAnswer
                         ? "animate-[correctFlash_0.4s_ease-out]"
                         : showState && isSelected && !isCorrectAnswer
                           ? "animate-[wrongFlash_0.4s_ease-out]"
-                          : "hover:border-[#00C2A8]/50"
+                          : "hover:border-[#8b5cf6]/50"
                     } ${cardStyle} ${showExplanation ? "cursor-default" : ""}`}
                   >
                     <div className="flex items-start gap-3">
-                      <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                      <span className={`w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${
                         showState && isCorrectAnswer
                           ? "bg-green-500 text-white"
                           : showState && isSelected && !isCorrectAnswer
                             ? "bg-red-500 text-white"
-                            : "bg-[#1A3347] text-[#7BA3B8]"
+                            : "bg-[#322154] text-[#8b5cf6]"
                       }`}>
                         {String.fromCharCode(65 + idx)}
                       </span>
@@ -538,7 +538,7 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
             </div>
 
             {showExplanation && (
-              <div className={`p-4 rounded-lg text-sm transition-all duration-300 ${
+              <div className={`p-4 rounded-lg text-base transition-all duration-300 ${
                 isCorrect ? "bg-green-900/20" : "bg-red-900/20"
               }`}>
                 <div className="flex items-center gap-2 mb-2">
@@ -546,7 +546,7 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
                     <>
                       <CheckCircle className="w-5 h-5 text-green-400" />
                       <span className="font-bold text-green-400">
-                        {["Exactly right! 🎯", "You got it! 🎯", "Perfect! 🎯"][Math.floor(Math.random() * 3)]}
+                        {["Exactly right! ", "You got it! ", "Perfect! "][Math.floor(Math.random() * 3)]}
                       </span>
                     </>
                   ) : (
@@ -566,11 +566,11 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
       </div>
 
       {/* Navigation */}
-      <div className="flex items-center justify-between pt-4 border-t border-[#1A3347]">
+      <div className="flex items-center justify-between pt-4 border-t border-[#322154]">
         <button
           onClick={handlePreviousStep}
           disabled={lesson.current_step === 0}
-          className="flex items-center gap-2 px-4 py-2 bg-[#020B12] border border-[#1A3347] text-[#7BA3B8] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
+          className="flex items-center gap-2 px-4 py-2 bg-[#0a080f] border border-[#322154] text-[#8b5cf6] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
           Previous
@@ -579,14 +579,14 @@ export default function LearnThis({ toolName, toolSystemPrompt, onDismiss }: Lea
         <button
           onClick={handleNextStep}
           disabled={currentStep.comprehension_check && !showExplanation}
-          className={`flex items-center gap-2 px-6 py-2 bg-[#00C2A8] text-slate-950 font-bold hover:bg-[#00C2A8]/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-6 py-2 bg-[#8b5cf6] text-slate-950 font-bold hover:bg-[#8b5cf6]/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer ${
             !currentStep.comprehension_check || showExplanation ? "animate-pulse" : ""
           }`}
         >
           {lesson.completed
             ? "Review Lesson"
             : lesson.current_step === lesson.steps.length - 1
-              ? "Complete ✓"
+              ? "Complete "
               : "Next step →"}
           <ChevronRight className="w-4 h-4" />
         </button>

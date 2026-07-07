@@ -38,7 +38,7 @@ export default function StreamText({ text, speed = 10, onComplete, markdown = fa
   }
 
   return (
-    <span className="font-mono text-xs whitespace-pre-wrap leading-relaxed inline-block text-nt-text">
+    <span className="font-mono text-sm whitespace-pre-wrap leading-relaxed inline-block text-nt-text">
       {displayedText}
     </span>
   );

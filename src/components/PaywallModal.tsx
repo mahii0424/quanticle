@@ -40,10 +40,10 @@ export default function PaywallModal({ isOpen, onClose, onUpgradeSuccess }: Payw
 
   return (
     <div id="paywall-modal-container" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
-      <div id="paywall-modal" className="relative w-full max-w-lg overflow-hidden bg-slate-900 border border-teal-500/30 rounded-2xl shadow-2xl shadow-teal-500/10">
+      <div id="paywall-modal" className="relative w-full max-w-lg overflow-hidden bg-slate-900 border border-[#8b5cf6]/30 rounded-2xl shadow-2xl shadow-[#8b5cf6]/10">
         
         {/* Decorative Top Accent Line */}
-        <div id="paywall-accent" className="h-1.5 w-full bg-gradient-to-r from-teal-500 to-emerald-500" />
+        <div id="paywall-accent" className="h-1.5 w-full bg-gradient-to-r from-[#8b5cf6] to-emerald-500" />
 
         {/* Close Button */}
         <button
@@ -56,15 +56,15 @@ export default function PaywallModal({ isOpen, onClose, onUpgradeSuccess }: Payw
 
         <div className="p-6 md:p-8">
           {/* Header Icon */}
-          <div className="inline-flex p-3 bg-teal-500/10 border border-teal-500/20 text-teal-400 rounded-xl mb-4">
+          <div className="inline-flex p-3 bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#8b5cf6] rounded-xl mb-4">
             <Sparkles className="w-6 h-6 animate-pulse" />
           </div>
 
           {/* Title & Body */}
-          <h3 id="paywall-title" className="text-2xl font-semibold text-slate-100 tracking-tight mb-2">
+          <h3 id="paywall-title" className="text-3xl font-semibold text-slate-100 tracking-tight mb-2">
             Deepen your literature search
           </h3>
-          <p id="paywall-body" className="text-slate-300 text-sm leading-relaxed mb-6">
+          <p id="paywall-body" className="text-slate-300 text-base leading-relaxed mb-6">
             You've reached the limit of the Private tier. Formulating
             a truly novel, publication-ready research question requires deeper exploration.
           </p>
@@ -72,26 +72,26 @@ export default function PaywallModal({ isOpen, onClose, onUpgradeSuccess }: Payw
           {/* Plan Subheading */}
           <div className="bg-slate-950/50 border border-slate-800/60 rounded-xl p-4 mb-6">
             <div className="flex items-center gap-2 mb-2">
-              <span className="px-2 py-0.5 text-[10px] font-bold text-teal-300 bg-teal-500/10 border border-teal-500/20 rounded-full uppercase tracking-wider">
+              <span className="px-2 py-0.5 text-[13px] font-bold text-[#c4b5fd] bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 rounded-full tracking-wider">
                 Recommended
               </span>
-              <h4 id="paywall-subheading" className="text-base font-semibold text-teal-400">
+              <h4 id="paywall-subheading" className="text-lg font-semibold text-[#8b5cf6]">
                 Upgrade to the Personal Tier ($10/month)
               </h4>
             </div>
 
             {/* Bullet List */}
-            <ul className="space-y-3 mt-3 text-slate-300 text-sm">
+            <ul className="space-y-3 mt-3 text-slate-300 text-base">
               <li className="flex items-start gap-2.5">
-                <Flame className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
+                <Flame className="w-4 h-4 text-[#8b5cf6] mt-0.5 flex-shrink-0" />
                 <span>Unlock unlimited AI-powered literature searches, protocol generation, and simulations.</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <FileSpreadsheet className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
+                <FileSpreadsheet className="w-4 h-4 text-[#8b5cf6] mt-0.5 flex-shrink-0" />
                 <span>Instantly analyze large PDF batches with the AI Summarization Matrix.</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Download className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
+                <Download className="w-4 h-4 text-[#8b5cf6] mt-0.5 flex-shrink-0" />
                 <span>Export publication-ready manuscripts with one click (LaTeX and Word templates).</span>
               </li>
             </ul>
@@ -103,7 +103,7 @@ export default function PaywallModal({ isOpen, onClose, onUpgradeSuccess }: Payw
               id="paywall-btn-monthly"
               disabled={loading !== null}
               onClick={() => handleCheckout("price_1_monthly_personal", "personal")}
-              className="relative w-full py-3 px-4 font-medium text-slate-950 bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 rounded-xl shadow-lg shadow-teal-500/20 active:translate-y-px transition-all duration-150 cursor-pointer disabled:opacity-50 text-center flex items-center justify-center gap-2"
+              className="relative w-full py-3 px-4 font-medium text-slate-950 bg-gradient-to-r from-[#8b5cf6] to-emerald-400 hover:from-[#c4b5fd] hover:to-emerald-300 rounded-xl shadow-lg shadow-[#8b5cf6]/20 active:translate-y-px transition-all duration-150 cursor-pointer disabled:opacity-50 text-center flex items-center justify-center gap-2"
             >
               {loading === "price_1_monthly_personal" ? (
                 <div className="w-5 h-5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
@@ -127,7 +127,7 @@ export default function PaywallModal({ isOpen, onClose, onUpgradeSuccess }: Payw
           </div>
 
           <div className="mt-4 text-center">
-            <span className="text-[11px] text-slate-500 flex items-center justify-center gap-1.5">
+            <span className="text-[14px] text-slate-500 flex items-center justify-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" /> Direct integration with Stripe Sandboxed API keys. Cancel anytime.
             </span>
           </div>

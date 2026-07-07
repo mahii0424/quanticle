@@ -321,28 +321,28 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
       />
       
       {/* Title */}
-      <div className="p-6 bg-[#071420] border-2 border-[#1A3347]">
-        <h2 className="text-xl font-bold text-white flex items-center gap-2">
+      <div className="p-6 bg-[#1f1634] border-2 border-[#322154]">
+        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
           <TrendingUp className="w-5 h-5 text-nt-primary" />
           Combine Data Across Multiple Studies
         </h2>
-        <p className="text-[#7BA3B8] text-xs mt-1">
+        <p className="text-[#8b5cf6] text-sm mt-1">
           Input individual study estimates to execute random-effects pooling models and generate an interactive study comparison chart (forest plot).
         </p>
       </div>
 
       {/* LEARN THIS MODE TOGGLE */}
-      <div className="flex items-center justify-between bg-[#071420] border-2 border-[#1A3347] p-4">
+      <div className="flex items-center justify-between bg-[#1f1634] border-2 border-[#322154] p-4">
         <div className="flex items-center gap-2">
-          <GraduationCap className="w-4 h-4 text-[#00C2A8]" />
-          <span className="text-sm font-bold text-white">Learn This Mode</span>
+          <GraduationCap className="w-4 h-4 text-[#8b5cf6]" />
+          <span className="text-base font-bold text-white">Learn This Mode</span>
         </div>
         <button
           onClick={() => setLearnThisMode(!learnThisMode)}
-          className={`px-3 py-1.5 text-xs font-mono font-bold uppercase transition-all ${
+          className={`px-3 py-1.5 text-sm font-mono font-bold transition-all ${
             learnThisMode 
-              ? "bg-[#00C2A8] text-slate-950" 
-              : "bg-[#020B12] text-[#7BA3B8] hover:text-white border border-[#1A3347]"
+              ? "bg-[#8b5cf6] text-slate-950" 
+              : "bg-[#0a080f] text-[#8b5cf6] hover:text-white border border-[#322154]"
           }`}
         >
           {learnThisMode ? "Active" : "Enable"}
@@ -360,13 +360,13 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
 
       {/* STEP INDICATOR (ON) */}
       {guidedMode && (
-        <div className="bg-[#071420] border-2 border-[#1A3347] p-5">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1A3347] pb-4">
+        <div className="bg-[#1f1634] border-2 border-[#322154] p-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#322154] pb-4">
             <div className="space-y-1">
-              <span className="text-[9px] font-mono font-black text-nt-primary uppercase tracking-widest">
+              <span className="text-[12px] font-mono font-black text-nt-primary tracking-widest">
                 Meta-Analysis Wizard · STEP {step} OF 3
               </span>
-              <h3 className="text-sm font-bold text-white uppercase font-display">
+              <h3 className="text-base font-bold text-white font-display">
                 {step === 1 && "Populate Study Datasets"}
                 {step === 2 && "Execute Pooling Calculations"}
                 {step === 3 && "Analyze Sensitivity & Compile AI Report"}
@@ -377,14 +377,14 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
               <button
                 disabled={step === 1}
                 onClick={() => setStep(step - 1)}
-                className="p-1 px-3 bg-[#0C1F30] border border-[#1A3347] hover:border-nt-primary text-xs font-mono font-bold uppercase transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                className="p-1 px-3 bg-[#322154] border border-[#322154] hover:border-nt-primary text-sm font-mono font-bold transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40"
               >
                 <ChevronLeft className="w-3.5 h-3.5" /> Prev
               </button>
               <button
                 disabled={step === 3}
                 onClick={() => setStep(step + 1)}
-                className="p-1 px-3 bg-nt-primary text-slate-950 hover:bg-nt-primary/95 text-xs font-mono font-bold uppercase transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                className="p-1 px-3 bg-nt-primary text-slate-950 hover:bg-nt-primary/95 text-sm font-mono font-bold transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40"
               >
                 Next <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -404,12 +404,12 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                 <button
                   key={idx}
                   onClick={() => setStep(idx)}
-                  className={`flex-1 text-[10px] font-mono font-bold uppercase text-center p-2 border transition-all ${
+                  className={`flex-1 text-[13px] font-mono font-bold text-center p-2 border transition-all ${
                     isActive 
                       ? "bg-nt-primary/10 border-nt-primary text-nt-primary" 
                       : isPast 
-                        ? "bg-[#0C1F30] border-[#1A3347] text-[#7BA3B8]" 
-                        : "bg-[#020B12] border-[#1A3347]/45 text-nt-text-muted hover:border-[#1A3347]"
+                        ? "bg-[#322154] border-[#322154] text-[#8b5cf6]" 
+                        : "bg-[#0a080f] border-[#322154]/45 text-nt-text-muted hover:border-[#322154]"
                   }`}
                 >
                   {v}
@@ -424,23 +424,23 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 text-left">
         
         {/* LEFT COLUMN: ACTIVE WORKSPACE STEP */}
-        <div className="lg:col-span-5 bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4 h-fit">              {(!guidedMode || step === 1) && (
+        <div className="lg:col-span-5 bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4 h-fit">              {(!guidedMode || step === 1) && (
             <div className="space-y-4 animate-fade-in">
               {/* Paper import banner */}
               {papersWithData.length >= 2 && (
-                <div className="border border-[#00C2A8]/40 bg-[#00C2A8]/5 rounded p-3 mb-4 flex items-start gap-3">
-                  <span className="text-[#00C2A8] text-lg">💡</span>
+                <div className="border border-[#8b5cf6]/40 bg-[#8b5cf6]/5 rounded p-3 mb-4 flex items-start gap-3">
+                  <Sparkles className="w-4 h-4 text-[#8b5cf6] shrink-0" />
                   <div className="flex-1">
-                    <p className="text-xs text-white font-semibold mb-1">
+                    <p className="text-sm text-white font-semibold mb-1">
                       {papersWithData.length} papers in your library may contain effect size data.
                     </p>
-                    <p className="text-[11px] text-gray-400 mb-2">Import their titles so you can manually enter their statistics below.</p>
+                    <p className="text-[14px] text-gray-400 mb-2">Import their titles so you can manually enter their statistics below.</p>
                     <button
                       onClick={() => {
                         const titles = papersWithData.slice(0, 6).map(p => p.title || 'Untitled');
                         setImportedTitles(titles);
                       }}
-                      className="text-[11px] text-[#00C2A8] border border-[#00C2A8]/40 px-3 py-1 rounded hover:bg-[#00C2A8]/10 transition-colors cursor-pointer"
+                      className="text-[14px] text-[#8b5cf6] border border-[#8b5cf6]/40 px-3 py-1 rounded hover:bg-[#8b5cf6]/10 transition-colors cursor-pointer"
                     >
                       Import paper titles →
                     </button>
@@ -448,19 +448,19 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                 </div>
               )}
 
-              <div className="flex justify-between items-center border-b border-[#1A3347] pb-2">
-                <h3 className="font-bold text-white text-xs font-mono uppercase tracking-widest">
+              <div className="flex justify-between items-center border-b border-[#322154] pb-2">
+                <h3 className="font-bold text-white text-sm font-mono tracking-widest">
                   Study Registration Table
                 </h3>
-                <span className="text-[10px] bg-[#020B12] border border-[#1A3347] text-[#7BA3B8] font-mono px-2 py-0.5">
+                <span className="text-[13px] bg-[#0a080f] border border-[#322154] text-[#8b5cf6] font-mono px-2 py-0.5">
                   k = {studies.length}
                 </span>
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-xs text-left text-nt-text">
+                <table className="w-full text-sm text-left text-nt-text">
                   <thead>
-                    <tr className="border-b border-[#1A3347] text-nt-text-muted font-mono text-[9px] uppercase">
+                    <tr className="border-b border-[#322154] text-nt-text-muted font-mono text-[12px] ">
                       <th className="pb-2">Study Label</th>
                       <th className="pb-2">Size (n)</th>
                       <th className="pb-2">Effect (d)</th>
@@ -468,7 +468,7 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                       <th className="pb-2 text-center">Opt</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1A3347]/40 font-mono text-[10px]">
+                  <tbody className="divide-y divide-[#322154]/40 font-mono text-[13px]">
                     {studies.length === 0 ? (
                       <tr>
                         <td colSpan={5} className="py-6 text-center text-slate-500 font-sans leading-relaxed">
@@ -477,7 +477,7 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                       </tr>
                     ) : (
                       studies.map((s, idx) => (
-                        <tr key={idx} className="hover:bg-[#020B12]/40">
+                        <tr key={idx} className="hover:bg-[#0a080f]/40">
                           <td className="py-2.5 text-white font-sans font-bold">{s.study}</td>
                           <td className="py-2.5">{s.n}</td>
                           <td className="py-2.5 text-nt-primary font-bold">{s.effectSize.toFixed(2)}</td>
@@ -497,9 +497,9 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                 </table>
               </div>
 
-              <form onSubmit={handleAddStudy} className="bg-[#020B12] p-4 border border-[#1A3347] space-y-3">
-                <span className="text-[9px] font-mono font-black text-nt-primary uppercase tracking-wider block">Add Study Entry Row</span>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <form onSubmit={handleAddStudy} className="bg-[#0a080f] p-4 border border-[#322154] space-y-3">
+                <span className="text-[12px] font-mono font-black text-nt-primary tracking-wider block">Add Study Entry Row</span>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
                   <div className="col-span-2">
                     <input
                       type="text"
@@ -507,42 +507,42 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                       placeholder="e.g. Stevens et al. (2024)"
                       value={newStudy}
                       onChange={(e) => setNewStudy(e.target.value)}
-                      className="w-full bg-[#071420] border border-[#1A3347] p-2 text-white placeholder-slate-600 focus:outline-none focus:border-nt-primary"
+                      className="w-full bg-[#1f1634] border border-[#322154] p-2 text-white placeholder-slate-600 focus:outline-none focus:border-nt-primary"
                     />
                   </div>
                   <div>
-                    <label className="text-[9px] text-[#7BA3B8] font-mono uppercase">Cohort size (n)</label>
+                    <label className="text-[12px] text-[#8b5cf6] font-mono ">Cohort size (n)</label>
                     <input
                       type="number"
                       value={newN}
                       onChange={(e) => setNewN(Number(e.target.value))}
-                      className="w-full bg-[#071420] border border-[#1A3347] p-1.5 text-white font-mono"
+                      className="w-full bg-[#1f1634] border border-[#322154] p-1.5 text-white font-mono"
                     />
                   </div>
                   <div>
-                    <label className="text-[9px] text-[#7BA3B8] font-mono uppercase">Effect size (d)</label>
+                    <label className="text-[12px] text-[#8b5cf6] font-mono ">Effect size (d)</label>
                     <input
                       type="number"
                       step="0.05"
                       value={newEffectSize}
                       onChange={(e) => setNewEffectSize(Number(e.target.value))}
-                      className="w-full bg-[#071420] border border-[#1A3347] p-1.5 text-white font-mono"
+                      className="w-full bg-[#1f1634] border border-[#322154] p-1.5 text-white font-mono"
                     />
                   </div>
                   <div className="col-span-2">
-                    <label className="text-[9px] text-[#7BA3B8] font-mono uppercase font-bold">Standard Error (SE)</label>
+                    <label className="text-[12px] text-[#8b5cf6] font-mono font-bold">Standard Error (SE)</label>
                     <input
                       type="number"
                       step="0.01"
                       value={newStdError}
                       onChange={(e) => setNewStdError(Number(e.target.value))}
-                      className="w-full bg-[#071420] border border-[#1A3347] p-1.5 text-white font-mono"
+                      className="w-full bg-[#1f1634] border border-[#322154] p-1.5 text-white font-mono"
                     />
                   </div>
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-2 bg-nt-primary text-slate-950 font-bold uppercase text-[10px] font-mono flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2 bg-nt-primary text-slate-950 font-bold text-[13px] font-mono flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Plus className="w-4 h-4 text-slate-950" /> Inject Study Data Row
                 </button>
@@ -550,14 +550,14 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                 {/* Imported paper title chips */}
                 {importedTitles.length > 0 && (
                   <div className="space-y-1.5">
-                    <span className="text-[9px] text-[#00C2A8] font-mono uppercase tracking-widest block">Imported paper titles (click to pre-fill name):</span>
+                    <span className="text-[12px] text-[#8b5cf6] font-mono tracking-widest block">Imported paper titles (click to pre-fill name):</span>
                     <div className="flex flex-wrap gap-1.5">
                       {importedTitles.map((title, idx) => (
                         <button
                           key={idx}
                           type="button"
                           onClick={() => setNewStudy(title)}
-                          className="text-[10px] text-left text-[#7BA3B8] bg-[#020B12] border border-[#1A3347] px-2 py-1 hover:border-[#00C2A8]/40 hover:text-white transition-all cursor-pointer truncate max-w-[200px]"
+                          className="text-[13px] text-left text-[#8b5cf6] bg-[#0a080f] border border-[#322154] px-2 py-1 hover:border-[#8b5cf6]/40 hover:text-white transition-all cursor-pointer truncate max-w-[200px]"
                         >
                           {title}
                         </button>
@@ -571,7 +571,7 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                 <div className="pt-2">
                   <button
                     onClick={() => queryMentorText("verify_rows")}
-                    className="w-full py-2.5 bg-[#0C1F30] border border-[#1A3347] text-white hover:border-nt-primary text-[10px] font-mono font-bold uppercase transition-all"
+                    className="w-full py-2.5 bg-[#322154] border border-[#322154] text-white hover:border-nt-primary text-[13px] font-mono font-bold transition-all"
                   >
                     Run Sanity Check On Rows
                   </button>
@@ -582,83 +582,83 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
 
           {/* STEP 2: METRICS HETEROGENEITY COCHRANE Q (VISIBLE IF NOT GUIDED OR STEP 2) */}
           {(!guidedMode || step === 2) && (
-            <div className="space-y-4 animate-fade-in border-t border-[#1A3347] pt-4 lg:border-t-0 lg:pt-0">
-              <div className="border-b border-[#1A3347] pb-2">
-                <span className="text-[10px] font-mono text-[#7BA3B8] uppercase block">GUIDED MENTORSHIP STEP 02</span>
-                <h4 className="text-sm font-bold text-white uppercase font-display">Heterogeneity & Calculations Summary</h4>
+            <div className="space-y-4 animate-fade-in border-t border-[#322154] pt-4 lg:border-t-0 lg:pt-0">
+              <div className="border-b border-[#322154] pb-2">
+                <span className="text-[13px] font-mono text-[#8b5cf6] block">Guided Mentorship Step 02</span>
+                <h4 className="text-base font-bold text-white font-display">Heterogeneity & Calculations Summary</h4>
               </div>
 
               {analysisResult ? (
-                <div className="space-y-3 font-mono text-[10px]">
+                <div className="space-y-3 font-mono text-[13px]">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                    <div className="p-2.5 bg-[#020B12] border border-[#1A3347] group relative">
-                      <span className="text-[8px] text-[#7BA3B8] block uppercase cursor-help border-b border-dashed border-[#7BA3B8]/50">
+                    <div className="p-2.5 bg-[#0a080f] border border-[#322154] group relative">
+                      <span className="text-[11px] text-[#8b5cf6] block cursor-help border-b border-dashed border-[#8b5cf6]/50">
                         Cochran's Q:
                       </span>
-                      <strong className="text-white text-xs">{analysisResult.Q.toFixed(2)}</strong>
-                      <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-1 w-48 -translate-x-1/2 rounded bg-slate-950 p-2 text-[10px] text-slate-200 opacity-0 transition-opacity group-hover:opacity-100 leading-normal font-sans shadow-lg border border-slate-800">
+                      <strong className="text-white text-sm">{analysisResult.Q.toFixed(2)}</strong>
+                      <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-1 w-48 -translate-x-1/2 rounded bg-slate-950 p-2 text-[13px] text-slate-200 opacity-0 transition-opacity group-hover:opacity-100 leading-normal font-sans shadow-lg border border-slate-800">
                         A check to see if differences between study results are larger than expected by chance.
                       </span>
                     </div>
                     
-                    <div className="p-2.5 bg-[#020B12] border border-[#1A3347] group relative">
-                      <span className="text-[8px] text-[#7BA3B8] block uppercase cursor-help border-b border-dashed border-[#7BA3B8]/50">
+                    <div className="p-2.5 bg-[#0a080f] border border-[#322154] group relative">
+                      <span className="text-[11px] text-[#8b5cf6] block cursor-help border-b border-dashed border-[#8b5cf6]/50">
                         Degrees of Freedom (df):
                       </span>
-                      <strong className="text-white text-xs">{analysisResult.df}</strong>
-                      <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-1 w-48 -translate-x-1/2 rounded bg-slate-950 p-2 text-[10px] text-slate-200 opacity-0 transition-opacity group-hover:opacity-100 leading-normal font-sans shadow-lg border border-slate-800">
+                      <strong className="text-white text-sm">{analysisResult.df}</strong>
+                      <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-1 w-48 -translate-x-1/2 rounded bg-slate-950 p-2 text-[13px] text-slate-200 opacity-0 transition-opacity group-hover:opacity-100 leading-normal font-sans shadow-lg border border-slate-800">
                         The number of independent study data values used to make the calculation.
                       </span>
                     </div>
 
-                    <div className="p-2.5 bg-[#020B12] border border-[#1A3347] group relative">
-                      <span className="text-[8px] text-[#7BA3B8] block uppercase cursor-help border-b border-dashed border-[#7BA3B8]/50">
+                    <div className="p-2.5 bg-[#0a080f] border border-[#322154] group relative">
+                      <span className="text-[11px] text-[#8b5cf6] block cursor-help border-b border-dashed border-[#8b5cf6]/50">
                         Between-Study Variance (τ²):
                       </span>
-                      <strong className="text-white text-xs">{analysisResult.tau2.toFixed(4)}</strong>
-                      <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-1 w-48 -translate-x-1/2 rounded bg-slate-950 p-2 text-[10px] text-slate-200 opacity-0 transition-opacity group-hover:opacity-100 leading-normal font-sans shadow-lg border border-slate-800">
+                      <strong className="text-white text-sm">{analysisResult.tau2.toFixed(4)}</strong>
+                      <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-1 w-48 -translate-x-1/2 rounded bg-slate-950 p-2 text-[13px] text-slate-200 opacity-0 transition-opacity group-hover:opacity-100 leading-normal font-sans shadow-lg border border-slate-800">
                         Tau-squared: Estimates the difference in true effects between studies.
                       </span>
                     </div>
 
-                    <div className="p-2.5 bg-[#020B12] border border-[#1A3347] group relative">
-                      <span className="text-[8px] text-nt-primary block uppercase font-black cursor-help border-b border-dashed border-nt-primary/50">
+                    <div className="p-2.5 bg-[#0a080f] border border-[#322154] group relative">
+                      <span className="text-[11px] text-nt-primary block font-black cursor-help border-b border-dashed border-nt-primary/50">
                         Study Variation Score (I²):
                       </span>
-                      <strong className="text-nt-primary text-xs font-black">{analysisResult.I2.toFixed(1)}%</strong>
-                      <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-1 w-48 -translate-x-1/2 rounded bg-slate-950 p-2 text-[10px] text-slate-200 opacity-0 transition-opacity group-hover:opacity-100 leading-normal font-sans shadow-lg border border-slate-800">
+                      <strong className="text-nt-primary text-sm font-black">{analysisResult.I2.toFixed(1)}%</strong>
+                      <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-1 w-48 -translate-x-1/2 rounded bg-slate-950 p-2 text-[13px] text-slate-200 opacity-0 transition-opacity group-hover:opacity-100 leading-normal font-sans shadow-lg border border-slate-800">
                         Variation score (I²): Measures what percentage of differences is due to true variation rather than random chance.
                       </span>
                     </div>
                   </div>
 
-                  <div className="p-3 bg-[#020B12] border border-[#1A3347] space-y-1 text-left group relative">
-                    <span className="text-[8px] text-nt-primary font-black uppercase cursor-help border-b border-dashed border-nt-primary/50">
+                  <div className="p-3 bg-[#0a080f] border border-[#322154] space-y-1 text-left group relative">
+                    <span className="text-[11px] text-nt-primary font-black cursor-help border-b border-dashed border-nt-primary/50">
                       Weighted Combined Result (Pooled Estimate)
                     </span>
-                    <p className="text-xs text-white">
+                    <p className="text-sm text-white">
                       Combined difference size (pooled effect): <strong className="text-nt-primary font-bold">{analysisResult.pooledEffectRE.toFixed(3)}</strong> [ likely range of true result: {analysisResult.ciRE_Lower.toFixed(3)} to {analysisResult.ciRE_Upper.toFixed(3)} ]
                     </p>
-                    <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-1 w-64 -translate-x-1/2 rounded bg-slate-950 p-2 text-[10px] text-slate-250 opacity-0 transition-opacity group-hover:opacity-100 leading-normal font-sans shadow-lg border border-slate-800">
+                    <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-1 w-64 -translate-x-1/2 rounded bg-slate-950 p-2 text-[13px] text-slate-250 opacity-0 transition-opacity group-hover:opacity-100 leading-normal font-sans shadow-lg border border-slate-800">
                       Our final compiled score balancing all study samples together, shown with its likely range of true values (95% Confidence Interval).
                     </span>
                   </div>
                 </div>
               ) : (
-                <p className="text-xs text-[#7BA3B8] italic">A minimum of 2 study rows are needed to start pooling calculations.</p>
+                <p className="text-sm text-[#8b5cf6] italic">A minimum of 2 study rows are needed to start pooling calculations.</p>
               )}
 
               {guidedMode && (
                 <div className="pt-2 space-y-2">
                   <button
                     onClick={() => queryMentorText("explain_i2")}
-                    className="w-full py-2 bg-[#0C1F30] border border-[#1A3347] text-white hover:border-nt-primary text-[10px] font-mono font-bold uppercase transition-all"
+                    className="w-full py-2 bg-[#322154] border border-[#322154] text-white hover:border-nt-primary text-[13px] font-mono font-bold transition-all"
                   >
                     What does I-squared mean?
                   </button>
                   <button
                     onClick={() => queryMentorText("explain_dsl")}
-                    className="w-full py-2 bg-[#0C1F30] border border-[#1A3347] text-white hover:border-nt-primary text-[10px] font-mono font-bold uppercase transition-all"
+                    className="w-full py-2 bg-[#322154] border border-[#322154] text-white hover:border-nt-primary text-[13px] font-mono font-bold transition-all"
                   >
                     Why DerSimonian-Laird?
                   </button>
@@ -669,13 +669,13 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
 
           {/* STEP 3: ANALYZE ROBUSTNESS & SYNTHESIZE REPORT */}
           {(!guidedMode || step === 3) && (
-            <div className="space-y-4 animate-fade-in border-t border-[#1A3347] pt-4 lg:border-t-0 lg:pt-0">
-              <div className="border-b border-[#1A3347] pb-2">
-                <span className="text-[10px] font-mono text-[#7BA3B8] uppercase block">GUIDED MENTORSHIP STEP 03</span>
-                <h4 className="text-sm font-bold text-white uppercase font-display">Compile AI Synthesis Report</h4>
+            <div className="space-y-4 animate-fade-in border-t border-[#322154] pt-4 lg:border-t-0 lg:pt-0">
+              <div className="border-b border-[#322154] pb-2">
+                <span className="text-[13px] font-mono text-[#8b5cf6] block">Guided Mentorship Step 03</span>
+                <h4 className="text-base font-bold text-white font-display">Compile AI Synthesis Report</h4>
               </div>
 
-              <p className="text-xs text-[#7BA3B8] leading-relaxed">
+              <p className="text-sm text-[#8b5cf6] leading-relaxed">
                 Run standard Leave-One-Out (L.O.O.) robustness audits on your forest statistics. Then click below to compile a peer-grade synthesis report.
               </p>
 
@@ -683,7 +683,7 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                 id="run-meta-analysis-ai"
                 onClick={handleSynthesizeAI}
                 disabled={loadingAi || !analysisResult}
-                className="w-full py-3 px-4 bg-nt-primary text-slate-950 hover:bg-nt-primary/90 font-black tracking-wider uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer text-xs disabled:opacity-45"
+                className="w-full py-3 px-4 bg-nt-primary text-slate-950 hover:bg-nt-primary/90 font-black tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer text-sm disabled:opacity-45"
               >
                 {loadingAi ? (
                   <>
@@ -707,8 +707,8 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
           
           {/* Active mentor assistance feedback inside step wizard */}
           {mentorFeedback && guidedMode && (
-            <div className="bg-[#071420] border-2 border-nt-brass/50 p-5 text-xs text-left animate-fade-in space-y-2 border-l-4 border-l-nt-brass rounded">
-              <span className="flex items-center gap-1.5 font-bold text-nt-brass uppercase font-mono text-[9px] tracking-widest">
+            <div className="bg-[#1f1634] border-2 border-nt-brass/50 p-5 text-sm text-left animate-fade-in space-y-2 border-l-4 border-l-nt-brass rounded">
+              <span className="flex items-center gap-1.5 font-bold text-nt-brass font-mono text-[12px] tracking-widest">
                 <AlertCircle className="w-4 h-4 text-nt-brass" />
                 Study Methodology Recommendation
               </span>
@@ -720,22 +720,22 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
 
           {/* FOREST PLOT GRAPH CARD (Always render if we have results, so gorgeous!) */}
           {analysisResult && (
-            <div className="bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4 rounded-xl">
+            <div className="bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4 rounded-xl">
               
               {/* Analysis Tabs */}
-              <div className="flex border-b border-[#1A3347] pb-2 mb-4">
+              <div className="flex border-b border-[#322154] pb-2 mb-4">
                 <button
                   onClick={() => setAnalysisTab("forest")}
-                  className={`px-3 py-1.5 text-[10px] font-mono font-bold uppercase transition-all cursor-pointer ${
-                    analysisTab === "forest" ? "bg-[#00C2A8] text-slate-950" : "text-[#7BA3B8] hover:text-white bg-[#020B12]"
+                  className={`px-3 py-1.5 text-[13px] font-mono font-bold transition-all cursor-pointer ${
+                    analysisTab === "forest" ? "bg-[#8b5cf6] text-slate-950" : "text-[#8b5cf6] hover:text-white bg-[#0a080f]"
                   }`}
                 >
                   Forest Plot
                 </button>
                 <button
                   onClick={() => setAnalysisTab("funnel")}
-                  className={`px-3 py-1.5 text-[10px] font-mono font-bold uppercase transition-all cursor-pointer ${
-                    analysisTab === "funnel" ? "bg-[#00C2A8] text-slate-950" : "text-[#7BA3B8] hover:text-white bg-[#020B12]"
+                  className={`px-3 py-1.5 text-[13px] font-mono font-bold transition-all cursor-pointer ${
+                    analysisTab === "funnel" ? "bg-[#8b5cf6] text-slate-950" : "text-[#8b5cf6] hover:text-white bg-[#0a080f]"
                   }`}
                 >
                   Funnel Plot
@@ -745,7 +745,7 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
               {/* Forest Plot Tab */}
               {analysisTab === "forest" && (
               <>
-              <span className="text-[10px] font-mono font-black text-[#E8F4F8] uppercase tracking-widest block border-b border-[#1A3347] pb-2">
+              <span className="text-[13px] font-mono font-black text-[#c4b5fd] tracking-widest block border-b border-[#322154] pb-2">
                 Forest Plot Estimator
               </span>
 
@@ -765,11 +765,11 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                     }))}
                     margin={{ top: 10, right: 30, left: 80, bottom: 10 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1A3347" horizontal={false} />
-                    <XAxis type="number" stroke="#7BA3B8" fontSize={10} domain={['auto', 'auto']} />
-                    <YAxis type="category" dataKey="name" stroke="#7BA3B8" fontSize={10} width={100} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#322154" horizontal={false} />
+                    <XAxis type="number" stroke="#8b5cf6" fontSize={10} domain={['auto', 'auto']} />
+                    <YAxis type="category" dataKey="name" stroke="#8b5cf6" fontSize={10} width={100} />
                     <Tooltip
-                      contentStyle={{ backgroundColor: '#020B12', borderColor: '#1A3347', fontSize: '12px' }}
+                      contentStyle={{ backgroundColor: '#0a080f', borderColor: '#322154', fontSize: '12px' }}
                       formatter={(val: any, name: string) => [parseFloat(val).toFixed(3), name]}
                     />
                     {/* Weight bars with opacity gradient */}
@@ -778,7 +778,7 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                     <Bar dataKey="effect" barSize={8} isAnimationActive={true} animationDuration={1000} animationEasing="ease-out">
                       {studies.map((s, i) => {
                         const crossesNull = (s.effectSize - 1.96 * s.stdError) <= 0 && (s.effectSize + 1.96 * s.stdError) >= 0;
-                        return <Cell key={i} fill={crossesNull ? '#F59E0B' : '#00C2A8'} />;
+                        return <Cell key={i} fill={crossesNull ? '#F59E0B' : '#8b5cf6'} />;
                       })}
                     </Bar>
                     {/* Error bars for CI */}
@@ -790,33 +790,33 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                     {/* Reference line at 0 */}
                     <ReferenceLine x={0} stroke="#475569" strokeDasharray="4 4" label={{ value: 'Null', fill: '#475569', fontSize: 9, position: 'top' }} />
                     {/* Pooled effect diamond with glow */}
-                    <ReferenceLine x={analysisResult.pooledEffectRE} stroke="#00C2A8" strokeWidth={2} label={{ value: `Pooled: ${analysisResult.pooledEffectRE.toFixed(3)}`, fill: '#00C2A8', fontSize: 10, position: 'top' }} />
+                    <ReferenceLine x={analysisResult.pooledEffectRE} stroke="#8b5cf6" strokeWidth={2} label={{ value: `Pooled: ${analysisResult.pooledEffectRE.toFixed(3)}`, fill: '#8b5cf6', fontSize: 10, position: 'top' }} />
                   </ComposedChart>
                 </ResponsiveContainer>
               </div>
 
               {/* Heterogeneity Stats */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-2 p-2 bg-[#020B12] border border-[#1A3347] text-[9px] font-mono text-center">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-2 p-2 bg-[#0a080f] border border-[#322154] text-[12px] font-mono text-center">
                 <div>
-                  <span className="text-[#7BA3B8] block">I²</span>
+                  <span className="text-[#8b5cf6] block">I²</span>
                   <strong className="text-white">{analysisResult.I2.toFixed(1)}%</strong>
                 </div>
                 <div>
-                  <span className="text-[#7BA3B8] block">τ²</span>
+                  <span className="text-[#8b5cf6] block">τ²</span>
                   <strong className="text-white">{analysisResult.tau2.toFixed(4)}</strong>
                 </div>
                 <div>
-                  <span className="text-[#7BA3B8] block">Q</span>
+                  <span className="text-[#8b5cf6] block">Q</span>
                   <strong className="text-white">{analysisResult.Q.toFixed(2)}</strong>
                 </div>
                 <div>
-                  <span className="text-[#7BA3B8] block">p-value (Q)</span>
+                  <span className="text-[#8b5cf6] block">p-value (Q)</span>
                   <strong className="text-white">{(1 - chi2Cdf(analysisResult.Q, analysisResult.df)).toFixed(3)}</strong>
                 </div>
               </div>
 
               {/* Original custom forest plot (preserved for backward display) */}
-              <div className="space-y-3 pt-2 text-xs">
+              <div className="space-y-3 pt-2 text-sm">
                 {studies.map((s, i) => {
                   const leftPercent = Math.max(5, Math.min(95, ((s.effectSize - 1.96 * s.stdError) + 1.5) / 3 * 100));
                   const rightPercent = Math.max(5, Math.min(95, ((s.effectSize + 1.96 * s.stdError) + 1.5) / 3 * 100));
@@ -825,11 +825,11 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                   
                   return (
                     <div key={i} className="grid grid-cols-12 items-center gap-4">
-                      <div className="col-span-4 text-white truncate font-sans text-[11px] font-bold">{s.study}</div>
-                      <div className="col-span-1 text-nt-text-sec font-mono text-[10px]">{s.effectSize.toFixed(2)}</div>
-                      <div className="col-span-1 text-nt-text-sec font-mono text-[10px]">{(analysisResult.randomWeights[i] / Math.max(...analysisResult.randomWeights) * 100).toFixed(0)}%</div>
-                      <div className="col-span-6 relative h-4 bg-[#020B12]/60 border border-[#1A3347]/40 flex items-center">
-                        <div className={`absolute h-0.5 ${crossesNull ? 'bg-amber-400' : 'bg-teal-400'}`} style={{ left: `${leftPercent}%`, right: `${100 - rightPercent}%` }} />
+                      <div className="col-span-4 text-white truncate font-sans text-[14px] font-bold">{s.study}</div>
+                      <div className="col-span-1 text-nt-text-sec font-mono text-[13px]">{s.effectSize.toFixed(2)}</div>
+                      <div className="col-span-1 text-nt-text-sec font-mono text-[13px]">{(analysisResult.randomWeights[i] / Math.max(...analysisResult.randomWeights) * 100).toFixed(0)}%</div>
+                      <div className="col-span-6 relative h-4 bg-[#0a080f]/60 border border-[#322154]/40 flex items-center">
+                        <div className={`absolute h-0.5 ${crossesNull ? 'bg-amber-400' : 'bg-[#8b5cf6]'}`} style={{ left: `${leftPercent}%`, right: `${100 - rightPercent}%` }} />
                         <div className={`absolute w-2.5 h-2.5 border border-slate-900 rounded-full ${crossesNull ? 'bg-amber-400' : 'bg-white'}`} style={{ left: `calc(${pointPercent}% - 5px)` }} />
                         {/* Weight indicator bar */}
                         <div className="absolute right-1 bottom-0 h-1 bg-slate-600/40 rounded" style={{ width: `${analysisResult.randomWeights[i] / Math.max(...analysisResult.randomWeights) * 40}px` }} />
@@ -839,11 +839,11 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                 })}
 
                 {/* Pooled Effect Diamond Row */}
-                <div className="grid grid-cols-12 items-center gap-4 pt-4 border-t border-[#1A3347] font-bold">
-                  <div className="col-span-4 text-nt-primary uppercase font-mono text-[9px]">Pooled (RE)</div>
-                  <div className="col-span-1 text-nt-primary font-mono text-[11px]">{analysisResult.pooledEffectRE.toFixed(3)}</div>
-                  <div className="col-span-1 text-nt-text-sec font-mono text-[10px]">100%</div>
-                  <div className="col-span-6 relative h-5 bg-[#020B12] border border-[#1A3347] flex items-center">
+                <div className="grid grid-cols-12 items-center gap-4 pt-4 border-t border-[#322154] font-bold">
+                  <div className="col-span-4 text-nt-primary font-mono text-[12px]">Pooled (RE)</div>
+                  <div className="col-span-1 text-nt-primary font-mono text-[14px]">{analysisResult.pooledEffectRE.toFixed(3)}</div>
+                  <div className="col-span-1 text-nt-text-sec font-mono text-[13px]">100%</div>
+                  <div className="col-span-6 relative h-5 bg-[#0a080f] border border-[#322154] flex items-center">
                     {(() => {
                       const lP = Math.max(5, Math.min(95, ((analysisResult.ciRE_Lower) + 1.5) / 3 * 100));
                       const rP = Math.max(5, Math.min(95, ((analysisResult.ciRE_Upper) + 1.5) / 3 * 100));
@@ -857,7 +857,7 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                   </div>
                 </div>
 
-                <div className="flex justify-between text-[8px] font-mono text-[#7BA3B8] pt-1">
+                <div className="flex justify-between text-[11px] font-mono text-[#8b5cf6] pt-1">
                   <span>Favors Ctrl (-1.5)</span>
                   <span>Neutral (0)</span>
                   <span>Favors Exp (+1.5)</span>
@@ -869,11 +869,11 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
               {/* Funnel Plot Tab */}
               {analysisTab === "funnel" && (
                 <>
-                <span className="text-[10px] font-mono font-black text-[#E8F4F8] uppercase tracking-widest block pb-2">
+                <span className="text-[13px] font-mono font-black text-[#c4b5fd] tracking-widest block pb-2">
                   Funnel Plot — Publication Bias Assessment
                 </span>
                 {studies.length < 3 ? (
-                  <div className="p-8 text-center text-[#7BA3B8] text-xs font-mono">
+                  <div className="p-8 text-center text-[#8b5cf6] text-sm font-mono">
                     Add at least 3 studies to generate a funnel plot
                   </div>
                 ) : (
@@ -881,32 +881,32 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                   <div className="h-[350px] animate-fade-in">
                     <ResponsiveContainer width="100%" height="100%">
                       <ScatterChart margin={{ top: 20, right: 20, left: 20, bottom: 20 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#1A3347" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#322154" />
                         <XAxis 
                           type="number" 
                           dataKey="x" 
                           name="Effect Size" 
-                          stroke="#7BA3B8" 
+                          stroke="#8b5cf6" 
                           fontSize={10} 
                           domain={['auto', 'auto']}
-                          label={{ value: 'Effect Size', position: 'bottom', fill: '#7BA3B8', fontSize: 10 }}
+                          label={{ value: 'Effect Size', position: 'bottom', fill: '#8b5cf6', fontSize: 10 }}
                         />
                         <YAxis 
                           type="number" 
                           dataKey="y" 
                           name="Standard Error" 
-                          stroke="#7BA3B8" 
+                          stroke="#8b5cf6" 
                           fontSize={10}
                           reversed={true}
                           domain={[0, 'auto']}
-                          label={{ value: 'Standard Error', angle: -90, position: 'insideLeft', fill: '#7BA3B8', fontSize: 10 }}
+                          label={{ value: 'Standard Error', angle: -90, position: 'insideLeft', fill: '#8b5cf6', fontSize: 10 }}
                         />
                         <Tooltip 
-                          contentStyle={{ backgroundColor: '#020B12', borderColor: '#1A3347', fontSize: '12px' }}
+                          contentStyle={{ backgroundColor: '#0a080f', borderColor: '#322154', fontSize: '12px' }}
                           formatter={(val: any, name: string) => [parseFloat(val).toFixed(3), name]}
                         />
                         {/* Pooled effect reference */}
-                        <ReferenceLine x={analysisResult.pooledEffectRE} stroke="#00C2A8" strokeDasharray="4 4" strokeWidth={2} />
+                        <ReferenceLine x={analysisResult.pooledEffectRE} stroke="#8b5cf6" strokeDasharray="4 4" strokeWidth={2} />
                         {/* 95% CI funnel boundary lines */}
                         <ReferenceLine 
                           x={analysisResult.pooledEffectRE + 1.96 * analysisResult.seRE} 
@@ -927,7 +927,7 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                           name: s.study,
                           z: 1
                         }))} 
-                          fill="#00C2A8" 
+                          fill="#8b5cf6" 
                           isAnimationActive={true}
                           animationDuration={1200}
                           animationEasing="ease-out"
@@ -935,15 +935,15 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
                       </ScatterChart>
                     </ResponsiveContainer>
                   </div>
-                  <div className="flex items-center justify-center gap-4 text-[9px] text-[#7BA3B8] font-mono italic">
+                  <div className="flex items-center justify-center gap-4 text-[12px] text-[#8b5cf6] font-mono italic">
                     <span>Funnel plot asymmetry may indicate publication bias</span>
-                    <span className="text-[#00C2A8]">
+                    <span className="text-[#8b5cf6]">
                       {(() => {
                         const nStudies = studies.length;
                         const seRange = Math.max(...studies.map(s => s.stdError)) - Math.min(...studies.map(s => s.stdError));
                         const efRange = Math.max(...studies.map(s => s.effectSize)) - Math.min(...studies.map(s => s.effectSize));
-                        if (seRange > efRange * 0.5) return '⚠️ High SE variation';
-                        return '✓ Symmetry within range';
+                        if (seRange > efRange * 0.5) return 'High SE variation';
+                        return 'Symmetry within range';
                       })()}
                     </span>
                   </div>
@@ -954,8 +954,8 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
             </div>
           )}
 {aiSynthesis ? (
-            <div className="bg-[#071420] border-2 border-[#1A3347] p-5 space-y-3 rounded-xl animate-fade-in text-xs select-text text-left">
-              <span className="text-[10px] font-mono font-black text-nt-primary uppercase tracking-widest block border-b border-[#1A3347] pb-2">
+            <div className="bg-[#1f1634] border-2 border-[#322154] p-5 space-y-3 rounded-xl animate-fade-in text-sm select-text text-left">
+              <span className="text-[13px] font-mono font-black text-nt-primary tracking-widest block border-b border-[#322154] pb-2">
                 Systematic Meta Report
               </span>
               <div className="text-white font-sans leading-relaxed whitespace-pre-wrap max-h-[300px] overflow-y-auto pr-2">
@@ -964,7 +964,7 @@ Confirm if the effect sizes and Standard Errors are in normal biochemical ranges
             </div>
           ) : (
             aiError && (
-              <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-400 text-xs text-left">
+              <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-400 text-sm text-left">
                 {aiError}
               </div>
             )

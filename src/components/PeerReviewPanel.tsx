@@ -171,17 +171,17 @@ export default function PeerReviewPanel({ paperText, paperTitle, paperId, onClos
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[#0A1628] border-2 border-[#1A3347] rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
+      <div className="bg-[#0A1628] border-2 border-[#322154] rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
         {/* Header */}
-        <div className="bg-[#071420] p-5 border-b border-[#1A3347] flex items-center justify-between shrink-0">
+        <div className="bg-[#1f1634] p-5 border-b border-[#322154] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <Award className="w-5 h-5 text-amber-400" />
             <div>
-              <h3 className="text-sm font-bold text-white font-display">Peer Review Simulator</h3>
-              <p className="text-[10px] text-[#7BA3B8] font-mono truncate max-w-md">{paperTitle}</p>
+              <h3 className="text-base font-bold text-white font-display">Peer Review Simulator</h3>
+              <p className="text-[13px] text-[#8b5cf6] font-mono truncate max-w-md">{paperTitle}</p>
             </div>
           </div>
-          <button onClick={onClose} className="px-3 py-1.5 bg-[#1A3347] hover:bg-[#2A3347] text-white text-xs rounded-lg transition-colors cursor-pointer">
+          <button onClick={onClose} className="px-3 py-1.5 bg-[#322154] hover:bg-[#322154] text-white text-sm rounded-lg transition-colors cursor-pointer">
             Close
           </button>
         </div>
@@ -189,7 +189,7 @@ export default function PeerReviewPanel({ paperText, paperTitle, paperId, onClos
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
           {/* Persona Selector */}
           <div>
-            <label className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#3D6478] block mb-2">
+            <label className="text-[12px] font-mono font-bold tracking-widest text-[rgba(196,181,253,0.5)] block mb-2">
               Select Reviewer Persona
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
@@ -200,17 +200,17 @@ export default function PeerReviewPanel({ paperText, paperTitle, paperId, onClos
                   className={`p-2.5 border text-left transition-all cursor-pointer ${
                     selectedPersona.id === persona.id
                       ? `${persona.bg} ${persona.border} ring-1 ring-offset-1 ring-offset-[#0A1628] ${persona.color}`
-                      : "bg-[#020B12] border-[#1A3347] hover:border-[#3D6478] text-[#7BA3B8]"
+                      : "bg-[#0a080f] border-[#322154] hover:border-[rgba(196,181,253,0.5)] text-[#8b5cf6]"
                   }`}
                 >
-                  <span className={`text-[10px] font-black font-mono uppercase ${selectedPersona.id === persona.id ? persona.color : "text-slate-400"}`}>
+                  <span className={`text-[13px] font-black font-mono ${selectedPersona.id === persona.id ? persona.color : "text-slate-400"}`}>
                     {persona.shortName}
                   </span>
-                  <span className={`block text-[8px] font-mono uppercase ${persona.color}`}>{persona.tier}</span>
+                  <span className={`block text-[11px] font-mono ${persona.color}`}>{persona.tier}</span>
                 </button>
               ))}
             </div>
-            <p className="text-[9px] text-[#3D6478] font-mono mt-1.5 leading-relaxed">
+            <p className="text-[12px] text-[rgba(196,181,253,0.5)] font-mono mt-1.5 leading-relaxed">
               {selectedPersona.description}
             </p>
           </div>
@@ -219,7 +219,7 @@ export default function PeerReviewPanel({ paperText, paperTitle, paperId, onClos
           <button
             onClick={handleRunReview}
             disabled={loading || paperText.length < 100}
-            className="w-full py-2.5 bg-amber-500 hover:bg-amber-400 disabled:bg-amber-500/30 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer disabled:cursor-not-allowed"
+            className="w-full py-2.5 bg-amber-500 hover:bg-amber-400 disabled:bg-amber-500/30 text-slate-950 font-bold text-sm tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer disabled:cursor-not-allowed"
           >
             {loading ? (
               <><RefreshCw className="w-3.5 h-3.5 animate-spin" /> Running {selectedPersona.shortName} Review...</>
@@ -229,7 +229,7 @@ export default function PeerReviewPanel({ paperText, paperTitle, paperId, onClos
           </button>
 
           {error && (
-            <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-start gap-2 rounded-lg">
+            <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-rose-300 text-sm flex items-start gap-2 rounded-lg">
               <AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
               <span>{error}</span>
             </div>
@@ -258,24 +258,24 @@ export default function PeerReviewPanel({ paperText, paperTitle, paperId, onClos
                   const score = result.scores[key as keyof typeof result.scores] || 0;
                   return (
                     <div key={key} className={`text-center p-2 border rounded-lg ${getScoreBg(score)}`}>
-                      <div className={`text-lg font-black font-mono ${getScoreColor(score)}`}>
+                      <div className={`text-xl font-black font-mono ${getScoreColor(score)}`}>
                         {score}/10
                       </div>
-                      <div className="text-[8px] font-mono text-slate-500 uppercase mt-0.5">{label}</div>
+                      <div className="text-[11px] font-mono text-slate-500 mt-0.5">{label}</div>
                     </div>
                   );
                 })}
               </div>
 
               {/* Overall Score bar */}
-              <div className="bg-[#020B12] border border-[#1A3347] rounded-lg p-3">
+              <div className="bg-[#0a080f] border border-[#322154] rounded-lg p-3">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[9px] font-mono font-bold text-slate-400 uppercase">Overall Score</span>
-                  <span className={`text-xs font-black font-mono ${getScoreColor(result.scores.overall)}`}>
+                  <span className="text-[12px] font-mono font-bold text-slate-400 ">Overall Score</span>
+                  <span className={`text-sm font-black font-mono ${getScoreColor(result.scores.overall)}`}>
                     {result.scores.overall}/10
                   </span>
                 </div>
-                <div className="w-full h-2 bg-[#1A3347] rounded-full overflow-hidden">
+                <div className="w-full h-2 bg-[#322154] rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all duration-700 ${
                       result.scores.overall >= 7 ? "bg-emerald-500" : result.scores.overall >= 5 ? "bg-amber-500" : "bg-red-500"
@@ -292,12 +292,12 @@ export default function PeerReviewPanel({ paperText, paperTitle, paperId, onClos
                 { id: "weaknesses", label: "Weaknesses", items: result.weaknesses },
                 { id: "suggestions", label: "Suggestions", items: result.suggestions },
               ].map((section) => (
-                <div key={section.id} className="bg-[#020B12] border border-[#1A3347] rounded-lg overflow-hidden">
+                <div key={section.id} className="bg-[#0a080f] border border-[#322154] rounded-lg overflow-hidden">
                   <button
                     onClick={() => setExpandedSection(expandedSection === section.id ? null : section.id)}
-                    className="w-full flex items-center justify-between p-3 text-left hover:bg-[#0C1F30]/50 transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between p-3 text-left hover:bg-[#322154]/50 transition-colors cursor-pointer"
                   >
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#00C2A8]">
+                    <span className="text-[13px] font-mono font-bold tracking-wider text-[#8b5cf6]">
                       {section.label}
                     </span>
                     {expandedSection === section.id ? <ChevronUp className="w-3 h-3 text-slate-400" /> : <ChevronDown className="w-3 h-3 text-slate-400" />}
@@ -305,12 +305,12 @@ export default function PeerReviewPanel({ paperText, paperTitle, paperId, onClos
                   {expandedSection === section.id && (
                     <div className="px-3 pb-3 space-y-1.5">
                       {'content' in section && section.content && (
-                        <p className="text-xs text-slate-300 leading-relaxed whitespace-pre-wrap">{section.content}</p>
+                        <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-wrap">{section.content}</p>
                       )}
                       {'items' in section && section.items && (
                         <ul className="space-y-1">
                           {section.items.map((item, i) => (
-                            <li key={i} className="text-[11px] text-slate-400 flex items-start gap-2 leading-relaxed">
+                            <li key={i} className="text-[14px] text-slate-400 flex items-start gap-2 leading-relaxed">
                               <span className={`mt-0.5 w-1.5 h-1.5 rounded-full shrink-0 ${
                                 section.id === "strengths" ? "bg-emerald-500" : section.id === "weaknesses" ? "bg-red-500" : "bg-amber-500"
                               }`} />
@@ -326,16 +326,16 @@ export default function PeerReviewPanel({ paperText, paperTitle, paperId, onClos
 
               {/* Verified Claims */}
               {result.verified_claims && result.verified_claims.length > 0 && (
-                <div className="bg-[#020B12] border border-[#1A3347] rounded-lg p-3">
+                <div className="bg-[#0a080f] border border-[#322154] rounded-lg p-3">
                   <div className="flex items-center gap-2 mb-2">
-                    <ShieldCheck className="w-3.5 h-3.5 text-teal-400" />
-                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-teal-400">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#8b5cf6]" />
+                    <span className="text-[12px] font-mono font-bold tracking-wider text-[#8b5cf6]">
                       Verified Claims ({result.verified_claims.length})
                     </span>
                   </div>
                   <div className="space-y-1.5 max-h-32 overflow-y-auto">
                     {result.verified_claims.map((claim, i) => (
-                      <div key={i} className="flex items-start gap-2 text-[10px]">
+                      <div key={i} className="flex items-start gap-2 text-[13px]">
                         <span className={`w-1.5 h-1.5 rounded-full mt-1 shrink-0 ${
                           claim.verdict === 'supported' ? 'bg-emerald-500' : claim.verdict === 'partial' ? 'bg-amber-500' : 'bg-red-500'
                         }`} />
@@ -345,7 +345,7 @@ export default function PeerReviewPanel({ paperText, paperTitle, paperId, onClos
                             href={`https://pubmed.ncbi.nlm.nih.gov/${claim.pmid}/`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-teal-500 hover:text-teal-300 shrink-0 inline-flex items-center gap-0.5"
+                            className="text-[#8b5cf6] hover:text-[#c4b5fd] shrink-0 inline-flex items-center gap-0.5"
                           >
                             <ExternalLink className="w-2.5 h-2.5" />
                           </a>

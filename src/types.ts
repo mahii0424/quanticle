@@ -16,9 +16,6 @@ export interface Profile {
     roadmap: any[];
     completed_at: string;
   } | null;
-  xp?: number;
-  level?: number;
-  streak_days?: number;
 }
 
 export interface Project {

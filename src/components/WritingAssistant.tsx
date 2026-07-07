@@ -53,7 +53,7 @@ export default function WritingAssistant({ profile, projects, papers, onPaywallT
     },
     editorProps: {
       attributes: {
-        class: "prose prose-invert max-w-none focus:outline-none min-h-[300px] p-4 text-xs text-slate-200 leading-relaxed font-serif select-text",
+        class: "prose prose-invert max-w-none focus:outline-none min-h-[300px] p-4 text-sm text-slate-200 leading-relaxed font-serif select-text",
       },
     },
   });
@@ -381,33 +381,33 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
       {/* Drawer overlay for deep link citation details */}
       {selectedClaimForDeepLink && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#071420] border border-[#1A3347] max-w-xl w-full p-6 rounded-xl space-y-4 shadow-2xl relative">
-            <span className="text-[9px] font-black text-teal-400 font-mono tracking-widest uppercase block">
+          <div className="bg-[#1f1634] border border-[#322154] max-w-xl w-full p-6 rounded-xl space-y-4 shadow-2xl relative">
+            <span className="text-[12px] font-black text-[#8b5cf6] font-mono tracking-widest block">
               Deep-Link Citation Verified Abstract Support
             </span>
 
-            <div className="space-y-3 font-sans text-xs">
+            <div className="space-y-3 font-sans text-sm">
               <div>
-                <span className="text-[10px] text-slate-500 uppercase font-bold font-mono">My Written Claim</span>
+                <span className="text-[13px] text-slate-500 font-bold font-mono">My Written Claim</span>
                 <p className="text-white font-serif italic bg-slate-950 p-3 border border-slate-800 rounded mt-1">
                   "{selectedClaimForDeepLink.claim}"
                 </p>
               </div>
 
               <div>
-                <span className="text-[10px] text-teal-400 uppercase font-bold font-mono">Exact Supporting Sentence From Abstract</span>
-                <p className="text-teal-300 font-serif bg-teal-500/5 p-3 border border-teal-500/20 rounded mt-1">
+                <span className="text-[13px] text-[#8b5cf6] font-bold font-mono">Exact Supporting Sentence From Abstract</span>
+                <p className="text-[#c4b5fd] font-serif bg-[#8b5cf6]/5 p-3 border border-[#8b5cf6]/20 rounded mt-1">
                   "{selectedClaimForDeepLink.supporting_sentence || "No supporting sentence found in the verified abstract."}"
                 </p>
               </div>
 
               <div>
-                <span className="text-[10px] text-slate-500 uppercase font-bold font-mono">Full Peer Citation</span>
-                <p className="text-slate-300 font-mono text-[11px] leading-relaxed mt-1">
+                <span className="text-[13px] text-slate-500 font-bold font-mono">Full Peer Citation</span>
+                <p className="text-slate-300 font-mono text-[14px] leading-relaxed mt-1">
                   {selectedClaimForDeepLink.citation || "N/A"}
                 </p>
                 {selectedClaimForDeepLink.pmid && (
-                  <p className="text-[10px] text-[#C8963E] mt-1 font-mono">PMID: {selectedClaimForDeepLink.pmid}</p>
+                  <p className="text-[13px] text-[#a3e635] mt-1 font-mono">PMID: {selectedClaimForDeepLink.pmid}</p>
                 )}
               </div>
             </div>
@@ -418,14 +418,14 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
                   href={`https://pubmed.ncbi.nlm.nih.gov/${selectedClaimForDeepLink.pmid}/`}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-3 py-1.5 bg-[#0C1F30] border border-[#1A3347] hover:border-teal-500 text-teal-400 font-bold font-mono text-[10px] uppercase rounded transition-colors"
+                  className="px-3 py-1.5 bg-[#322154] border border-[#322154] hover:border-[#8b5cf6] text-[#8b5cf6] font-bold font-mono text-[13px] rounded transition-colors"
                 >
                   View full paper on PubMed ↗
                 </a>
               )}
               <button
                 onClick={() => setSelectedClaimForDeepLink(null)}
-                className="px-3.5 py-1.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold rounded text-[10px] uppercase font-mono cursor-pointer transition-colors"
+                className="px-3.5 py-1.5 bg-[#8b5cf6] hover:bg-[#8b5cf6] text-slate-950 font-bold rounded text-[13px] font-mono cursor-pointer transition-colors"
               >
                 Close verification
               </button>
@@ -434,9 +434,9 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
         </div>
       )}        {/* Paper Citation Tray — click to insert formatted citation */}
         {papers && papers.length > 0 && (
-          <div className="bg-[#0C1F30] border border-[#1A3347] border-l-4 border-l-teal-500 p-3 flex items-center flex-wrap gap-2 text-xs">
-            <BookOpen className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-            <span className="text-[#7BA3B8] text-[10px] font-mono uppercase tracking-wider font-bold mr-1">Your Papers:</span>
+          <div className="bg-[#322154] border border-[#322154] border-l-4 border-l-[#8b5cf6] p-3 flex items-center flex-wrap gap-2 text-sm">
+            <BookOpen className="w-3.5 h-3.5 text-[#8b5cf6] shrink-0" />
+            <span className="text-[#8b5cf6] text-[13px] font-mono tracking-wider font-bold mr-1">Your Papers:</span>
             {papers.slice(0, 5).map((p: any) => (
               <button
                 key={p.id}
@@ -448,10 +448,10 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
                     setDraftContent(prev => prev + ` ${citation}`);
                   }
                 }}
-                className="px-2 py-0.5 bg-slate-950 border border-slate-800 hover:border-teal-500/40 text-slate-300 hover:text-teal-400 text-[9px] font-mono truncate max-w-[150px] transition-all cursor-pointer"
+                className="px-2 py-0.5 bg-slate-950 border border-slate-800 hover:border-[#8b5cf6]/40 text-slate-300 hover:text-[#8b5cf6] text-[12px] font-mono truncate max-w-[150px] transition-all cursor-pointer"
                 title="Click to insert citation"
               >
-                📄 {p.title?.substring(0, 30)}...
+                {p.title?.substring(0, 30)}...
               </button>
             ))}
           </div>
@@ -460,11 +460,11 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
         {/* Main Header Row */}
       <div className="p-6 bg-slate-900/50 border border-slate-800 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-            <FileText className="w-5 h-5 text-teal-400" />
+          <h2 className="text-2xl font-bold text-slate-100 flex items-center gap-2">
+            <FileText className="w-5 h-5 text-[#8b5cf6]" />
             Write with AI
           </h2>
-          <p className="text-slate-400 text-sm mt-1">
+          <p className="text-slate-400 text-base mt-1">
             Draft robust manuscript chapters with continuous peer-reviewed PubMed verification and integrity audits.
           </p>
         </div>
@@ -474,9 +474,9 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
             <button
               key={sec}
               onClick={() => setSelectedSection(sec)}
-              className={`px-3 py-1.5 text-[10px] font-mono font-bold uppercase border transition-all cursor-pointer ${
+              className={`px-3 py-1.5 text-[13px] font-mono font-bold border transition-all cursor-pointer ${
                 selectedSection === sec
-                  ? "bg-teal-500/10 border-teal-500 text-teal-400"
+                  ? "bg-[#8b5cf6]/10 border-[#8b5cf6] text-[#8b5cf6]"
                   : "border-slate-800 text-slate-400 hover:text-white"
               }`}
             >
@@ -491,7 +491,7 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
         <div className="lg:col-span-8 space-y-4">
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-              <span className="text-[9px] uppercase font-bold text-teal-400 font-mono tracking-wider block">
+              <span className="text-[12px] font-bold text-[#8b5cf6] font-mono tracking-wider block">
                 Active Chapter Workspace: <span className="text-white">{selectedSection}</span>
               </span>
 
@@ -499,7 +499,7 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
                 <button
                   onClick={handleGenerateSection}
                   disabled={isDrafting}
-                  className="px-3 py-1 bg-teal-500 hover:bg-teal-400 disabled:bg-teal-500/30 text-slate-950 font-bold text-[10px] font-mono uppercase tracking-wider rounded cursor-pointer flex items-center gap-1 transition-colors"
+                  className="px-3 py-1 bg-[#8b5cf6] hover:bg-[#8b5cf6] disabled:bg-[#8b5cf6]/30 text-slate-950 font-bold text-[13px] font-mono tracking-wider rounded cursor-pointer flex items-center gap-1 transition-colors"
                 >
                   {isDrafting ? <RefreshCw className="w-3 animate-spin" /> : <Sparkles className="w-3" />}
                   Draft with AI
@@ -508,7 +508,7 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
                 <button
                   onClick={handleAcademicIntegrityCheck}
                   disabled={isCheckingIntegrity || !draftContent}
-                  className="px-3 py-1 bg-[#0C1F30] border border-[#1A3347] hover:border-amber-500/50 text-amber-400 font-bold text-[10px] font-mono uppercase tracking-wider rounded cursor-pointer transition-colors"
+                  className="px-3 py-1 bg-[#322154] border border-[#322154] hover:border-amber-500/50 text-amber-400 font-bold text-[13px] font-mono tracking-wider rounded cursor-pointer transition-colors"
                 >
                   {isCheckingIntegrity ? "Auditing..." : "Integrity check"}
                 </button>
@@ -519,28 +519,28 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
             <div className="relative">
               {/* Toolbar */}
               <div className="flex flex-wrap gap-1 p-2 bg-slate-950 border border-slate-800 rounded-t-lg border-b-0">
-                <button onClick={() => editor?.chain().focus().toggleBold().run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[10px] cursor-pointer ${editor?.isActive('bold') ? 'bg-teal-500/20 text-teal-400' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Bold"><Bold className="w-3.5 h-3.5" /></button>
-                <button onClick={() => editor?.chain().focus().toggleItalic().run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[10px] cursor-pointer ${editor?.isActive('italic') ? 'bg-teal-500/20 text-teal-400' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Italic"><Italic className="w-3.5 h-3.5" /></button>
+                <button onClick={() => editor?.chain().focus().toggleBold().run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[13px] cursor-pointer ${editor?.isActive('bold') ? 'bg-[#8b5cf6]/20 text-[#8b5cf6]' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Bold"><Bold className="w-3.5 h-3.5" /></button>
+                <button onClick={() => editor?.chain().focus().toggleItalic().run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[13px] cursor-pointer ${editor?.isActive('italic') ? 'bg-[#8b5cf6]/20 text-[#8b5cf6]' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Italic"><Italic className="w-3.5 h-3.5" /></button>
                 <span className="w-px h-5 bg-slate-700 self-center" />
-                <button onClick={() => editor?.chain().focus().toggleHeading({ level: 1 }).run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[10px] cursor-pointer ${editor?.isActive('heading', { level: 1 }) ? 'bg-teal-500/20 text-teal-400' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Heading 1"><Heading1 className="w-3.5 h-3.5" /></button>
-                <button onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[10px] cursor-pointer ${editor?.isActive('heading', { level: 2 }) ? 'bg-teal-500/20 text-teal-400' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Heading 2"><Heading2 className="w-3.5 h-3.5" /></button>
-                <button onClick={() => editor?.chain().focus().toggleHeading({ level: 3 }).run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[10px] cursor-pointer ${editor?.isActive('heading', { level: 3 }) ? 'bg-teal-500/20 text-teal-400' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Heading 3"><Heading3 className="w-3.5 h-3.5" /></button>
+                <button onClick={() => editor?.chain().focus().toggleHeading({ level: 1 }).run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[13px] cursor-pointer ${editor?.isActive('heading', { level: 1 }) ? 'bg-[#8b5cf6]/20 text-[#8b5cf6]' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Heading 1"><Heading1 className="w-3.5 h-3.5" /></button>
+                <button onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[13px] cursor-pointer ${editor?.isActive('heading', { level: 2 }) ? 'bg-[#8b5cf6]/20 text-[#8b5cf6]' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Heading 2"><Heading2 className="w-3.5 h-3.5" /></button>
+                <button onClick={() => editor?.chain().focus().toggleHeading({ level: 3 }).run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[13px] cursor-pointer ${editor?.isActive('heading', { level: 3 }) ? 'bg-[#8b5cf6]/20 text-[#8b5cf6]' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Heading 3"><Heading3 className="w-3.5 h-3.5" /></button>
                 <span className="w-px h-5 bg-slate-700 self-center" />
-                <button onClick={() => editor?.chain().focus().toggleBulletList().run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[10px] cursor-pointer ${editor?.isActive('bulletList') ? 'bg-teal-500/20 text-teal-400' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Bullet List"><List className="w-3.5 h-3.5" /></button>
-                <button onClick={() => editor?.chain().focus().toggleOrderedList().run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[10px] cursor-pointer ${editor?.isActive('orderedList') ? 'bg-teal-500/20 text-teal-400' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Numbered List"><ListOrdered className="w-3.5 h-3.5" /></button>
-                <button onClick={() => editor?.chain().focus().toggleBlockquote().run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[10px] cursor-pointer ${editor?.isActive('blockquote') ? 'bg-teal-500/20 text-teal-400' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Block Quote"><Quote className="w-3.5 h-3.5" /></button>
-                <button onClick={() => editor?.chain().focus().toggleHighlight().run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[10px] cursor-pointer ${editor?.isActive('highlight') ? 'bg-teal-500/20 text-teal-400' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Highlight"><Highlighter className="w-3.5 h-3.5" /></button>
+                <button onClick={() => editor?.chain().focus().toggleBulletList().run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[13px] cursor-pointer ${editor?.isActive('bulletList') ? 'bg-[#8b5cf6]/20 text-[#8b5cf6]' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Bullet List"><List className="w-3.5 h-3.5" /></button>
+                <button onClick={() => editor?.chain().focus().toggleOrderedList().run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[13px] cursor-pointer ${editor?.isActive('orderedList') ? 'bg-[#8b5cf6]/20 text-[#8b5cf6]' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Numbered List"><ListOrdered className="w-3.5 h-3.5" /></button>
+                <button onClick={() => editor?.chain().focus().toggleBlockquote().run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[13px] cursor-pointer ${editor?.isActive('blockquote') ? 'bg-[#8b5cf6]/20 text-[#8b5cf6]' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Block Quote"><Quote className="w-3.5 h-3.5" /></button>
+                <button onClick={() => editor?.chain().focus().toggleHighlight().run()} className={`p-1.5 min-h-[44px] min-w-[44px] rounded text-[13px] cursor-pointer ${editor?.isActive('highlight') ? 'bg-[#8b5cf6]/20 text-[#8b5cf6]' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`} title="Highlight"><Highlighter className="w-3.5 h-3.5" /></button>
                 <span className="w-px h-5 bg-slate-700 self-center" />
-                <span className="text-[8px] text-slate-500 font-mono self-center">
+                <span className="text-[11px] text-slate-500 font-mono self-center">
                   {stats.words} words | {stats.chars} chars
                 </span>
               </div>
               <EditorContent editor={editor} />
               {/* Ghost text overlay */}
               {showGhostText && ghostText && (
-                <div className="absolute bottom-4 left-4 right-4 pointer-events-none text-xs text-slate-600 italic font-serif leading-relaxed">
+                <div className="absolute bottom-4 left-4 right-4 pointer-events-none text-sm text-slate-600 italic font-serif leading-relaxed">
                   {ghostText}
-                  <span className="text-teal-500 text-[9px] ml-2 font-mono not-italic">[Tab to accept]</span>
+                  <span className="text-[#8b5cf6] text-[12px] ml-2 font-mono not-italic">[Tab to accept]</span>
                 </div>
               )}
             </div>
@@ -548,12 +548,12 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
             {/* Selection tools panel */}
             <div className="flex flex-wrap justify-between items-center gap-3 pt-2 border-t border-slate-800/60">
               <div className="flex items-center gap-1.5">
-                <span className="text-[10px] text-slate-500 uppercase font-bold font-mono">Format Export:</span>
+                <span className="text-[13px] text-slate-500 font-bold font-mono">Format Export:</span>
                 {["txt", "md", "latex", "doc"].map(fmt => (
                   <button
                     key={fmt}
                     onClick={() => handleExport(fmt as any)}
-                    className="px-2 py-0.5 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded text-[10px] text-slate-400 uppercase font-mono tracking-wider cursor-pointer"
+                    className="px-2 py-0.5 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded text-[13px] text-slate-400 font-mono tracking-wider cursor-pointer"
                   >
                     .{fmt}
                   </button>
@@ -562,11 +562,11 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
 
               {selectedTextToImprove && (
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] text-teal-400 font-mono">Selection registered</span>
+                  <span className="text-[13px] text-[#8b5cf6] font-mono">Selection registered</span>
                   <button
                     onClick={handleImproveParagraph}
                     disabled={isImproving}
-                    className="px-3 py-1 bg-teal-500/10 hover:bg-teal-500/20 border border-teal-500/30 text-teal-400 rounded text-[10px] font-mono font-bold uppercase cursor-pointer"
+                    className="px-3 py-1 bg-[#8b5cf6]/10 hover:bg-[#8b5cf6]/20 border border-[#8b5cf6]/30 text-[#8b5cf6] rounded text-[13px] font-mono font-bold cursor-pointer"
                   >
                     {isImproving ? "Rewriting..." : "Improve selection"}
                   </button>
@@ -575,8 +575,8 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
             </div>
 
             {/* Quick Helper instructions for paragraph selection */}
-            <p className="text-[10px] text-slate-500 leading-normal">
-              💡 <span className="font-bold">Pro Tip:</span> Paste or select any sentence in your editor, then set selection in input below to polish phrasing and auto-verify references.
+            <p className="text-[13px] text-slate-500 leading-normal">
+              <span className="font-bold">Pro Tip:</span> Paste or select any sentence in your editor, then set selection in input below to polish phrasing and auto-verify references.
             </p>
             
             <div className="space-y-1">
@@ -585,35 +585,35 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
                 placeholder="Paste paragraph to polish..."
                 value={selectedTextToImprove}
                 onChange={(e) => setSelectedTextToImprove(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-xs text-slate-300 focus:outline-none"
+                className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-sm text-slate-300 focus:outline-none"
               />
             </div>
           </div>
 
           {/* Diff view card */}
           {improvedResult && (
-            <div className="bg-slate-900 border border-teal-500/30 rounded-xl p-5 space-y-3.5">
-              <span className="text-[9px] uppercase font-bold text-teal-400 font-mono tracking-wider block">Polished Suggestion Diff</span>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed font-serif">
+            <div className="bg-slate-900 border border-[#8b5cf6]/30 rounded-xl p-5 space-y-3.5">
+              <span className="text-[12px] font-bold text-[#8b5cf6] font-mono tracking-wider block">Polished Suggestion Diff</span>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm leading-relaxed font-serif">
                 <div className="bg-rose-950/10 p-3.5 border border-rose-500/15 rounded">
-                  <span className="text-[9px] uppercase font-bold text-rose-400 block font-mono mb-2">Original phrasing</span>
+                  <span className="text-[12px] font-bold text-rose-400 block font-mono mb-2">Original phrasing</span>
                   <p className="text-rose-200/80 italic">{improvedResult.original}</p>
                 </div>
                 <div className="bg-emerald-950/10 p-3.5 border border-emerald-500/15 rounded">
-                  <span className="text-[9px] uppercase font-bold text-emerald-400 block font-mono mb-2">Polished human voice</span>
+                  <span className="text-[12px] font-bold text-emerald-400 block font-mono mb-2">Polished human voice</span>
                   <p className="text-emerald-200">{improvedResult.improved}</p>
                 </div>
               </div>
               <div className="flex justify-end gap-2 pt-1">
                 <button
                   onClick={() => setImprovedResult(null)}
-                  className="px-3 py-1.5 bg-slate-850 hover:bg-slate-800 text-slate-300 rounded text-[10px] font-mono font-bold uppercase cursor-pointer"
+                  className="px-3 py-1.5 bg-slate-850 hover:bg-slate-800 text-slate-300 rounded text-[13px] font-mono font-bold cursor-pointer"
                 >
                   Discard
                 </button>
                 <button
                   onClick={applyImprovedDiff}
-                  className="px-3.5 py-1.5 bg-teal-500 hover:bg-teal-400 text-slate-950 rounded text-[10px] font-mono font-bold uppercase cursor-pointer"
+                  className="px-3.5 py-1.5 bg-[#8b5cf6] hover:bg-[#8b5cf6] text-slate-950 rounded text-[13px] font-mono font-bold cursor-pointer"
                 >
                   Apply Polished Text
                 </button>
@@ -626,10 +626,10 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
         <div className="lg:col-span-4 space-y-4">
           {/* Word Count & Readability Stats */}
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
-            <span className="text-[9px] uppercase font-bold text-teal-400 font-mono tracking-wider block border-b border-slate-800 pb-1.5">
+            <span className="text-[12px] font-bold text-[#8b5cf6] font-mono tracking-wider block border-b border-slate-800 pb-1.5">
               Document Statistics
             </span>
-            <div className="space-y-1.5 text-[10px] font-mono">
+            <div className="space-y-1.5 text-[13px] font-mono">
               <div className="flex justify-between"><span className="text-slate-500">Words</span><span className="text-white font-bold">{stats.words}</span></div>
               <div className="flex justify-between"><span className="text-slate-500">Characters</span><span className="text-white font-bold">{stats.chars}</span></div>
               <div className="flex justify-between"><span className="text-slate-500">Sentences</span><span className="text-white font-bold">{stats.sentences}</span></div>
@@ -638,23 +638,23 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
               <div className="flex justify-between"><span className="text-slate-500">Reading Time</span><span className="text-white font-bold">{stats.readingTime} min</span></div>
             </div>
             {showGhostText && ghostText && (
-              <div className="p-2 bg-slate-950 border border-teal-500/20 rounded text-[9px] text-slate-400 italic leading-relaxed">
-                <span className="text-teal-400 font-bold block text-[8px] uppercase mb-0.5">Suggestion Ready</span>
+              <div className="p-2 bg-slate-950 border border-[#8b5cf6]/20 rounded text-[12px] text-slate-400 italic leading-relaxed">
+                <span className="text-[#8b5cf6] font-bold block text-[11px] mb-0.5">Suggestion Ready</span>
                 "{ghostText.substring(0, 60)}..."
-                <span className="block text-[8px] text-teal-500 mt-1">Press Tab to accept</span>
+                <span className="block text-[11px] text-[#8b5cf6] mt-1">Press Tab to accept</span>
               </div>
             )}
           </div>
 
           {/* Factual Claims Audits panel */}
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
-            <span className="text-[9px] uppercase font-bold text-teal-400 font-mono tracking-wider block border-b border-slate-800 pb-1.5">
+            <span className="text-[12px] font-bold text-[#8b5cf6] font-mono tracking-wider block border-b border-slate-800 pb-1.5">
               Continuous PubMed Claims Audit
             </span>
 
             {isVerifying && (
-              <div className="py-8 text-center text-slate-500 text-xs space-y-2 font-mono">
-                <RefreshCw className="w-5 h-5 animate-spin mx-auto text-teal-500" />
+              <div className="py-8 text-center text-slate-500 text-sm space-y-2 font-mono">
+                <RefreshCw className="w-5 h-5 animate-spin mx-auto text-[#8b5cf6]" />
                 <div>Scrutinizing factual claims against PubMed...</div>
               </div>
             )}
@@ -665,23 +665,23 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
                   <div
                     key={idx}
                     onClick={() => setSelectedClaimForDeepLink(claim)}
-                    className="p-3 bg-slate-950 rounded-lg border border-slate-850 hover:border-teal-500/25 transition-all cursor-pointer space-y-1.5 text-left"
+                    className="p-3 bg-slate-950 rounded-lg border border-slate-850 hover:border-[#8b5cf6]/25 transition-all cursor-pointer space-y-1.5 text-left"
                   >
                     <div className="flex items-center gap-1.5">
                       <span className={`w-1.5 h-1.5 rounded-full ${
                         claim.verdict === "supported" ? "bg-emerald-400" :
                         claim.verdict === "partial" ? "bg-amber-400" : "bg-rose-400"
                       }`} />
-                      <span className="text-[9px] font-mono font-bold text-slate-500 uppercase">Claim [{idx + 1}]</span>
-                      <span className={`text-[8px] font-mono font-black uppercase px-1 ml-auto border rounded ${
+                      <span className="text-[12px] font-mono font-bold text-slate-500 ">Claim [{idx + 1}]</span>
+                      <span className={`text-[11px] font-mono font-black px-1 ml-auto border rounded ${
                         claim.verdict === "supported" ? "text-emerald-400 border-emerald-500/20" :
                         claim.verdict === "partial" ? "text-amber-400 border-amber-500/20" : "text-rose-400 border-rose-500/20"
                       }`}>
                         {claim.verdict}
                       </span>
                     </div>
-                    <p className="text-[11px] font-serif text-slate-300 leading-normal italic line-clamp-2">"{claim.claim}"</p>
-                    <div className="flex items-center justify-between text-[9px] font-mono text-teal-400 pt-0.5">
+                    <p className="text-[14px] font-serif text-slate-300 leading-normal italic line-clamp-2">"{claim.claim}"</p>
+                    <div className="flex items-center justify-between text-[12px] font-mono text-[#8b5cf6] pt-0.5">
                       <span>Inspect verification support</span>
                       <ArrowRight className="w-3 h-3" />
                     </div>
@@ -691,7 +691,7 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
             )}
 
             {!isVerifying && verifiedClaims.length === 0 && (
-              <p className="text-[11.5px] text-slate-500 italic font-mono text-center py-6">
+              <p className="text-[14px] text-slate-500 italic font-mono text-center py-6">
                 No active PubMed verification claims generated yet.
               </p>
             )}
@@ -700,35 +700,35 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
           {/* Academic Integrity Results Panel (Honest Framing) */}
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
             <div className="border-b border-slate-800 pb-1.5">
-              <span className="text-[9px] uppercase font-bold text-amber-500 font-mono tracking-wider block">
+              <span className="text-[12px] font-bold text-amber-500 font-mono tracking-wider block">
                 Academic Integrity Guidance Check
               </span>
-              <p className="text-[9.5px] text-slate-500 leading-normal mt-1">
-                ⚠️ <span className="font-bold">Honest Framing Notice:</span> This utility assists researchers to formulate texts in their unique voice and cross-examine references. It is not an official institutional plagiarism/detector service.
+              <p className="text-[12px] text-slate-500 leading-normal mt-1">
+                <span className="font-bold">Honest Framing Notice:</span> This utility assists researchers to formulate texts in their unique voice and cross-examine references. It is not an official institutional plagiarism/detector service.
               </p>
             </div>
 
             {isCheckingIntegrity && (
-              <div className="py-12 text-center text-slate-500 text-xs space-y-3 font-mono">
+              <div className="py-12 text-center text-slate-500 text-sm space-y-3 font-mono">
                 <RefreshCw className="w-6 h-6 animate-spin mx-auto text-amber-500" />
                 <div className="max-w-xs mx-auto leading-normal">{integrityStatus}</div>
               </div>
             )}
 
             {!isCheckingIntegrity && integrityResults && (
-              <div className="space-y-4 max-h-[420px] overflow-y-auto text-xs">
+              <div className="space-y-4 max-h-[420px] overflow-y-auto text-sm">
                 {/* 1. Flagged AI-Style sentences */}
                 {integrityResults.aiGeneratedSections.length > 0 && (
                   <div className="space-y-2">
-                    <span className="text-[9px] uppercase font-bold text-amber-500 font-mono">Flagged Formulations</span>
+                    <span className="text-[12px] font-bold text-amber-500 font-mono">Flagged Formulations</span>
                     <div className="space-y-2">
                       {integrityResults.aiGeneratedSections.map((sec, i) => (
                         <div key={i} className="bg-slate-950 p-2.5 rounded border border-slate-850 space-y-1.5 text-left leading-normal">
                           <p className="text-rose-300 font-serif italic">"{sec.text}"</p>
-                          <div className="text-[10px] text-slate-400">
+                          <div className="text-[13px] text-slate-400">
                             <span className="font-bold text-slate-500">Reason:</span> {sec.reason}
                           </div>
-                          <div className="text-[10px] text-emerald-400">
+                          <div className="text-[13px] text-emerald-400">
                             <span className="font-bold text-slate-500">Suggested:</span> "{sec.suggestion}"
                           </div>
                         </div>
@@ -740,8 +740,8 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
                 {/* 2. Voice suggestions */}
                 {integrityResults.voiceSuggestions.length > 0 && (
                   <div className="space-y-1">
-                    <span className="text-[9px] uppercase font-bold text-teal-400 font-mono">Academic Voice Tuning</span>
-                    <ul className="list-disc list-inside space-y-1 text-[11px] text-slate-300 leading-relaxed font-sans pl-1">
+                    <span className="text-[12px] font-bold text-[#8b5cf6] font-mono">Academic Voice Tuning</span>
+                    <ul className="list-disc list-inside space-y-1 text-[14px] text-slate-300 leading-relaxed font-sans pl-1">
                       {integrityResults.voiceSuggestions.map((s, idx) => (
                         <li key={idx}>{s}</li>
                       ))}
@@ -752,12 +752,12 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
                 {/* 3. Citation checks */}
                 {integrityResults.citationFlags.length > 0 && (
                   <div className="space-y-2 pt-1">
-                    <span className="text-[9px] uppercase font-bold text-blue-400 font-mono">Uncited Claims Flagged</span>
+                    <span className="text-[12px] font-bold text-blue-400 font-mono">Uncited Claims Flagged</span>
                     <div className="space-y-1.5">
                       {integrityResults.citationFlags.map((flag, i) => (
                         <div key={i} className="bg-slate-950 p-2.5 rounded border border-slate-850 space-y-1 text-left">
                           <p className="text-slate-300 font-serif leading-normal">"{flag.text}"</p>
-                          <div className="text-[10px] text-teal-400 font-mono">
+                          <div className="text-[13px] text-[#8b5cf6] font-mono">
                             <span className="text-slate-500">Search PubMed:</span> "{flag.query}"
                           </div>
                         </div>
@@ -769,7 +769,7 @@ Return ONLY a valid JSON object in this exact schema. Do not output markdown cod
             )}
 
             {!isCheckingIntegrity && !integrityResults && (
-              <p className="text-[11.5px] text-slate-500 italic font-mono text-center py-6">
+              <p className="text-[14px] text-slate-500 italic font-mono text-center py-6">
                 Click 'Integrity check' above to audit phrasing style and uncited assertions.
               </p>
             )}

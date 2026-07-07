@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { supabase } from '../lib/supabase';
+import quanticleIcon from '../assets/quanticle-logo-icon.png';
 
 export default function AuthGate() {
   const [email, setEmail] = useState('');
@@ -45,36 +46,36 @@ export default function AuthGate() {
   return (
     <div
       className="min-h-screen flex items-center justify-center"
-      style={{ background: '#020B12' }}
+      style={{ background: '#0a080f' }}
     >
       <div className="w-full max-w-md p-8 space-y-6">
         {/* Logo */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-[#00C2A8]/10 border border-[#00C2A8]/30">
-            <span className="text-2xl font-black text-[#00C2A8] font-mono">Q</span>
+          <div className="inline-flex items-center justify-center">
+            <img src={quanticleIcon} alt="Quanticle" className="h-14 w-auto" />
           </div>
-          <h1 className="text-2xl font-black text-white font-display tracking-tight">
+          <h1 className="text-3xl font-black text-white font-display tracking-tight">
             Quanticle
           </h1>
-          <p className="text-xs text-[#7BA3B8] max-w-xs mx-auto leading-relaxed">
+          <p className="text-sm text-[#8b5cf6] max-w-xs mx-auto leading-relaxed">
             AI-powered research for the next generation of scientists.
           </p>
         </div>
 
         {sent ? (
-          <div className="p-6 bg-[#071420] border border-[#1A3347] rounded-xl text-center space-y-4">
-            <div className="w-12 h-12 mx-auto rounded-full bg-[#00C2A8]/10 flex items-center justify-center">
-              <span className="text-2xl">✓</span>
+          <div className="p-6 bg-[#1f1634] border border-[#322154] rounded-xl text-center space-y-4">
+            <div className="w-12 h-12 mx-auto rounded-full bg-[#8b5cf6]/10 flex items-center justify-center">
+              <span className="text-3xl"></span>
             </div>
-            <p className="text-sm text-[#00C2A8] font-bold">
+            <p className="text-base text-[#8b5cf6] font-bold">
               Check your email for a login link.
             </p>
-            <p className="text-xs text-[#7BA3B8]">
+            <p className="text-sm text-[#8b5cf6]">
               If you don't see it, check your spam folder.
             </p>
             <button
               onClick={() => setSent(false)}
-              className="text-xs text-[#C8963E] hover:underline font-mono"
+              className="text-sm text-[#a3e635] hover:underline font-mono"
             >
               Try a different email
             </button>
@@ -88,12 +89,12 @@ export default function AuthGate() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address"
-                className="w-full bg-[#071420] border border-[#1A3347] rounded-lg px-4 py-3 text-sm text-white placeholder-[#3D6478] focus:border-[#00C2A8] focus:outline-none font-mono"
+                className="w-full bg-[#1f1634] border border-[#322154] rounded-lg px-4 py-3 text-base text-white placeholder-[rgba(196,181,253,0.5)] focus:border-[#8b5cf6] focus:outline-none font-mono"
               />
             </div>
 
             {error && (
-              <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg text-xs text-rose-300">
+              <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg text-sm text-rose-300">
                 {error}
               </div>
             )}
@@ -101,17 +102,17 @@ export default function AuthGate() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-[#00C2A8] hover:bg-[#00C2A8]/90 text-slate-950 font-bold text-sm rounded-lg transition-all disabled:opacity-40 cursor-pointer uppercase tracking-wider"
+              className="w-full py-3 bg-[#8b5cf6] hover:bg-[#8b5cf6]/90 text-slate-950 font-bold text-base rounded-lg transition-all disabled:opacity-40 cursor-pointer tracking-wider"
             >
               {loading ? 'Sending...' : 'Send magic link'}
             </button>
 
             <div className="relative py-3">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-[#1A3347]" />
+                <div className="w-full border-t border-[#322154]" />
               </div>
               <div className="relative flex justify-center">
-                <span className="px-3 bg-[#020B12] text-xs text-[#3D6478] font-mono">or</span>
+                <span className="px-3 bg-[#0a080f] text-sm text-[rgba(196,181,253,0.5)] font-mono">or</span>
               </div>
             </div>
 
@@ -119,7 +120,7 @@ export default function AuthGate() {
               type="button"
               onClick={handleGoogleLogin}
               disabled={googleLoading}
-              className="w-full py-3 bg-white hover:bg-gray-100 text-slate-950 font-bold text-sm rounded-lg transition-all disabled:opacity-40 cursor-pointer flex items-center justify-center gap-3"
+              className="w-full py-3 bg-white hover:bg-gray-100 text-slate-950 font-bold text-base rounded-lg transition-all disabled:opacity-40 cursor-pointer flex items-center justify-center gap-3"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" />
@@ -132,7 +133,7 @@ export default function AuthGate() {
           </form>
         )}
 
-        <p className="text-center text-[9px] text-[#3D6478] font-mono">
+        <p className="text-center text-[12px] text-[rgba(196,181,253,0.5)] font-mono">
           By signing in, you agree to our Terms of Service.
         </p>
       </div>

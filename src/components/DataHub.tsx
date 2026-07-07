@@ -348,11 +348,11 @@ export default function DataHub() {
       
       {/* Title */}
       <div className="p-6 bg-slate-900/50 border border-slate-800 rounded-xl">
-        <h2 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-          <Database className="w-5 h-5 text-teal-400" />
+        <h2 className="text-2xl font-bold text-slate-100 flex items-center gap-2">
+          <Database className="w-5 h-5 text-[#8b5cf6]" />
           Data Hub & Grid Analyzer
         </h2>
-        <p className="text-slate-400 text-sm mt-1">
+        <p className="text-slate-400 text-base mt-1">
           Upload experimental CSV grids, select numerical axes configurations, and plot customizable charts locally using Recharts.
         </p>
       </div>
@@ -361,12 +361,12 @@ export default function DataHub() {
         
         {/* CSV Upload / axis configuration column */}
         <div className="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4 h-fit">
-          <h3 className="font-semibold text-xs text-slate-400 uppercase tracking-wider pb-2 border-b border-slate-800/80">
+          <h3 className="font-semibold text-sm text-slate-400 tracking-wider pb-2 border-b border-slate-800/80">
             Configure Grid Inputs
           </h3>
 
           {errorStatus && (
-            <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs rounded-lg flex gap-2">
+            <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm rounded-lg flex gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0" />
               <span>{errorStatus}</span>
             </div>
@@ -374,58 +374,58 @@ export default function DataHub() {
 
           {/* Manual Input File Selector */}
           <div className="space-y-2">
-            <label className="block text-xs font-semibold text-slate-400 uppercase leading-snug">
+            <label className="block text-sm font-semibold text-slate-400 leading-snug">
               1. Import CSV Spreadsheet
             </label>
-            <div className="relative border border-slate-800 hover:border-teal-500/30 rounded-lg p-3 bg-slate-950/40 text-center cursor-pointer transition-all">
+            <div className="relative border border-slate-800 hover:border-[#8b5cf6]/30 rounded-lg p-3 bg-slate-950/40 text-center cursor-pointer transition-all">
               <input
                 type="file"
                 accept=".csv"
                 onChange={handleCSVUpload}
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
               />
-              <span className="text-xs text-slate-300 font-medium">Click to Select CSV File</span>
-              <p className="text-[10px] text-slate-500 mt-0.5">Spreadsheets parsed secure locally.</p>
+              <span className="text-sm text-slate-300 font-medium">Click to Select CSV File</span>
+              <p className="text-[13px] text-slate-500 mt-0.5">Spreadsheets parsed secure locally.</p>
             </div>
           </div>
 
           {/* Selectors */}
           {headers.length > 0 && (
             <div className="space-y-3.5 pt-3 border-t border-slate-800/80 animate-fade-in">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">Parameters Mapping</span>
+              <span className="text-[13px] font-bold text-slate-500 tracking-widest block">Parameters Mapping</span>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-400 mb-1">X-AXIS PIXEL (Horizontal)</label>
+                <label className="block text-sm font-semibold text-slate-400 mb-1">X-AXIS PIXEL (Horizontal)</label>
                 <select
                   value={xAxisKey}
                   onChange={(e) => setXAxisKey(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1.5 text-xs text-slate-200"
+                  className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1.5 text-sm text-slate-200"
                 >
                   {headers.map(h => <option key={h} value={h}>{h}</option>)}
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-400 mb-1">Y-AXIS PLOT (Vertical)</label>
+                <label className="block text-sm font-semibold text-slate-400 mb-1">Y-AXIS PLOT (Vertical)</label>
                 <select
                   value={yAxisKey}
                   onChange={(e) => setYAxisKey(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1.5 text-xs text-slate-200"
+                  className="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1.5 text-sm text-slate-200"
                 >
                   {headers.map(h => <option key={h} value={h}>{h}</option>)}
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-400 mb-1 text-left">CHART TEMPLATE TYPE</label>
+                <label className="block text-sm font-semibold text-slate-400 mb-1 text-left">Chart Template Type</label>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5">
                   {(["line", "bar", "scatter", "area"] as const).map(type => (
                     <button
                       key={type}
                       onClick={() => setChartType(type)}
-                      className={`py-1.5 rounded text-xs font-semibold uppercase tracking-wider cursor-pointer border ${
+                      className={`py-1.5 rounded text-sm font-semibold tracking-wider cursor-pointer border ${
                         chartType === type
-                          ? "bg-teal-500/15 border-teal-500 text-teal-400"
+                          ? "bg-[#8b5cf6]/15 border-[#8b5cf6] text-[#8b5cf6]"
                           : "bg-slate-950/20 border-slate-850 text-slate-500 hover:text-slate-350"
                       }`}
                     >
@@ -450,21 +450,21 @@ export default function DataHub() {
                   <Trash2 className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-100">Clear All Loaded Data?</h4>
-                  <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                  <h4 className="text-base font-bold text-slate-100">Clear All Loaded Data?</h4>
+                  <p className="text-sm text-slate-400 mt-1.5 leading-relaxed">
                     This will wipe the currently loaded dataset from local state and reset your active analysis workspace. This action cannot be undone.
                   </p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1">
                   <button
                     onClick={() => setShowClearConfirm(false)}
-                    className="py-2 bg-slate-800 hover:bg-slate-750 text-slate-300 font-semibold rounded text-xs transition-colors cursor-pointer"
+                    className="py-2 bg-slate-800 hover:bg-slate-750 text-slate-300 font-semibold rounded text-sm transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={handleClearData}
-                    className="py-2 bg-rose-600 hover:bg-rose-500 text-white font-semibold rounded text-xs transition-colors cursor-pointer"
+                    className="py-2 bg-rose-600 hover:bg-rose-500 text-white font-semibold rounded text-sm transition-colors cursor-pointer"
                   >
                     Yes, Wipe Data
                   </button>
@@ -475,17 +475,17 @@ export default function DataHub() {
 
           {/* Header & View Switcher */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-            <h3 className="font-semibold text-slate-200 text-xs flex items-center gap-1.5 uppercase tracking-wider">
-              {viewMode === "chart" ? <Activity className="w-3.5 h-3.5 text-teal-400" /> : <Table className="w-3.5 h-3.5 text-teal-400" />}
+            <h3 className="font-semibold text-slate-200 text-sm flex items-center gap-1.5 tracking-wider">
+              {viewMode === "chart" ? <Activity className="w-3.5 h-3.5 text-[#8b5cf6]" /> : <Table className="w-3.5 h-3.5 text-[#8b5cf6]" />}
               {viewMode === "chart" ? "Dynamic Plotting Canvas" : "Experimental Grid Ledger"}
             </h3>
             
             <div className="flex bg-slate-950 p-0.5 border border-slate-850 rounded-lg">
               <button
                 onClick={() => setViewMode("chart")}
-                className={`px-3 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-all ${
+                className={`px-3 py-1 rounded-md text-sm font-semibold flex items-center gap-1.5 cursor-pointer transition-all ${
                   viewMode === "chart"
-                    ? "bg-teal-500/15 text-teal-400 font-bold border border-teal-500/20"
+                    ? "bg-[#8b5cf6]/15 text-[#8b5cf6] font-bold border border-[#8b5cf6]/20"
                     : "text-slate-500 hover:text-slate-300 border border-transparent"
                 }`}
               >
@@ -494,9 +494,9 @@ export default function DataHub() {
               </button>
               <button
                 onClick={() => setViewMode("table")}
-                className={`px-3 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-all ${
+                className={`px-3 py-1 rounded-md text-sm font-semibold flex items-center gap-1.5 cursor-pointer transition-all ${
                   viewMode === "table"
-                    ? "bg-teal-500/15 text-teal-400 font-bold border border-teal-500/20"
+                    ? "bg-[#8b5cf6]/15 text-[#8b5cf6] font-bold border border-[#8b5cf6]/20"
                     : "text-slate-500 hover:text-slate-300 border border-transparent"
                 }`}
               >
@@ -520,7 +520,7 @@ export default function DataHub() {
                     placeholder="Search column values (real-time)..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 hover:border-slate-700 focus:border-teal-500/50 rounded pl-8.5 pr-2.5 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none transition-colors"
+                    className="w-full bg-slate-950 border border-slate-800 hover:border-slate-700 focus:border-[#8b5cf6]/50 rounded pl-8.5 pr-2.5 py-1.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-colors"
                   />
                   {searchQuery && (
                     <button
@@ -535,7 +535,7 @@ export default function DataHub() {
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={handleDownloadCSV}
-                    className="px-3 py-1.5 bg-slate-900 hover:bg-slate-850 text-teal-400 border border-slate-800 hover:border-teal-500/30 font-mono font-bold text-[10px] rounded-lg flex items-center gap-1.5 cursor-pointer transition-colors"
+                    className="px-3 py-1.5 bg-slate-900 hover:bg-slate-850 text-[#8b5cf6] border border-slate-800 hover:border-[#8b5cf6]/30 font-mono font-bold text-[13px] rounded-lg flex items-center gap-1.5 cursor-pointer transition-colors"
                     title="Download CSV"
                   >
                     <Download className="w-3.5 h-3.5" />
@@ -544,7 +544,7 @@ export default function DataHub() {
                   
                   <button
                     onClick={() => setShowClearConfirm(true)}
-                    className="px-3 py-1.5 bg-slate-900 hover:bg-rose-950/20 text-rose-400 border border-slate-800 hover:border-rose-500/30 font-mono font-bold text-[10px] rounded-lg flex items-center gap-1.5 cursor-pointer transition-colors"
+                    className="px-3 py-1.5 bg-slate-900 hover:bg-rose-950/20 text-rose-400 border border-slate-800 hover:border-rose-500/30 font-mono font-bold text-[13px] rounded-lg flex items-center gap-1.5 cursor-pointer transition-colors"
                     title="Wipe active loaded dataset"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -565,7 +565,7 @@ export default function DataHub() {
                           <YAxis stroke="#64748b" fontSize={10} />
                           <Tooltip contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155" }} />
                           <Legend verticalAlign="top" height={36} />
-                          <Line type="monotone" dataKey={yAxisKey} stroke="#14b8a6" strokeWidth={3} dot={{ fill: "#14b8a6", radius: 3 }} />
+                          <Line type="monotone" dataKey={yAxisKey} stroke="#8b5cf6" strokeWidth={3} dot={{ fill: "#8b5cf6", radius: 3 }} />
                         </LineChart>
                       ) : chartType === "bar" ? (
                         <BarChart data={filteredData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
@@ -574,7 +574,7 @@ export default function DataHub() {
                           <YAxis stroke="#64748b" fontSize={10} />
                           <Tooltip contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155" }} />
                           <Legend verticalAlign="top" height={36} />
-                          <Bar dataKey={yAxisKey} fill="#14b8a6" radius={[4, 4, 0, 0]} />
+                          <Bar dataKey={yAxisKey} fill="#8b5cf6" radius={[4, 4, 0, 0]} />
                         </BarChart>
                       ) : chartType === "area" ? (
                         <AreaChart data={filteredData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
@@ -583,7 +583,7 @@ export default function DataHub() {
                           <YAxis stroke="#64748b" fontSize={10} />
                           <Tooltip contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155" }} />
                           <Legend verticalAlign="top" height={36} />
-                          <Area type="monotone" dataKey={yAxisKey} stroke="#14b8a6" fill="#14b8a6" fillOpacity={0.15} />
+                          <Area type="monotone" dataKey={yAxisKey} stroke="#8b5cf6" fill="#8b5cf6" fillOpacity={0.15} />
                         </AreaChart>
                       ) : (
                         <ScatterChart margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
@@ -592,35 +592,35 @@ export default function DataHub() {
                           <YAxis type="number" dataKey={yAxisKey} name={yAxisKey} stroke="#64748b" fontSize={10} />
                           <Tooltip contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155" }} />
                           <Legend verticalAlign="top" height={36} />
-                          <Scatter name={`${xAxisKey} vs ${yAxisKey}`} data={filteredData} fill="#14b8a6" />
+                          <Scatter name={`${xAxisKey} vs ${yAxisKey}`} data={filteredData} fill="#8b5cf6" />
                         </ScatterChart>
                       )}
                     </ResponsiveContainer>
                   </div>
                   
                   {/* Small preview footer */}
-                  <div className="text-[10px] text-slate-500 flex justify-between items-center bg-slate-950/20 p-2 rounded border border-slate-850/40">
+                  <div className="text-[13px] text-slate-500 flex justify-between items-center bg-slate-950/20 p-2 rounded border border-slate-850/40">
                     <span>Showing plot of {filteredData.length} records.</span>
-                    {searchQuery && <span className="text-teal-400 font-mono">Filter: "{searchQuery}"</span>}
+                    {searchQuery && <span className="text-[#8b5cf6] font-mono">Filter: "{searchQuery}"</span>}
                   </div>
                 </div>
               ) : (
                 <div className="space-y-3 animate-fade-in">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                    <span className="text-[13px] font-bold text-slate-400 tracking-widest block">
                       Data Table View ({filteredData.length} of {csvData.length} rows)
                     </span>
                     {searchQuery && (
-                      <span className="text-[10px] font-mono text-teal-400 bg-teal-500/10 px-2 py-0.5 rounded">
+                      <span className="text-[13px] font-mono text-[#8b5cf6] bg-[#8b5cf6]/10 px-2 py-0.5 rounded">
                         Filtered dataset
                       </span>
                     )}
                   </div>
                   
                   <div className="overflow-x-auto rounded-lg border border-slate-850 max-h-[350px] overflow-y-auto">
-                    <table className="w-full text-left text-xs bg-slate-950/40 text-slate-400 relative">
+                    <table className="w-full text-left text-sm bg-slate-950/40 text-slate-400 relative">
                       <thead className="sticky top-0 bg-slate-950 z-10 border-b border-slate-850">
-                        <tr className="font-mono uppercase text-[10px]">
+                        <tr className="font-mono text-[13px]">
                           {headers.map(h => <th key={h} className="px-3.5 py-2.5 text-slate-400 bg-slate-955">{h}</th>)}
                         </tr>
                       </thead>
@@ -649,18 +649,18 @@ export default function DataHub() {
                 <div className="pt-5 border-t border-slate-800/80 space-y-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <h4 className="text-xs font-bold text-slate-200 flex items-center gap-1.5 uppercase tracking-wider font-sans">
-                        <TrendingUp className="w-3.5 h-3.5 text-teal-400" />
+                      <h4 className="text-sm font-bold text-slate-200 flex items-center gap-1.5 tracking-wider font-sans">
+                        <TrendingUp className="w-3.5 h-3.5 text-[#8b5cf6]" />
                         Statistical Analysis
                       </h4>
-                      <p className="text-[10px] text-slate-500">
+                      <p className="text-[13px] text-slate-500">
                         Descriptive statistics, distributions, correlations, and outlier detection.
                       </p>
                     </div>
                     <button
                       onClick={handleRunStatisticalAnalysis}
                       disabled={loadingStructuredInterpretation}
-                      className="px-4 py-2 bg-[#00C2A8] hover:bg-[#00a896] text-black font-bold text-sm rounded-lg flex items-center gap-1.5 cursor-pointer transition-all disabled:opacity-50"
+                      className="px-4 py-2 bg-[#8b5cf6] hover:bg-[#00a896] text-black font-bold text-base rounded-lg flex items-center gap-1.5 cursor-pointer transition-all disabled:opacity-50"
                     >
                       <Sparkles className="w-4 h-4" />
                       {loadingStructuredInterpretation ? "ANALYZING..." : "Run Statistical Analysis"}
@@ -670,12 +670,12 @@ export default function DataHub() {
                   {/* Descriptive Statistics Table */}
                   <div className="bg-slate-950/40 border border-slate-800 rounded-lg overflow-hidden">
                     <div className="px-4 py-2 border-b border-slate-800 bg-slate-950">
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Descriptive Statistics</span>
+                      <span className="text-[13px] font-bold text-slate-400 tracking-wider">Descriptive Statistics</span>
                     </div>
                     <div className="overflow-x-auto">
-                      <table className="w-full text-left text-xs">
+                      <table className="w-full text-left text-sm">
                         <thead className="bg-slate-950/60">
-                          <tr className="font-mono text-[10px] text-slate-500">
+                          <tr className="font-mono text-[13px] text-slate-500">
                             <th className="px-3 py-2">Column</th>
                             <th className="px-3 py-2">Mean</th>
                             <th className="px-3 py-2">Median</th>
@@ -689,7 +689,7 @@ export default function DataHub() {
                         <tbody className="divide-y divide-slate-800/50">
                           {Object.entries(descriptiveStats).map(([col, stats]) => (
                             <tr key={col} className="hover:bg-slate-950/30">
-                              <td className="px-3 py-2 font-mono text-teal-400">{col}</td>
+                              <td className="px-3 py-2 font-mono text-[#8b5cf6]">{col}</td>
                               <td className="px-3 py-2 text-slate-300">{stats.mean.toFixed(3)}</td>
                               <td className="px-3 py-2 text-slate-300">{stats.median.toFixed(3)}</td>
                               <td className="px-3 py-2 text-slate-300">{stats.stdDev.toFixed(3)}</td>
@@ -708,14 +708,14 @@ export default function DataHub() {
                   {numericColumns.length > 0 && (
                     <div className="bg-slate-950/40 border border-slate-800 rounded-lg p-4 space-y-4">
                       <div className="px-2 pb-2 border-b border-slate-800">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Distribution Plots</span>
+                        <span className="text-[13px] font-bold text-slate-400 tracking-wider">Distribution Plots</span>
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {numericColumns.slice(0, 4).map(col => {
                           const histData = getHistogramData(col);
                           return (
                             <div key={col} className="space-y-2">
-                              <span className="text-[10px] font-mono text-slate-400">{col}</span>
+                              <span className="text-[13px] font-mono text-slate-400">{col}</span>
                               <div className="h-32">
                                 <ResponsiveContainer width="100%" height="100%">
                                   <BarChart data={histData} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
@@ -723,7 +723,7 @@ export default function DataHub() {
                                     <XAxis dataKey="bin" stroke="#64748b" fontSize={8} tickFormatter={(v) => v.split('.')[0]} />
                                     <YAxis stroke="#64748b" fontSize={8} />
                                     <Tooltip contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155", fontSize: 10 }} />
-                                    <Bar dataKey="count" fill="#14b8a6" radius={[2, 2, 0, 0]} />
+                                    <Bar dataKey="count" fill="#8b5cf6" radius={[2, 2, 0, 0]} />
                                   </BarChart>
                                 </ResponsiveContainer>
                               </div>
@@ -738,26 +738,26 @@ export default function DataHub() {
                   {correlationMatrix && (
                     <div className="bg-slate-950/40 border border-slate-800 rounded-lg p-4 space-y-4">
                       <div className="px-2 pb-2 border-b border-slate-800">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Correlation Matrix</span>
+                        <span className="text-[13px] font-bold text-slate-400 tracking-wider">Correlation Matrix</span>
                       </div>
                       <div className="overflow-x-auto">
-                        <table className="w-full text-xs">
+                        <table className="w-full text-sm">
                           <thead>
-                            <tr className="font-mono text-[10px] text-slate-500">
+                            <tr className="font-mono text-[13px] text-slate-500">
                               <th className="px-2 py-1"></th>
                               {numericColumns.map(col => (
-                                <th key={col} className="px-2 py-1 text-teal-400">{col.substring(0, 8)}</th>
+                                <th key={col} className="px-2 py-1 text-[#8b5cf6]">{col.substring(0, 8)}</th>
                               ))}
                             </tr>
                           </thead>
                           <tbody>
                             {numericColumns.map(rowCol => (
                               <tr key={rowCol} className="font-mono">
-                                <td className="px-2 py-1 text-teal-400">{rowCol.substring(0, 8)}</td>
+                                <td className="px-2 py-1 text-[#8b5cf6]">{rowCol.substring(0, 8)}</td>
                                 {numericColumns.map(colCol => {
                                   const corr = correlationMatrix[rowCol][colCol];
                                   const bgColor = corr > 0.5 ? 'rgba(20, 184, 166, 0.3)' : corr < -0.5 ? 'rgba(239, 68, 68, 0.3)' : 'rgba(100, 116, 139, 0.1)';
-                                  const textColor = Math.abs(corr) > 0.5 ? '#14b8a6' : '#64748b';
+                                  const textColor = Math.abs(corr) > 0.5 ? '#8b5cf6' : '#64748b';
                                   return (
                                     <td key={colCol} className="px-2 py-1 text-center" style={{ backgroundColor: bgColor, color: textColor }}>
                                       {corr.toFixed(2)}
@@ -776,13 +776,13 @@ export default function DataHub() {
                   {outliers.length > 0 && (
                     <div className="bg-slate-950/40 border border-slate-800 rounded-lg overflow-hidden">
                       <div className="px-4 py-2 border-b border-slate-800 bg-slate-950 flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Outlier Detection (Z {'>'} 3)</span>
-                        <span className="text-[10px] font-mono text-rose-400">{outliers.length} outliers</span>
+                        <span className="text-[13px] font-bold text-slate-400 tracking-wider">Outlier Detection (Z {'>'} 3)</span>
+                        <span className="text-[13px] font-mono text-rose-400">{outliers.length} outliers</span>
                       </div>
                       <div className="overflow-x-auto max-h-48 overflow-y-auto">
-                        <table className="w-full text-left text-xs">
+                        <table className="w-full text-left text-sm">
                           <thead className="bg-slate-950/60 sticky top-0">
-                            <tr className="font-mono text-[10px] text-slate-500">
+                            <tr className="font-mono text-[13px] text-slate-500">
                               <th className="px-3 py-2">Row</th>
                               <th className="px-3 py-2">Column</th>
                               <th className="px-3 py-2">Value</th>
@@ -794,7 +794,7 @@ export default function DataHub() {
                             {outliers.slice(0, 20).map((outlier, idx) => (
                               <tr key={idx} className="hover:bg-slate-950/30">
                                 <td className="px-3 py-2 text-slate-300">{outlier.rowIndex + 1}</td>
-                                <td className="px-3 py-2 font-mono text-teal-400">{outlier.column}</td>
+                                <td className="px-3 py-2 font-mono text-[#8b5cf6]">{outlier.column}</td>
                                 <td className="px-3 py-2 text-slate-300">{outlier.value.toFixed(3)}</td>
                                 <td className="px-3 py-2 text-slate-400">{outlier.mean.toFixed(3)}</td>
                                 <td className="px-3 py-2 font-mono text-rose-400">{outlier.zScore.toFixed(2)}</td>
@@ -808,17 +808,17 @@ export default function DataHub() {
 
                   {/* Chart Switch Notice */}
                   {chartSwitchNotice && (
-                    <div className="bg-amber-950/30 border border-amber-500/30 text-amber-400 text-xs p-3 rounded-lg">
+                    <div className="bg-amber-950/30 border border-amber-500/30 text-amber-400 text-sm p-3 rounded-lg">
                       {chartSwitchNotice}
                     </div>
                   )}
 
                   {/* AI Structured Analysis */}
                   {aiResult?.structured && (
-                    <div className="bg-gradient-to-r from-teal-500/10 to-emerald-500/10 border border-teal-500/20 rounded-lg p-4 space-y-3">
+                    <div className="bg-gradient-to-r from-[#8b5cf6]/10 to-emerald-500/10 border border-[#8b5cf6]/20 rounded-lg p-4 space-y-3">
                       <div className="flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-teal-400" />
-                        <span className="text-[10px] font-bold text-teal-400 uppercase tracking-wider">Statistical Analysis</span>
+                        <Sparkles className="w-4 h-4 text-[#8b5cf6]" />
+                        <span className="text-[13px] font-bold text-[#8b5cf6] tracking-wider">Statistical Analysis</span>
                       </div>
                       <AIResponseRenderer
                         response={aiResult.structured}
@@ -828,12 +828,12 @@ export default function DataHub() {
                     </div>
                   )}
                   {aiInterpretation && !aiResult && (
-                    <div className="bg-gradient-to-r from-teal-500/10 to-emerald-500/10 border border-teal-500/20 rounded-lg p-4 space-y-2">
+                    <div className="bg-gradient-to-r from-[#8b5cf6]/10 to-emerald-500/10 border border-[#8b5cf6]/20 rounded-lg p-4 space-y-2">
                       <div className="flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-teal-400" />
-                        <span className="text-[10px] font-bold text-teal-400 uppercase tracking-wider">AI Interpretation</span>
+                        <Sparkles className="w-4 h-4 text-[#8b5cf6]" />
+                        <span className="text-[13px] font-bold text-[#8b5cf6] tracking-wider">AI Interpretation</span>
                       </div>
-                      <p className="text-xs text-slate-300 leading-relaxed">{aiInterpretation}</p>
+                      <p className="text-sm text-slate-300 leading-relaxed">{aiInterpretation}</p>
                     </div>
                   )}
                 </div>
@@ -843,18 +843,18 @@ export default function DataHub() {
               <div id="ai-draft-card" className="pt-5 border-t border-slate-800/80 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h4 className="text-xs font-bold text-slate-200 flex items-center gap-1.5 uppercase tracking-wider font-sans">
-                      <Sparkles className="w-3.5 h-3.5 text-teal-400 animate-pulse" />
+                    <h4 className="text-sm font-bold text-slate-200 flex items-center gap-1.5 tracking-wider font-sans">
+                      <Sparkles className="w-3.5 h-3.5 text-[#8b5cf6] animate-pulse" />
                       AI Results & Statistical Discussions
                     </h4>
-                    <p className="text-[10px] text-slate-500">
+                    <p className="text-[13px] text-slate-500">
                       Auto-synthesizes correlation matrices, scatter spreads, confidence bands, and mathematical parameters using Gemini.
                     </p>
                   </div>
                   <button
                     onClick={handleDraftAIResults}
                     disabled={loadingDraft}
-                    className="px-3 py-1.5 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold text-[10.5px] rounded-lg flex items-center gap-1.5 cursor-pointer transition-all disabled:opacity-50 font-mono"
+                    className="px-3 py-1.5 bg-gradient-to-r from-[#8b5cf6] to-emerald-500 hover:from-[#8b5cf6] hover:to-emerald-400 text-slate-950 font-bold text-[13px] rounded-lg flex items-center gap-1.5 cursor-pointer transition-all disabled:opacity-50 font-mono"
                   >
                     {loadingDraft ? "COMPILING..." : "DRAFT SECTION"}
                     <Sparkles className="w-3 h-3" />
@@ -862,8 +862,8 @@ export default function DataHub() {
                 </div>
 
                 {draftWriteup && (
-                  <div className="p-4 bg-slate-950 border border-slate-850 rounded-lg text-slate-300 text-xs leading-relaxed whitespace-pre-line font-sans animate-fade-in relative">
-                    <span className="text-[8.5px] uppercase font-bold text-teal-400 font-mono tracking-widest block mb-1.5 border-b border-slate-850 pb-1">
+                  <div className="p-4 bg-slate-950 border border-slate-850 rounded-lg text-slate-300 text-sm leading-relaxed whitespace-pre-line font-sans animate-fade-in relative">
+                    <span className="text-[11px] font-bold text-[#8b5cf6] font-mono tracking-widest block mb-1.5 border-b border-slate-850 pb-1">
                       MANUSCRIPT RESULTS & DISCUSSION
                     </span>
                     {draftWriteup}
@@ -871,8 +871,8 @@ export default function DataHub() {
                 )}
 
                 {draftError && (
-                  <div className="p-3 bg-red-900/10 border border-red-500/20 text-red-400 text-[10px] rounded-lg font-mono">
-                    ⚠️ Error: {draftError}
+                  <div className="p-3 bg-red-900/10 border border-red-500/20 text-red-400 text-[13px] rounded-lg font-mono">
+                    Error: {draftError}
                   </div>
                 )}
               </div>
@@ -881,8 +881,8 @@ export default function DataHub() {
           ) : (
             <div className="p-8 text-center bg-slate-900/10 border-2 border-dashed border-slate-800 rounded-xl flex flex-col justify-center items-center h-full min-h-[350px]">
               <Database className="w-8 h-8 text-slate-700 mb-2 animate-bounce" />
-              <span className="text-slate-400 text-xs font-semibold">Spreadsheet Plotter Dormant</span>
-              <p className="text-slate-500 text-[11px] max-w-sm mt-1">
+              <span className="text-slate-400 text-sm font-semibold">Spreadsheet Plotter Dormant</span>
+              <p className="text-slate-500 text-[14px] max-w-sm mt-1">
                 Upload a structured comma-separated spreadsheet or trigger our pre-populated kinetics datasets on the left to activate visual rendering.
               </p>
             </div>

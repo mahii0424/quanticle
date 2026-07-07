@@ -472,28 +472,28 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
     <div className="space-y-6">
       
       {/* Title */}
-      <div className="p-6 bg-[#071420] border-2 border-[#1A3347]">
-        <h2 className="text-xl font-bold text-white flex items-center gap-2">
+      <div className="p-6 bg-[#1f1634] border-2 border-[#322154]">
+        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
           <Layers className="w-5 h-5 text-nt-primary animate-pulse" />
           AI Bio-Math Simulation Lab
         </h2>
-        <p className="text-[#7BA3B8] text-xs mt-1">
+        <p className="text-[#8b5cf6] text-sm mt-1">
           Run and visualize disease spread, enzyme reactions, drug doses, or study sample sizes with our guided helper.
         </p>
       </div>
 
       {/* LEARN THIS MODE TOGGLE */}
-      <div className="flex items-center justify-between bg-[#071420] border-2 border-[#1A3347] p-4">
+      <div className="flex items-center justify-between bg-[#1f1634] border-2 border-[#322154] p-4">
         <div className="flex items-center gap-2">
-          <GraduationCap className="w-4 h-4 text-[#00C2A8]" />
-          <span className="text-sm font-bold text-white">Learn This Mode</span>
+          <GraduationCap className="w-4 h-4 text-[#8b5cf6]" />
+          <span className="text-base font-bold text-white">Learn This Mode</span>
         </div>
         <button
           onClick={() => setLearnThisMode(!learnThisMode)}
-          className={`px-3 py-1.5 text-xs font-mono font-bold uppercase transition-all ${
+          className={`px-3 py-1.5 text-sm font-mono font-bold transition-all ${
             learnThisMode 
-              ? "bg-[#00C2A8] text-slate-950" 
-              : "bg-[#020B12] text-[#7BA3B8] hover:text-white border border-[#1A3347]"
+              ? "bg-[#8b5cf6] text-slate-950" 
+              : "bg-[#0a080f] text-[#8b5cf6] hover:text-white border border-[#322154]"
           }`}
         >
           {learnThisMode ? "Active" : "Enable"}
@@ -511,13 +511,13 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
 
       {/* STEP INDICATOR */}
       {guidedMode && (
-        <div className="bg-[#071420] border-2 border-[#1A3347] p-5">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1A3347] pb-4">
+        <div className="bg-[#1f1634] border-2 border-[#322154] p-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#322154] pb-4">
             <div className="space-y-1">
-              <span className="text-[9px] font-mono font-black text-nt-primary uppercase tracking-widest">
+              <span className="text-[12px] font-mono font-black text-nt-primary tracking-widest">
                 Simulation Assistant · STEP {step} OF 3
               </span>
-              <h3 className="text-sm font-bold text-white uppercase font-display">
+              <h3 className="text-base font-bold text-white font-display">
                 {step === 1 && "Choose a Math Model"}
                 {step === 2 && "Adjust the Settings"}
                 {step === 3 && "Run Calculations & Get AI Insights"}
@@ -528,14 +528,14 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
               <button
                 disabled={step === 1}
                 onClick={() => setStep(step - 1)}
-                className="p-1 px-3 bg-[#0C1F30] border border-[#1A3347] text-white hover:border-nt-primary text-xs font-mono font-bold uppercase transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                className="p-1 px-3 bg-[#322154] border border-[#322154] text-white hover:border-nt-primary text-sm font-mono font-bold transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40"
               >
                 <ChevronLeft className="w-3.5 h-3.5" /> Prev
               </button>
               <button
                 disabled={step === 3}
                 onClick={() => setStep(step + 1)}
-                className="p-1 px-3 bg-nt-primary text-slate-950 hover:bg-nt-primary/95 text-xs font-mono font-bold uppercase transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                className="p-1 px-3 bg-nt-primary text-slate-950 hover:bg-nt-primary/95 text-sm font-mono font-bold transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40"
               >
                 Next <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -555,12 +555,12 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
                 <button
                   key={idx}
                   onClick={() => setStep(idx)}
-                  className={`flex-1 text-[10px] font-mono font-bold uppercase text-center p-2 border transition-all ${
+                  className={`flex-1 text-[13px] font-mono font-bold text-center p-2 border transition-all ${
                     isActive 
                       ? "bg-nt-primary/10 border-nt-primary text-nt-primary" 
                       : isPast 
-                        ? "bg-[#0C1F30] border-[#1A3347] text-[#7BA3B8]" 
-                        : "bg-[#020B12] border-[#1A3347]/45 text-nt-text-muted hover:border-[#1A3347]"
+                        ? "bg-[#322154] border-[#322154] text-[#8b5cf6]" 
+                        : "bg-[#0a080f] border-[#322154]/45 text-nt-text-muted hover:border-[#322154]"
                   }`}
                 >
                   {v}
@@ -575,14 +575,14 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 text-left">
         
         {/* LEFT COLUMN: ACTIVE WORKSPACE SLIDERS AND FORMS */}
-        <div className="lg:col-span-4 bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4 h-fit">
+        <div className="lg:col-span-4 bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4 h-fit">
           
           {/* STEP 1: SELECT SIMUALTION MODULE (VISIBLE IF STEP 1 or DEACTIVATE GUIDED) */}
           {(!guidedMode || step === 1) && (
             <div className="space-y-3.5 animate-fade-in">
-              <div className="border-b border-[#1A3347] pb-2">
-                <span className="text-[10px] font-mono text-[#7BA3B8] uppercase block">GUIDED MENTORSHIP STEP 01</span>
-                <h4 className="text-sm font-bold text-white uppercase font-display">Mathematical Module Choice</h4>
+              <div className="border-b border-[#322154] pb-2">
+                <span className="text-[13px] font-mono text-[#8b5cf6] block">Guided Mentorship Step 01</span>
+                <h4 className="text-base font-bold text-white font-display">Mathematical Module Choice</h4>
               </div>
 
               <div className="grid grid-cols-1 gap-2">
@@ -599,11 +599,11 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
                     className={`p-3 text-left border transition-all ${
                       activeTab === m.id
                         ? "bg-nt-primary/10 border-nt-primary"
-                        : "bg-[#020B12] border-[#1A3347] hover:border-[#1A3347]*2"
+                        : "bg-[#0a080f] border-[#322154] hover:border-[#322154]*2"
                     }`}
                   >
-                    <strong className={`text-[11px] block font-mono uppercase font-black ${activeTab === m.id ? "text-nt-primary" : "text-white"}`}>{m.label}</strong>
-                    <span className="text-[10px] text-[#7BA3B8]">{m.desc}</span>
+                    <strong className={`text-[14px] block font-mono font-black ${activeTab === m.id ? "text-nt-primary" : "text-white"}`}>{m.label}</strong>
+                    <span className="text-[13px] text-[#8b5cf6]">{m.desc}</span>
                   </button>
                 ))}
               </div>
@@ -612,7 +612,7 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
                 <div className="pt-2">
                   <button
                     onClick={() => queryMentorText("explain_equations")}
-                    className="w-full py-2 bg-[#0C1F30] border border-[#1A3347] text-white hover:border-nt-primary text-[10px] font-mono font-bold uppercase transition-all"
+                    className="w-full py-2 bg-[#322154] border border-[#322154] text-white hover:border-nt-primary text-[13px] font-mono font-bold transition-all"
                   >
                     Explain Equation physics
                   </button>
@@ -624,23 +624,23 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
           {/* STEP 2: SLIDERS CALIBRATION (VISIBLE IF STEP 2 or DEACTIVATE GUIDED) */}
           {(!guidedMode || step === 2) && (
             <div className="space-y-4 animate-fade-in">
-              <div className="border-b border-[#1A3347] pb-2">
-                <span className="text-[10px] font-mono text-[#7BA3B8] uppercase block">GUIDED MENTORSHIP STEP 02</span>
-                <h4 className="text-sm font-bold text-white uppercase font-display">{activeTab.toUpperCase()} Constant Parameters</h4>
+              <div className="border-b border-[#322154] pb-2">
+                <span className="text-[13px] font-mono text-[#8b5cf6] block">Guided Mentorship Step 02</span>
+                <h4 className="text-base font-bold text-white font-display">{activeTab} Constant Parameters</h4>
               </div>
 
               {activeTab === "power" && (
-                <div className="space-y-4 text-xs">
+                <div className="space-y-4 text-sm">
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[#7BA3B8] font-mono text-[9px]">
+                    <div className="flex justify-between text-[#8b5cf6] font-mono text-[12px]">
                       <span>EXPECTED EFFECT SIZE (Cohen's d)</span>
                       <strong className="text-nt-primary font-bold">{effectSize}</strong>
                     </div>
                     <input type="range" min="0.1" max="1.5" step="0.05" value={effectSize} onChange={(e) => setEffectSize(parseFloat(e.target.value))} className="w-full accent-nt-primary" />
                   </div>
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[#7BA3B8] font-mono text-[9px]">
-                      <span>ALPHA ERROR SIGNIFICANCE</span>
+                    <div className="flex justify-between text-[#8b5cf6] font-mono text-[12px]">
+                      <span>Alpha Error Significance</span>
                       <strong className="text-nt-primary font-bold">{alpha}</strong>
                     </div>
                     <input type="range" min="0.01" max="0.2" step="0.01" value={alpha} onChange={(e) => setAlpha(parseFloat(e.target.value))} className="w-full accent-nt-primary" />
@@ -649,16 +649,16 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
               )}
 
               {activeTab === "sir" && (
-                <div className="space-y-4 text-xs">
+                <div className="space-y-4 text-sm">
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[#7BA3B8] font-mono text-[9px]">
+                    <div className="flex justify-between text-[#8b5cf6] font-mono text-[12px]">
                       <span>TRANSMISSION COEFF (&beta;)</span>
                       <strong className="text-nt-primary font-bold">{beta}</strong>
                     </div>
                     <input type="range" min="0.1" max="0.8" step="0.01" value={beta} onChange={(e) => setBeta(parseFloat(e.target.value))} className="w-full accent-nt-primary" />
                   </div>
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[#7BA3B8] font-mono text-[9px]">
+                    <div className="flex justify-between text-[#8b5cf6] font-mono text-[12px]">
                       <span>RECOVERY COEFF (&gamma;)</span>
                       <strong className="text-nt-primary font-bold">{gamma}</strong>
                     </div>
@@ -668,23 +668,23 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
               )}
 
               {activeTab === "kinetics" && (
-                <div className="space-y-4 text-xs">
-                  <div className="space-y-1 text-xs">
-                    <div className="flex justify-between text-[#7BA3B8] font-mono text-[9px]">
-                      <span>VMAX LEVEL</span>
+                <div className="space-y-4 text-sm">
+                  <div className="space-y-1 text-sm">
+                    <div className="flex justify-between text-[#8b5cf6] font-mono text-[12px]">
+                      <span>Vmax Level</span>
                       <strong className="text-nt-primary font-bold">{vMax}</strong>
                     </div>
                     <input type="range" min="10" max="150" step="5" value={vMax} onChange={(e) => setVMax(parseFloat(e.target.value))} className="w-full accent-nt-primary" />
                   </div>
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[#7BA3B8] font-mono text-[9px]">
-                      <span>KM CONSTANT</span>
+                    <div className="flex justify-between text-[#8b5cf6] font-mono text-[12px]">
+                      <span>Km Constant</span>
                       <strong className="text-nt-primary font-bold">{kM}</strong>
                     </div>
                     <input type="range" min="1" max="30" step="1" value={kM} onChange={(e) => setKM(parseFloat(e.target.value))} className="w-full accent-nt-primary" />
                   </div>
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[#7BA3B8] font-mono text-[9px]">
+                    <div className="flex justify-between text-[#8b5cf6] font-mono text-[12px]">
                       <span>INHIBITOR CONC (mM)</span>
                       <strong className="text-purple-400 font-bold">{inhibitorConc}</strong>
                     </div>
@@ -694,17 +694,17 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
               )}
 
               {activeTab === "dose" && (
-                <div className="space-y-4 text-xs">
+                <div className="space-y-4 text-sm">
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[#7BA3B8] font-mono text-[9px]">
-                      <span>EC50 VAL</span>
+                    <div className="flex justify-between text-[#8b5cf6] font-mono text-[12px]">
+                      <span>EC50 Val</span>
                       <strong className="text-nt-primary font-bold">{ec50}</strong>
                     </div>
                     <input type="range" min="2" max="100" step="2" value={ec50} onChange={(e) => setEc50(parseFloat(e.target.value))} className="w-full accent-nt-primary" />
                   </div>
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[#7BA3B8] font-mono text-[9px]">
-                      <span>HILL COEFF</span>
+                    <div className="flex justify-between text-[#8b5cf6] font-mono text-[12px]">
+                      <span>Hill Coeff</span>
                       <strong className="text-nt-primary font-bold">{hillCoeff}</strong>
                     </div>
                     <input type="range" min="0.5" max="3" step="0.1" value={hillCoeff} onChange={(e) => setHillCoeff(parseFloat(e.target.value))} className="w-full accent-nt-primary" />
@@ -716,14 +716,14 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
                 <div className="pt-2 space-y-2">
                   <button
                     onClick={() => queryMentorText("verify_params")}
-                    className="w-full py-2 bg-[#0C1F30] border border-[#1A3347] text-white hover:border-nt-primary text-[10px] font-mono font-bold uppercase transition-all"
+                    className="w-full py-2 bg-[#322154] border border-[#322154] text-white hover:border-nt-primary text-[13px] font-mono font-bold transition-all"
                   >
                     Are my parameters realistic?
                   </button>
                   {activeTab === "kinetics" && (
                     <button
                       onClick={() => queryMentorText("explain_inhibition")}
-                      className="w-full py-2 bg-[#0C1F30] border border-[#1A3347] text-white hover:border-nt-primary text-[10px] font-mono font-bold uppercase transition-all"
+                      className="w-full py-2 bg-[#322154] border border-[#322154] text-white hover:border-nt-primary text-[13px] font-mono font-bold transition-all"
                     >
                       Explain apparent Km velocity shifts
                     </button>
@@ -735,13 +735,13 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
 
           {/* STEP 3: RUN CALCULATIONS (VISIBLE IF STEP 3 or DEACTIVATE GUIDED) */}
           {(!guidedMode || step === 3) && (
-            <div className="space-y-4 animate-fade-in border-t border-[#1A3347] pt-4 lg:border-t-0 lg:pt-0">
-              <div className="border-b border-[#1A3347] pb-2">
-                <span className="text-[10px] font-mono text-[#7BA3B8] uppercase block">GUIDED MENTORSHIP STEP 03</span>
-                <h4 className="text-sm font-bold text-white uppercase font-display">Compile ODE advisor report</h4>
+            <div className="space-y-4 animate-fade-in border-t border-[#322154] pt-4 lg:border-t-0 lg:pt-0">
+              <div className="border-b border-[#322154] pb-2">
+                <span className="text-[13px] font-mono text-[#8b5cf6] block">Guided Mentorship Step 03</span>
+                <h4 className="text-base font-bold text-white font-display">Compile ODE advisor report</h4>
               </div>
 
-              <p className="text-xs text-[#7BA3B8] leading-relaxed">
+              <p className="text-sm text-[#8b5cf6] leading-relaxed">
                 Render the physical simulation curves and query the server-side AI model to write high-resolution research expansions for your notebook.
               </p>
 
@@ -749,7 +749,7 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
                 id="run-simulation-advisor"
                 onClick={handleQueryAI}
                 disabled={loadingInsights}
-                className="w-full py-3 px-4 bg-nt-primary text-slate-950 hover:bg-nt-primary/95 font-black tracking-wider uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer text-xs disabled:opacity-45"
+                className="w-full py-3 px-4 bg-nt-primary text-slate-950 hover:bg-nt-primary/95 font-black tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer text-sm disabled:opacity-45"
               >
                 {loadingInsights ? (
                   <>
@@ -773,8 +773,8 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
           
           {/* Scientific mentor guidance box */}
           {mentorFeedback && guidedMode && (
-            <div className="bg-[#071420] border-2 border-nt-brass/50 p-5 text-xs text-left animate-fade-in space-y-2 border-l-4 border-l-nt-brass rounded">
-              <span className="flex items-center gap-1.5 font-bold text-nt-brass uppercase font-mono text-[9px] tracking-widest">
+            <div className="bg-[#1f1634] border-2 border-nt-brass/50 p-5 text-sm text-left animate-fade-in space-y-2 border-l-4 border-l-nt-brass rounded">
+              <span className="flex items-center gap-1.5 font-bold text-nt-brass font-mono text-[12px] tracking-widest">
                 <AlertCircle className="w-4 h-4 text-nt-brass" />
                 Thermodynamic Formula Insight
               </span>
@@ -785,13 +785,13 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
           )}
 
           {/* SIMULATION VISUAL CHART CONTAINER */}              {(activeTab === "power" || activeTab === "sir" || activeTab === "kinetics" || activeTab === "dose") && (
-            <div className="bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4 rounded-xl">
+            <div className="bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4 rounded-xl">
               {/* Visualization Tabs */}
-              <div className="flex border-b border-[#1A3347] pb-2 mb-2">
+              <div className="flex border-b border-[#322154] pb-2 mb-2">
                 <button
                   onClick={() => setVisTab("timeseries")}
-                  className={`px-3 py-1.5 text-[10px] font-mono font-bold uppercase transition-all cursor-pointer ${
-                    visTab === "timeseries" ? "bg-[#00C2A8] text-slate-950" : "text-[#7BA3B8] hover:text-white bg-[#020B12]"
+                  className={`px-3 py-1.5 text-[13px] font-mono font-bold transition-all cursor-pointer ${
+                    visTab === "timeseries" ? "bg-[#8b5cf6] text-slate-950" : "text-[#8b5cf6] hover:text-white bg-[#0a080f]"
                   }`}
                 >
                   Time Series
@@ -799,8 +799,8 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
                 {(activeTab === "sir" || activeTab === ("custom" as string)) && (
                   <button
                     onClick={() => setVisTab("phaseportrait")}
-                    className={`px-3 py-1.5 text-[10px] font-mono font-bold uppercase transition-all cursor-pointer ${
-                      visTab === "phaseportrait" ? "bg-[#00C2A8] text-slate-950" : "text-[#7BA3B8] hover:text-white bg-[#020B12]"
+                    className={`px-3 py-1.5 text-[13px] font-mono font-bold transition-all cursor-pointer ${
+                      visTab === "phaseportrait" ? "bg-[#8b5cf6] text-slate-950" : "text-[#8b5cf6] hover:text-white bg-[#0a080f]"
                     }`}
                   >
                     Phase Portrait
@@ -808,15 +808,15 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
                 )}
                 <button
                   onClick={() => setVisTab("sensitivity")}
-                  className={`px-3 py-1.5 text-[10px] font-mono font-bold uppercase transition-all cursor-pointer ${
-                    visTab === "sensitivity" ? "bg-[#00C2A8] text-slate-950" : "text-[#7BA3B8] hover:text-white bg-[#020B12]"
+                  className={`px-3 py-1.5 text-[13px] font-mono font-bold transition-all cursor-pointer ${
+                    visTab === "sensitivity" ? "bg-[#8b5cf6] text-slate-950" : "text-[#8b5cf6] hover:text-white bg-[#0a080f]"
                   }`}
                 >
                   Sensitivity
                 </button>
               </div>
 
-              <span className="text-[10px] font-mono font-black text-[#E8F4F8] uppercase tracking-widest block border-b border-[#1A3347] pb-2">
+              <span className="text-[13px] font-mono font-black text-[#c4b5fd] tracking-widest block border-b border-[#322154] pb-2">
                 {visTab === "timeseries" && "Simulation plot viewer"}
                 {visTab === "phaseportrait" && "Phase Portrait — Trajectory"}
                 {visTab === "sensitivity" && `How sensitive is this model to ${sensitivityParam || "parameters"}?`}
@@ -827,18 +827,18 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
                 <>
               {/* Model 1: Power Chart */}
               {activeTab === "power" && (
-                <div className="space-y-4 text-xs font-sans">
-                  <div className="p-3 bg-[#020B12] border border-[#1A3347] font-mono text-[10px] text-left">
-                    Required Sample Size: <strong className="text-nt-primary text-xs font-black">{currentRequiredN} subjects per cell</strong>
+                <div className="space-y-4 text-sm font-sans">
+                  <div className="p-3 bg-[#0a080f] border border-[#322154] font-mono text-[13px] text-left">
+                    Required Sample Size: <strong className="text-nt-primary text-sm font-black">{currentRequiredN} subjects per cell</strong>
                   </div>
                   <div className="h-[250px]">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={powerData} margin={{ top: 10, right: 20, left: -20, bottom: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#1A3347" />
-                        <XAxis dataKey="powerPercentage" stroke="#7BA3B8" fontSize={9} label={{ value: "Power (%)", position: "insideBottom", offset: -5 }} />
-                        <YAxis stroke="#7BA3B8" fontSize={9} />
-                        <Tooltip contentStyle={{ backgroundColor: "#020B12", borderColor: "#1A3347" }} />
-                        <Line type="monotone" dataKey="sampleSize" name="N size" stroke="#00C2A8" strokeWidth={3} dot={false} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#322154" />
+                        <XAxis dataKey="powerPercentage" stroke="#8b5cf6" fontSize={9} label={{ value: "Power (%)", position: "insideBottom", offset: -5 }} />
+                        <YAxis stroke="#8b5cf6" fontSize={9} />
+                        <Tooltip contentStyle={{ backgroundColor: "#0a080f", borderColor: "#322154" }} />
+                        <Line type="monotone" dataKey="sampleSize" name="N size" stroke="#8b5cf6" strokeWidth={3} dot={false} />
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
@@ -848,17 +848,17 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
               {/* Model 2: Epidemic SIR ODE */}
               {activeTab === "sir" && (
                 <div className="space-y-4">
-                  <div className="p-3 bg-[#020B12] border border-[#1A3347] text-[10px] font-mono text-[#A67C2E] flex justify-between">
+                  <div className="p-3 bg-[#0a080f] border border-[#322154] text-[13px] font-mono text-[#A67C2E] flex justify-between">
                     <span>Reproduction Ratio: <strong>R0 = {(beta / gamma).toFixed(2)}</strong></span>
                     <span className="text-red-400 font-bold">{beta / gamma > 1.0 ? "Active Epidemic Threshold" : "Damped Curve"}</span>
                   </div>
                   <div className="h-[250px]">
                     <ResponsiveContainer width="100%" height="100%">
                       <AreaChart data={sirData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#1A3347" />
-                        <XAxis dataKey="Day" stroke="#7BA3B8" fontSize={9} />
-                        <YAxis stroke="#7BA3B8" fontSize={9} />
-                        <Tooltip contentStyle={{ backgroundColor: "#020B12", borderColor: "#1A3347" }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#322154" />
+                        <XAxis dataKey="Day" stroke="#8b5cf6" fontSize={9} />
+                        <YAxis stroke="#8b5cf6" fontSize={9} />
+                        <Tooltip contentStyle={{ backgroundColor: "#0a080f", borderColor: "#322154" }} />
                         <Legend verticalAlign="top" height={36} />
                         <Area type="monotone" dataKey="Susceptible" stroke="#475569" fill="#1e293b" />
                         <Area type="monotone" dataKey="Infected" stroke="#a855f7" fill="#c084fc" fillOpacity={0.2} />
@@ -872,18 +872,18 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
               {/* Model 3: Michaelis Menten Kinetics */}
               {activeTab === "kinetics" && (
                 <div className="space-y-4">
-                  <div className="p-3 bg-[#020B12] border border-[#1A3347] text-[10px] font-mono text-[#E8F4F8] text-left">
+                  <div className="p-3 bg-[#0a080f] border border-[#322154] text-[13px] font-mono text-[#c4b5fd] text-left">
                     Competitive inhibition Apparent Km shift: <strong className="text-purple-400 font-bold">{(kM * (1 + inhibitorConc / inhibitorKi)).toFixed(1)} mM</strong> (Standard: {kM} mM)
                   </div>
                   <div className="h-[250px]">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={kineticsData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#1A3347" />
-                        <XAxis dataKey="substrate" stroke="#7BA3B8" fontSize={9} />
-                        <YAxis stroke="#7BA3B8" fontSize={9} />
-                        <Tooltip contentStyle={{ backgroundColor: "#020B12", borderColor: "#1A3347" }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#322154" />
+                        <XAxis dataKey="substrate" stroke="#8b5cf6" fontSize={9} />
+                        <YAxis stroke="#8b5cf6" fontSize={9} />
+                        <Tooltip contentStyle={{ backgroundColor: "#0a080f", borderColor: "#322154" }} />
                         <Legend verticalAlign="top" height={36} />
-                        <Line type="monotone" dataKey="controlVelocity" name="Control (Standard)" stroke="#14b8a6" strokeWidth={3} dot={false} />
+                        <Line type="monotone" dataKey="controlVelocity" name="Control (Standard)" stroke="#8b5cf6" strokeWidth={3} dot={false} />
                         <Line type="monotone" dataKey="inhibitedVelocity" name="With Inhibitor Apparent" stroke="#a855f7" strokeWidth={2} strokeDasharray="4 4" dot={false} />
                       </LineChart>
                     </ResponsiveContainer>
@@ -896,13 +896,13 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
                 <div className="h-[250px]">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={customModelData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1A3347" />
-                      <XAxis dataKey="t" stroke="#7BA3B8" fontSize={9} label={{ value: "Time", position: "insideBottom", offset: -5 }} />
-                      <YAxis stroke="#7BA3B8" fontSize={9} />
-                      <Tooltip contentStyle={{ backgroundColor: "#020B12", borderColor: "#1A3347" }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#322154" />
+                      <XAxis dataKey="t" stroke="#8b5cf6" fontSize={9} label={{ value: "Time", position: "insideBottom", offset: -5 }} />
+                      <YAxis stroke="#8b5cf6" fontSize={9} />
+                      <Tooltip contentStyle={{ backgroundColor: "#0a080f", borderColor: "#322154" }} />
                       <Legend verticalAlign="top" height={36} />
                       {(customModel.variables || []).map((v: any, i: number) => {
-                        const colors = ["#a855f7", "#14b8a6", "#f59e0b", "#38bdf8"];
+                        const colors = ["#a855f7", "#8b5cf6", "#f59e0b", "#38bdf8"];
                         return (
                           <Line key={v.name} type="monotone" dataKey={v.name} name={v.name} stroke={colors[i % colors.length]} strokeWidth={2} dot={false} />
                         );
@@ -917,10 +917,10 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
                 <div className="h-[250px] pt-4">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={doseResponseData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1A3347" />
-                      <XAxis dataKey="dose" stroke="#7BA3B8" fontSize={9} />
-                      <YAxis stroke="#7BA3B8" fontSize={9} />
-                      <Tooltip contentStyle={{ backgroundColor: "#020B12", borderColor: "#1A3347" }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#322154" />
+                      <XAxis dataKey="dose" stroke="#8b5cf6" fontSize={9} />
+                      <YAxis stroke="#8b5cf6" fontSize={9} />
+                      <Tooltip contentStyle={{ backgroundColor: "#0a080f", borderColor: "#322154" }} />
                       <Line type="basis" dataKey="response" name="Response %" stroke="#10b981" strokeWidth={3} dot={false} />
                       <ReferenceLine x={ec50} stroke="#38bdf8" strokeDasharray="4 4" label={{ value: `EC50 = ${ec50}`, fill: "#38bdf8", fontSize: 9, position: "top" }} />
                     </LineChart>
@@ -935,12 +935,12 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
                 <div className="h-[320px] animate-fade-in">
                   <ResponsiveContainer width="100%" height="100%">
                     <ScatterChart margin={{ top: 20, right: 20, left: 20, bottom: 20 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1A3347" />
-                      <XAxis type="number" dataKey="Susceptible" name="Susceptible" stroke="#7BA3B8" fontSize={10} label={{ value: "Susceptible Population", position: "bottom", fill: "#7BA3B8", fontSize: 10 }} />
-                      <YAxis type="number" dataKey="Infected" name="Infected" stroke="#7BA3B8" fontSize={10} label={{ value: "Infected Population", angle: -90, position: "insideLeft", fill: "#7BA3B8", fontSize: 10 }} />
-                      <Tooltip contentStyle={{ backgroundColor: "#020B12", borderColor: "#1A3347" }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#322154" />
+                      <XAxis type="number" dataKey="Susceptible" name="Susceptible" stroke="#8b5cf6" fontSize={10} label={{ value: "Susceptible Population", position: "bottom", fill: "#8b5cf6", fontSize: 10 }} />
+                      <YAxis type="number" dataKey="Infected" name="Infected" stroke="#8b5cf6" fontSize={10} label={{ value: "Infected Population", angle: -90, position: "insideLeft", fill: "#8b5cf6", fontSize: 10 }} />
+                      <Tooltip contentStyle={{ backgroundColor: "#0a080f", borderColor: "#322154" }} />
                       <Legend />
-                      <Scatter name="Phase Trajectory" data={sirData.filter((d: any, i: number) => i % 3 === 0)} fill="#00C2A8" line={{ stroke: '#00C2A8', strokeWidth: 2 }} shape="circle" isAnimationActive={true} animationDuration={1500} animationEasing="ease-out">
+                      <Scatter name="Phase Trajectory" data={sirData.filter((d: any, i: number) => i % 3 === 0)} fill="#8b5cf6" line={{ stroke: '#8b5cf6', strokeWidth: 2 }} shape="circle" isAnimationActive={true} animationDuration={1500} animationEasing="ease-out">
                         {sirData.filter((d: any, i: number) => i % 3 === 0).map((entry: any, index: number) => {
                           const total = Math.floor(sirData.length / 3);
                           const progress = index / total;
@@ -954,8 +954,8 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
                       </Scatter>
                     </ScatterChart>
                   </ResponsiveContainer>
-                  <div className="text-center text-[9px] text-[#7BA3B8] font-mono mt-1">
-                    Trajectory gradient: <span className="text-red-400">●</span> Start <span className="text-amber-400">●</span> → <span className="text-teal-400">●</span> → <span className="text-blue-400">●</span> End
+                  <div className="text-center text-[12px] text-[#8b5cf6] font-mono mt-1">
+                    Trajectory gradient: <span className="text-red-400">●</span> Start <span className="text-amber-400">●</span> → <span className="text-[#8b5cf6]">●</span> → <span className="text-blue-400">●</span> End
                   </div>
                 </div>
               )}
@@ -968,12 +968,12 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
                       <button
                         onClick={handleSensitivityAnalysis}
                         disabled={sensitivityLoading}
-                        className="px-4 py-2 bg-[#00C2A8] text-slate-950 font-mono font-bold text-xs hover:bg-teal-400 transition-colors cursor-pointer"
+                        className="px-4 py-2 bg-[#8b5cf6] text-slate-950 font-mono font-bold text-sm hover:bg-[#8b5cf6] transition-colors cursor-pointer"
                       >
                         <Target className="w-3.5 h-3.5 inline mr-1" />
                         Run Sensitivity Analysis
                       </button>
-                      <p className="text-[10px] text-[#7BA3B8] font-mono mt-2">
+                      <p className="text-[13px] text-[#8b5cf6] font-mono mt-2">
                         Varies the primary parameter ±10% and ±20% to show impact on model output
                       </p>
                     </div>
@@ -982,15 +982,15 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
                     <div className="h-[300px]">
                       <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={sensitivityData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#1A3347" />
-                          <XAxis dataKey={activeTab === "power" ? "power" : activeTab === "sir" ? "day" : activeTab === "kinetics" ? "substrate" : "dose"} stroke="#7BA3B8" fontSize={9} />
-                          <YAxis stroke="#7BA3B8" fontSize={9} />
-                          <Tooltip contentStyle={{ backgroundColor: "#020B12", borderColor: "#1A3347" }} />
+                          <CartesianGrid strokeDasharray="3 3" stroke="#322154" />
+                          <XAxis dataKey={activeTab === "power" ? "power" : activeTab === "sir" ? "day" : activeTab === "kinetics" ? "substrate" : "dose"} stroke="#8b5cf6" fontSize={9} />
+                          <YAxis stroke="#8b5cf6" fontSize={9} />
+                          <Tooltip contentStyle={{ backgroundColor: "#0a080f", borderColor: "#322154" }} />
                           <Legend verticalAlign="top" height={36} />
                           {/* Gradient palette: red → orange → teal → blue → indigo */}
                           <Line type="monotone" dataKey="delta_-20" name="-20%" stroke="#ef4444" strokeWidth={1.5} dot={false} isAnimationActive={true} animationDuration={600} />
                           <Line type="monotone" dataKey="delta_-10" name="-10%" stroke="#f97316" strokeWidth={1.5} dot={false} isAnimationActive={true} animationDuration={800} />
-                          <Line type="monotone" dataKey="delta_0" name="Baseline" stroke="#00C2A8" strokeWidth={3} dot={false} isAnimationActive={true} animationDuration={1000} />
+                          <Line type="monotone" dataKey="delta_0" name="Baseline" stroke="#8b5cf6" strokeWidth={3} dot={false} isAnimationActive={true} animationDuration={1000} />
                           <Line type="monotone" dataKey="delta_10" name="+10%" stroke="#3b82f6" strokeWidth={1.5} dot={false} isAnimationActive={true} animationDuration={1200} />
                           <Line type="monotone" dataKey="delta_20" name="+20%" stroke="#6366f1" strokeWidth={1.5} dot={false} isAnimationActive={true} animationDuration={1400} />
                         </LineChart>
@@ -999,14 +999,14 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
                   )}
                   {sensitivityData && (
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2 text-[9px] text-[#7BA3B8] font-mono">
-                        <span>Parameter varied: <span className="text-[#00C2A8] font-bold">{sensitivityParam}</span></span>
+                      <div className="flex items-center gap-2 text-[12px] text-[#8b5cf6] font-mono">
+                        <span>Parameter varied: <span className="text-[#8b5cf6] font-bold">{sensitivityParam}</span></span>
                         <span>·</span>
                         <span>Range: <span className="text-red-400">-20%</span> to <span className="text-indigo-400">+20%</span></span>
                       </div>
                       <button
                         onClick={() => setSensitivityData(null)}
-                        className="text-[9px] text-[#7BA3B8] hover:text-white font-mono cursor-pointer"
+                        className="text-[12px] text-[#8b5cf6] hover:text-white font-mono cursor-pointer"
                       >
                         Clear
                       </button>
@@ -1016,8 +1016,8 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
               )}
             </div>
           )}{insights && (
-            <div className="bg-[#071420] border-2 border-[#1A3347] p-5 space-y-3 rounded-xl animate-fade-in text-xs text-left">
-              <span className="text-[10px] font-mono font-black text-nt-primary uppercase tracking-widest block border-b border-[#1A3347] pb-2">
+            <div className="bg-[#1f1634] border-2 border-[#322154] p-5 space-y-3 rounded-xl animate-fade-in text-sm text-left">
+              <span className="text-[13px] font-mono font-black text-nt-primary tracking-widest block border-b border-[#322154] pb-2">
                 Simulations Advisor Insight report
               </span>
               <div className="text-white font-sans leading-relaxed whitespace-pre-wrap max-h-[300px] overflow-y-auto pr-2">
@@ -1027,8 +1027,8 @@ Michaelis-Menten kinetics OR SIR Ordinary Differential Equations (ODEs) using Ru
           )}
 
           {insightsError && (
-            <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-400 text-xs rounded-lg font-mono">
-              ⚠️ {insightsError}
+            <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-400 text-sm rounded-lg font-mono">
+              {insightsError}
             </div>
           )}
 

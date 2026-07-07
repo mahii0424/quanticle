@@ -82,41 +82,11 @@ const HF_API_KEY = process.env.HUGGINGFACE_API_KEY || '';
 
 /* MIGRATION: Quanticle Prompt 9 — Run ALL of these in Supabase SQL Editor before deploying
 
--- 1. Add gamification columns to profiles
-alter table profiles add column if not exists xp integer default 0;
-alter table profiles add column if not exists level integer default 1;
-alter table profiles add column if not exists streak_days integer default 0;
-alter table profiles add column if not exists last_activity_date date;
+-- 1. Add onboarding columns to profiles
 alter table profiles add column if not exists scientist_type text;
 alter table profiles add column if not exists experience_level text;
 alter table profiles add column if not exists research_goals text[];
 alter table profiles add column if not exists onboarding_step integer default 0;
-
--- 2. Daily goals table
-create table if not exists daily_goals (
-  id uuid default uuid_generate_v4() primary key,
-  user_id uuid not null references auth.users(id) on delete cascade,
-  date date not null default current_date,
-  goals_completed text[] default '{}',
-  xp_awarded integer default 0,
-  created_at timestamptz default now(),
-  unique(user_id, date)
-);
-alter table daily_goals enable row level security;
-create policy "Users own their daily goals" on daily_goals for all using (auth.uid() = user_id);
-
--- 3. Activity log (source of truth for heatmap)
-create table if not exists activity_log (
-  id uuid default uuid_generate_v4() primary key,
-  user_id uuid not null references auth.users(id) on delete cascade,
-  action text not null,
-  xp_earned integer default 0,
-  metadata jsonb default '{}',
-  created_at timestamptz default now()
-);
-alter table activity_log enable row level security;
-create policy "Users own their activity" on activity_log for all using (auth.uid() = user_id);
-create index if not exists activity_log_user_date on activity_log(user_id, created_at);
 
 -- 4. Citation cache (REQUIRED — uncomment and run these)
 alter table papers add column if not exists citation_context_json jsonb;
@@ -567,28 +537,6 @@ async function callAIWithRAG(
 
 
 
-// -------------------------------------------------------------------------
-// XP + STREAK SYSTEM
-// -------------------------------------------------------------------------
-const XP_TABLE: Record<string, number> = {
-  add_paper: 15,
-  add_experiment_log: 20,
-  deep_research: 50,
-  literature_review: 40,
-  generate_protocol: 30,
-  peer_review: 35,
-  daily_briefing: 10,
-  helix_chat: 5,
-  generate_manuscript: 100,
-  review_card: 3,
-  complete_daily_goals: 30,
-  streak_bonus_weekly: 50,
-  onboarding_complete: 50,
-  register_hypothesis: 10,
-  evaluate_hypothesis: 15,
-  generate_questions: 25,
-  add_project: 10,
-};
 async function generateFollowUpQuestions(topic: string, responseText: string): Promise<string[]> {
   try {
     const prompt = `Based on this AI response about "${topic}", generate exactly 3 short follow-up questions a student researcher would logically ask next. Make them specific, curious, and actionable.
@@ -605,99 +553,6 @@ Return ONLY a JSON array of 3 strings: ["Question 1?", "Question 2?", "Question 
 }
 
 
-
-// ─── DAILY GOALS HELPER ──────────────────────────────────────
-
-async function completeDailyGoal(userId: string, goalName: string) {
-  try {
-    const today = new Date().toISOString().split('T')[0];
-    const { data: existing } = await supabaseAdmin
-      .from('daily_goals')
-      .select('id, goals_completed')
-      .eq('user_id', userId)
-      .eq('date', today)
-      .maybeSingle();
-
-    if (existing) {
-      const completed: string[] = existing.goals_completed || [];
-      if (completed.includes(goalName)) return;
-      await supabaseAdmin
-        .from('daily_goals')
-        .update({ goals_completed: [...completed, goalName] })
-        .eq('id', existing.id);
-    } else {
-      await supabaseAdmin
-        .from('daily_goals')
-        .insert({ user_id: userId, goals_completed: [goalName] });
-    }
-  } catch (e) {
-    console.error('[DailyGoal] Error completing goal:', goalName, e);
-  }
-}
-
-async function awardXP(userId: string, action: string, customAmount?: number): Promise<{
-  xp_gained: number; new_total: number; new_level: number; leveled_up: boolean; streak_days: number; streak_broken: boolean;
-}> {
-  const xpGain = customAmount ?? XP_TABLE[action] ?? 5;
-  const calcLevel = (xp: number) => Math.floor(Math.sqrt(xp / 100)) + 1;
-
-  const { data: profile } = await supabaseAdmin
-    .from('profiles')
-    .select('xp, level, streak_days, last_activity_date')
-    .eq('id', userId)
-    .single();
-
-  const currentXp = profile?.xp || 0;
-  const currentLevel = profile?.level || 1;
-  const newXp = currentXp + xpGain;
-  const newLevel = calcLevel(newXp);
-  const leveledUp = newLevel > currentLevel;
-
-  const today = new Date().toISOString().split('T')[0];
-  const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
-  const lastDate = profile?.last_activity_date;
-  let newStreak = profile?.streak_days || 0;
-  let streakBroken = false;
-  let bonusXp = 0;
-
-  if (lastDate === today) {
-    // Already active today
-  } else if (lastDate === yesterday) {
-    newStreak += 1;
-    if (newStreak % 7 === 0) bonusXp = XP_TABLE['streak_bonus_weekly'];
-  } else if (lastDate) {
-    newStreak = 1;
-    streakBroken = true;
-  } else {
-    newStreak = 1;
-  }
-
-  const finalXp = newXp + bonusXp;
-  const finalLevel = calcLevel(finalXp);
-
-  await supabaseAdmin.from('profiles').update({
-    xp: finalXp,
-    level: finalLevel,
-    streak_days: newStreak,
-    last_activity_date: today,
-  }).eq('id', userId);
-
-  await supabaseAdmin.from('activity_log').insert({
-    user_id: userId,
-    action,
-    xp_earned: xpGain + bonusXp,
-    metadata: { level_before: currentLevel, level_after: finalLevel, leveled_up: leveledUp },
-  });
-
-  return {
-    xp_gained: xpGain + bonusXp,
-    new_total: finalXp,
-    new_level: finalLevel,
-    leveled_up: leveledUp,
-    streak_days: newStreak,
-    streak_broken: streakBroken,
-  };
-}
 
 // -------------------------------------------------------------------------
 // REUSABLE WATERFALL AI WRAPPER
@@ -1492,9 +1347,6 @@ app.post("/api/projects/:id/logs", requireAuth, async (req: any, res) => {
     date: date || new Date().toISOString().split('T')[0],
   }).select().single();
   if (error) return res.status(500).json({ error: error.message });
-  await completeDailyGoal(req.user.id, 'experiment_log');
-    fireAndForgetAchievementCheck(req.user.id, 'log_added');
-  awardXP(req.user.id, 'add_experiment_log').catch(console.warn);
   res.json(data);
 });
 
@@ -1511,10 +1363,7 @@ app.post("/api/papers", requireAuth, async (req: any, res) => {
     user_id: req.user.id, title, authors, doi, year, journal, abstract,
     extracted_text: extracted_text || null,
   }).select().single();
-  if (error) return res.status(500).json({ error: error.message });          // Fire-and-forget achievement check
-  await completeDailyGoal(req.user.id, 'paper');
-    fireAndForgetAchievementCheck(req.user.id, 'paper_added');
-  awardXP(req.user.id, 'add_paper').catch(console.warn);
+  if (error) return res.status(500).json({ error: error.message });
   // Fire-and-forget: store embedding for RAG retrieval
   if (abstract) {
     storePaperEmbedding({
@@ -2134,8 +1983,6 @@ unsupported, overstated, or misrepresents the source. Output a JSON array:
     };
 
     console.log(`[Deep Research] Completed. ${sources.length} sources, ${verifierClaims.length} claims verified.`);
-    fireAndForgetAchievementCheck(req.user.id, 'deep_research_run');
-    awardXP(req.user.id, 'deep_research').catch(console.warn);
 
     // Extract citations from the final report and enrich them
     const reportPmids = extractCitations(report);
@@ -2202,8 +2049,6 @@ Format in clean markdown. Write at high school / undergraduate level — explain
 
     const pmids = extractCitations(typeof markdown === 'string' ? markdown : '');
     const citations = await enrichCitations(pmids);
-    fireAndForgetAchievementCheck(req.user.id, 'protocol_generated');
-    awardXP(req.user.id, 'generate_protocol').catch(console.warn);
 
     const followUpQuestions = await generateFollowUpQuestions(markdown.slice(0, 100) || 'Protocol', markdown.slice(0, 500));
     res.json({ markdown, citations, follow_up_questions: followUpQuestions });
@@ -2400,8 +2245,6 @@ Output a JSON array: [{ claim, verdict: 'supported'|'unsupported'|'inferred', su
     };
 
     console.log(`[Literature Review] Completed. ${papers.length} papers, ${verificationResults.length} claims verified.`);
-    fireAndForgetAchievementCheck(req.user.id, 'lit_review_run');
-    awardXP(req.user.id, 'literature_review').catch(console.warn);
     res.json({
       plan: reviewPlan,
       papers_searched: papersSearched,
@@ -2459,8 +2302,6 @@ Output exactly this JSON:
       throw new Error("Failed to parse peer review response from AI.");
     }
 
-    fireAndForgetAchievementCheck(req.user.id, 'peer_review_run');
-    awardXP(req.user.id, 'peer_review').catch(console.warn);
     const followUpQuestions = await generateFollowUpQuestions(title || 'Paper', reviewText.slice(0, 500));
     res.json({ ...parsedReview, citations, follow_up_questions: followUpQuestions, reviewer_persona: req.body.reviewer_persona || 'general' });
   } catch (err: any) {
@@ -2568,7 +2409,6 @@ Return ONLY valid JSON.`;
       gaps_json: result
     });
 
-    fireAndForgetAchievementCheck(req.user.id, 'autopilot_run');
     res.json(result);
   } catch (err: any) {
     console.error("[Autopilot] Failed:", err);
@@ -2643,7 +2483,6 @@ not present in the data below.`;
     const briefingText = await callAI(userPrompt, systemPrompt, "daily-briefing", false, undefined, ctx);
     const pmids = extractCitations(typeof briefingText === 'string' ? briefingText : '');
     const citations = await enrichCitations(pmids);
-    awardXP(req.user.id, 'daily_briefing').catch(console.warn);
     const followUpQuestions = await generateFollowUpQuestions('Daily research briefing', briefingText.slice(0, 500));
     res.json({ briefing: briefingText, citations, follow_up_questions: followUpQuestions });
   } catch (err: any) {
@@ -2758,19 +2597,8 @@ Return ONLY a valid JSON object with this exact structure:
   }
 });
 
-// -------------------------------------------------------------------------
-// =====================================================================
-// ACHIEVEMENT SYSTEM
-// =====================================================================
 /*
 -- Run in Supabase SQL Editor:
-create table if not exists achievements (
-  id uuid default uuid_generate_v4() primary key,
-  user_id uuid not null,
-  achievement_id text not null,
-  unlocked_at timestamptz default now(),
-  unique(user_id, achievement_id)
-);
 
 -- Spaced repetition paper review cards
 
@@ -2814,124 +2642,8 @@ create table if not exists paper_review_cards (
   unique(user_id, paper_id, question)
 );
 create index if not exists paper_review_cards_due_idx on paper_review_cards(user_id, due_date);
-alter table achievements enable row level security;
-create policy "Users own their achievements" on achievements for all using (auth.uid() = user_id);
 */
 
-const ACHIEVEMENT_RULES: Record<string, { trigger: string; check: (uid: string) => Promise<boolean> }> = {
-  first_paper:        { trigger: 'paper_added',      check: async (uid) => (await supabaseAdmin.from('papers').select('*', { count: 'exact', head: true }).eq('user_id', uid)).count! >= 1 },
-  five_papers:        { trigger: 'paper_added',      check: async (uid) => (await supabaseAdmin.from('papers').select('*', { count: 'exact', head: true }).eq('user_id', uid)).count! >= 5 },
-  first_protocol:     { trigger: 'protocol_generated', check: async (uid) => (await supabaseAdmin.from('protocols').select('*', { count: 'exact', head: true }).eq('user_id', uid)).count! >= 1 },
-  first_lesson:       { trigger: 'lesson_completed', check: async (uid) => true },
-  deep_researcher:    { trigger: 'deep_research_run', check: async (uid) => (await supabaseAdmin.from('research_memory').select('*', { count: 'exact', head: true }).eq('user_id', uid).eq('source_tool', 'deep_research')).count! >= 3 },
-  peer_reviewer:      { trigger: 'peer_review_run',  check: async (uid) => true },
-  memory_builder:     { trigger: 'memory_saved',     check: async (uid) => (await supabaseAdmin.from('research_memory').select('*', { count: 'exact', head: true }).eq('user_id', uid)).count! >= 10 },
-  autopilot:          { trigger: 'autopilot_run',    check: async (uid) => true },
-  literature_surveyor:{ trigger: 'lit_review_run',   check: async (uid) => true },
-  ten_logs:           { trigger: 'log_added',        check: async (uid) => (await supabaseAdmin.from('experiment_logs').select('*', { count: 'exact', head: true }).eq('user_id', uid)).count! >= 10 },
-};
-
-const ACHIEVEMENT_META: Record<string, { icon: string; name: string; desc: string; xp: number }> = {
-  first_paper:         { icon: '📄', name: 'First Paper', desc: 'Added your first paper to the library', xp: 10 },
-  five_papers:         { icon: '📚', name: 'Growing Library', desc: 'Collected 5 papers', xp: 25 },
-  first_protocol:      { icon: '🧪', name: 'Protocol Master', desc: 'Generated your first protocol', xp: 20 },
-  first_lesson:        { icon: '🎓', name: 'Eager Learner', desc: 'Completed your first Learn This lesson', xp: 15 },
-  deep_researcher:     { icon: '🔭', name: 'Deep Diver', desc: 'Ran deep research 3 times', xp: 50 },
-  peer_reviewer:       { icon: '🔍', name: 'Peer Reviewer', desc: 'Simulated peer review on a paper', xp: 30 },
-  memory_builder:      { icon: '🧠', name: 'Memory Builder', desc: 'Saved 10 research insights', xp: 40 },
-  autopilot:           { icon: '🚀', name: 'On Autopilot', desc: 'Ran Research Autopilot synthesis', xp: 50 },
-  literature_surveyor: { icon: '🗺️', name: 'Literature Surveyor', desc: 'Completed a full literature review', xp: 40 },
-  ten_logs:            { icon: '📓', name: 'Lab Veteran', desc: 'Wrote 10 experiment log entries', xp: 50 },
-  first_review:        { icon: '🃏', name: 'Flash Scholar', desc: 'Completed your first spaced repetition session', xp: 15 },
-  review_streak_7:     { icon: '🔥', name: 'Review Streak', desc: 'Reviewed cards 7 days in a row', xp: 75 },
-  pdf_reader:          { icon: '📑', name: 'PDF Archaeologist', desc: 'Uploaded a PDF for full-text analysis', xp: 20 },
-  paper_questioner:    { icon: '❓', name: 'Deep Reader', desc: 'Asked 10 questions about papers', xp: 35 },
-  hypothesis_supporter:{ icon: '✅', name: 'Hypothesis Confirmed', desc: 'Got a "Supporting" verdict on your hypothesis', xp: 60 },
-  first_manuscript:    { icon: '✍️', name: 'Published (Almost)', desc: 'Generated your first manuscript draft', xp: 100 },
-  twenty_papers:       { icon: '🏛️', name: 'Reference Hall', desc: 'Built a library of 20 papers', xp: 75 },
-  network_explorer:    { icon: '🕸️', name: 'Network Explorer', desc: 'Viewed the paper network visualization', xp: 10 },
-  preprint_watcher:    { icon: '📡', name: 'Preprint Watcher', desc: 'Checked bioRxiv preprints', xp: 10 },
-  streak_30:           { icon: '💎', name: 'Diamond Streak', desc: 'Maintained a 30-day research streak', xp: 200 },
-  onboarding_complete: { icon: '🎯', name: 'Mission Briefed', desc: 'Completed the research setup quiz', xp: 50 },
-};
-
-// GET /api/achievements — Returns user's unlocked achievements
-app.get("/api/achievements", requireAuth, async (req: any, res) => {
-  try {
-    const { data, error } = await supabaseAdmin
-      .from('achievements')
-      .select('*')
-      .eq('user_id', req.user.id)
-      .order('unlocked_at', { ascending: false });
-    if (error) return res.status(500).json({ error: error.message });
-    
-    const unlocked = (data || []).map((a: any) => ({
-      achievement_id: a.achievement_id,
-      unlocked_at: a.unlocked_at,
-      ...(ACHIEVEMENT_META[a.achievement_id] || { icon: '🏆', name: a.achievement_id, desc: '', xp: 0 })
-    }));
-    
-    const allAchievements = Object.entries(ACHIEVEMENT_META).map(([id, meta]: [string, any]) => {
-      const unlockedRecord = unlocked.find((u: any) => u.achievement_id === id);
-      return {
-        achievement_id: id,
-        ...meta,
-        unlocked: !!unlockedRecord,
-        unlocked_at: unlockedRecord?.unlocked_at || null
-      };
-    });
-    
-    res.json(allAchievements);
-  } catch (err: any) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// POST /api/achievements/check — Evaluate and unlock achievements by trigger
-app.post("/api/achievements/check", requireAuth, async (req: any, res) => {
-  try {
-    const { trigger } = req.body;
-    if (!trigger) {
-      return res.status(400).json({ error: "trigger is required" });
-    }
-
-    const matchingRules = Object.entries(ACHIEVEMENT_RULES)
-      .filter(([_, rule]) => rule.trigger === trigger);
-
-    if (matchingRules.length === 0) {
-      return res.json({ newly_unlocked: [] });
-    }
-
-    // Get already unlocked achievements
-    const { data: existingUnlocks } = await supabaseAdmin
-      .from('achievements')
-      .select('achievement_id')
-      .eq('user_id', req.user.id);
-    const alreadyUnlocked = new Set((existingUnlocks || []).map((u: any) => u.achievement_id));
-
-    const newlyUnlocked: string[] = [];
-
-    for (const [achievementId, rule] of matchingRules) {
-      if (alreadyUnlocked.has(achievementId)) continue;
-      try {
-        const conditionMet = await rule.check(req.user.id);
-        if (conditionMet) {
-          await supabaseAdmin.from('achievements').insert({
-            user_id: req.user.id,
-            achievement_id: achievementId
-          });
-          newlyUnlocked.push(achievementId);
-        }
-      } catch (err) {
-        console.error(`[Achievements] Check failed for ${achievementId}:`, err);
-      }
-    }
-
-    res.json({ newly_unlocked: newlyUnlocked });
-  } catch (err: any) {
-    res.status(500).json({ error: err.message });
-  }
-});
 
 // POST /api/ai/writing/suggest-continuation — Ghost text suggestion for WritingAssistant
 app.post("/api/ai/writing/suggest-continuation", requireAuth, async (req: any, res) => {
@@ -3016,12 +2728,12 @@ Return ONLY a valid JSON array with this exact structure:
 [
   {
     "step": 1,
-    "icon": "emoji or icon name",
+    "icon": "short icon keyword, e.g. search, literature, experiment, analysis, writing",
     "title": "short action title",
     "description": "one sentence description of what to do"
   }
 ]
-Use appropriate icons (🔍 for search, 📚 for literature, 🧪 for experiments, 📊 for analysis, ✍️ for writing, etc.).`;
+Do not use emoji anywhere in the response — "icon" must be a plain lowercase keyword, not a symbol or pictograph.`;
 
     const userPrompt = `Generate a 5-step research roadmap for a student researching: "${topic}" with the goal: "${goal}". Make the steps specific and actionable for a ${goal === "science_fair" ? "science fair competition" : goal === "publish" ? "publication" : goal === "learn" ? "deep learning" : "lab skill building"} context.`;
 
@@ -3103,7 +2815,7 @@ Each step must include:
 2. 2-3 sentences of clear explanation — no walls of text
 3. A visual (choose the best type):
    - 'kaTeX': for any equation or formula — provide the LaTeX string
-   - 'svg': for diagrams, structures, or process flows — provide valid inline SVG (viewBox='0 0 400 200', dark theme colors #0A1628 bg, #00C2A8 teal accents)
+   - 'svg': for diagrams, structures, or process flows — provide valid inline SVG (viewBox='0 0 400 200', dark theme colors #0A1628 bg, #8b5cf6 teal accents)
    - 'chart': for data trends — provide { type: 'line'|'bar', data: [{x,y}], xKey: 'x', yKey: 'y' }
    - 'table': for comparisons — provide { headers: [], rows: [[]] }
    - 'text': only if no visual adds value
@@ -3161,42 +2873,11 @@ app.post("/api/memory", requireAuth, async (req: any, res) => {
       tags: tags || []
     }).select().single();
     if (error) return res.status(500).json({ error: error.message });
-    fireAndForgetAchievementCheck(req.user.id, 'memory_saved');
     res.json(data);
   } catch (err: any) {
     res.status(500).json({ error: err.message });
   }
 });
-
-// RESEARCH MEMORY — Also trigger achievement check on memory_saved
-async function fireAndForgetAchievementCheck(userId: string, trigger: string) {
-  try {
-    const matchingRules = Object.entries(ACHIEVEMENT_RULES)
-      .filter(([_, rule]) => rule.trigger === trigger);
-    const { data: existingUnlocks } = await supabaseAdmin
-      .from('achievements')
-      .select('achievement_id')
-      .eq('user_id', userId);
-    const alreadyUnlocked = new Set((existingUnlocks || []).map((u: any) => u.achievement_id));
-
-    for (const [achievementId, rule] of matchingRules) {
-      if (alreadyUnlocked.has(achievementId)) continue;
-      try {
-        const conditionMet = await rule.check(userId);
-        if (conditionMet) {
-          await supabaseAdmin.from('achievements').insert({
-            user_id: userId,
-            achievement_id: achievementId
-          });
-        }
-      } catch (err) {
-        console.error(`[Achievements] Check failed for ${achievementId}:`, err);
-      }
-    }
-  } catch (err) {
-    console.error(`[Achievements] Fire-and-forget failed for trigger ${trigger}:`, err);
-  }
-}
 
 app.get("/api/memory", requireAuth, async (req: any, res) => {
   try {
@@ -3277,9 +2958,6 @@ app.post("/api/lessons", requireAuth, async (req: any, res) => {
   const { data } = await supabaseAdmin.from('lesson_history').insert({
     user_id: req.user.id, tool, topic, steps_completed, total_steps, concepts_learned: concepts_learned || [], completed: completed || false,
   }).select().single();
-  if (completed) {
-    fireAndForgetAchievementCheck(req.user.id, 'lesson_completed');
-  }
   res.json(data);
 });
 
@@ -3317,7 +2995,7 @@ app.post("/api/license/redeem", requireAuth, async (req: any, res) => {
 
     res.json({
       success: true,
-      message: `Redemption approved! Activated the Quanticle ${promoKey.tier.toUpperCase()} license.`,
+      message: `Redemption approved! Activated the Quanticle ${promoKey.tier} license.`,
       profile: updatedProfile,
     });
   } catch (err: any) {
@@ -3360,7 +3038,7 @@ Formatting MUST be structured in clean, professional markdown with no chatty con
 
 // POST /api/ai/experimental-design - Experimental Lab Design Questionnaire
 
-// 📄 POST /api/papers/:id/upload-pdf — Upload PDF, extract full text
+// POST /api/papers/:id/upload-pdf — Upload PDF, extract full text
 app.post('/api/papers/:id/upload-pdf', requireAuth, upload.single('pdf'), async (req: any, res) => {
   try {
     if (!req.file) return res.status(400).json({ error: 'No PDF file uploaded' });
@@ -3393,7 +3071,7 @@ app.post('/api/papers/:id/upload-pdf', requireAuth, upload.single('pdf'), async 
   }
 });
 
-// ❓ POST /api/papers/:id/ask — Ask a question about a paper
+// POST /api/papers/:id/ask — Ask a question about a paper
 app.post('/api/papers/:id/ask', requireAuth, async (req: any, res) => {
   try {
     const { question } = req.body;
@@ -3435,7 +3113,7 @@ app.post('/api/papers/:id/ask', requireAuth, async (req: any, res) => {
 });
 
 
-// 🕸️ GET /api/papers/network — Build network graph of paper relationships
+// GET /api/papers/network — Build network graph of paper relationships
 app.get('/api/papers/network', requireAuth, async (req: any, res) => {
   try {
     const { data: papers } = await supabaseAdmin
@@ -3562,7 +3240,7 @@ Keep the tone formal, highly scientific, and helpful. Return ONLY the markdown.`
 // -------------------------------------------------------------------------
 
 
-// 📡 Preprint Alerting — bioRxiv monitoring
+// Preprint Alerting — bioRxiv monitoring
 app.post('/api/alerts/preprints/set', requireAuth, async (req: any, res) => {
   try {
     const { topic, category } = req.body;
@@ -3619,7 +3297,7 @@ app.post('/api/alerts/preprints/mark-seen', requireAuth, async (req: any, res) =
   catch { res.json({ success: false }); }
 });
 
-// 🧬 Helix Conversation Persistence
+// Helix Conversation Persistence
 app.get('/api/helix/conversation', requireAuth, async (req: any, res) => {
   try {
     const projectId = req.query.project_id;
@@ -3679,7 +3357,7 @@ app.delete('/api/helix/conversation', requireAuth, async (req: any, res) => {
 });
 
 
-// 🃏 Spaced Repetition — Paper Review Cards
+// Spaced Repetition — Paper Review Cards
 app.post('/api/papers/:id/generate-cards', requireAuth, async (req: any, res) => {
   try {
     const { data: paper } = await supabaseAdmin
@@ -3735,14 +3413,13 @@ app.post('/api/review/:cardId/grade', requireAuth, async (req: any, res) => {
     await supabaseAdmin.from('paper_review_cards').update({
       ease_factor, interval_days, repetitions, due_date: nextDue.toISOString().split('T')[0], last_reviewed_at: new Date().toISOString(),
     }).eq('id', req.params.cardId);
-    if (grade >= 3) { try { await awardXP(req.user.id, 'review_card'); } catch {} }
     res.json({ success: true, next_due_in_days: interval_days, ease_factor });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
   }
 });
 
-// 🔍 GET /api/search?q= — Full-text search across papers and logs
+// GET /api/search?q= — Full-text search across papers and logs
 app.get('/api/search', requireAuth, async (req: any, res) => {
   try {
     const q = (req.query.q || '').trim();
@@ -3766,7 +3443,7 @@ app.get('/api/search', requireAuth, async (req: any, res) => {
   }
 });
 
-// 📄 GET /api/export/manuscripts — Fetch all manuscripts for user
+// GET /api/export/manuscripts — Fetch all manuscripts for user
 app.get('/api/export/manuscripts', requireAuth, async (req: any, res) => {
   try {
     const { data, error } = await supabaseAdmin
@@ -3781,11 +3458,11 @@ app.get('/api/export/manuscripts', requireAuth, async (req: any, res) => {
   }
 });
 
-// 📄 POST /api/export/markdown — Export content as markdown
+// POST /api/export/markdown — Export content as markdown
 app.post('/api/export/markdown', requireAuth, async (req: any, res) => {
   try {
     const { type, content, title } = req.body;
-    const header = '# ' + (title || 'Quanticle Export') + '\n**Generated by Quanticle Research Platform**\n**Date:** ' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) + '\n**Type:** ' + ((type || 'research').replace(/_/g, ' ').toUpperCase()) + '\n\n---\n\n';
+    const header = '# ' + (title || 'Quanticle Export') + '\n**Generated by Quanticle Research Platform**\n**Date:** ' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) + '\n**Type:** ' + ((type || 'research').replace(/_/g, ' ')) + '\n\n---\n\n';
     const fullMarkdown = header + (content || '');
     res.setHeader('Content-Type', 'text/markdown');
     res.setHeader('Content-Disposition', 'attachment; filename="' + (title || 'export').replace(/[^a-z0-9]/gi, '-').toLowerCase() + '.md"');
@@ -3795,7 +3472,7 @@ app.post('/api/export/markdown', requireAuth, async (req: any, res) => {
   }
 });
 
-// 🎯 POST /api/projects/:id/hypothesis-check — Analyze logs against hypothesis
+// POST /api/projects/:id/hypothesis-check — Analyze logs against hypothesis
 app.post('/api/projects/:id/hypothesis-check', requireAuth, async (req: any, res) => {
   try {
     const projectId = req.params.id;
@@ -3873,7 +3550,6 @@ app.post('/api/hypotheses', requireAuth, async (req: any, res) => {
       status: 'in_progress',
     }).select().single();
     if (error) return res.status(500).json({ error: error.message });
-    awardXP(req.user.id, 'register_hypothesis', 5).catch(console.warn);
     res.json({ hypothesis: data });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
@@ -4006,7 +3682,6 @@ app.post('/api/hypotheses/:id/evaluate', requireAuth, async (req: any, res) => {
 
     const pmidCites = analysis.pmid_citations || [];
     const citations = await enrichCitations(pmidCites);
-    awardXP(req.user.id, 'evaluate_hypothesis', 10).catch(console.warn);
     res.json({ ...analysis, citations });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
@@ -4069,8 +3744,6 @@ app.post('/api/ai/copilot/chat', requireAuth, async (req: any, res) => {
     const helixPmids = extractCitations(helixMarkdown);
     const citations = await enrichCitations(helixPmids);
 
-    awardXP(req.user.id, 'helix_chat').catch(console.warn);
-
     res.json({ content: helixMarkdown, follow_up_questions: followUpQuestions, citations });
   } catch (err: any) {
     console.error('[Helix Chat] Error:', err);
@@ -4080,56 +3753,6 @@ app.post('/api/ai/copilot/chat', requireAuth, async (req: any, res) => {
 
 
 
-
-// -------------------------------------------------------------------------
-// XP AWARD — Frontend fires XP events via this endpoint
-// -------------------------------------------------------------------------
-app.post('/api/xp/award', requireAuth, async (req: any, res) => {
-  try {
-    const { action } = req.body;
-    if (!action) {
-      return res.status(400).json({ error: 'Action is required' });
-    }
-    const result = await awardXP(req.user.id, action);
-    res.json(result);
-  } catch (err: any) {
-    res.status(500).json({ error: err.message || 'Failed to award XP' });
-  }
-});
-
-
-// -------------------------------------------------------------------------
-// ACTIVITY HEATMAP — Returns activity data per day for the last N weeks
-// -------------------------------------------------------------------------
-app.get('/api/profile/activity-heatmap', requireAuth, async (req: any, res) => {
-  try {
-    const weeks = parseInt(req.query.weeks as string) || 52;
-    const since = new Date();
-    since.setDate(since.getDate() - weeks * 7);
-    
-    const { data, error } = await supabaseAdmin
-      .from('activity_log')
-      .select('created_at, xp_earned, action')
-      .eq('user_id', req.user.id)
-      .gte('created_at', since.toISOString())
-      .order('created_at', { ascending: true });
-    
-    if (error) throw new Error(error.message);
-    
-    // Aggregate by date
-    const activityByDate: Record<string, { count: number; xp: number }> = {};
-    (data || []).forEach((log: any) => {
-      const date = new Date(log.created_at).toISOString().split('T')[0];
-      if (!activityByDate[date]) activityByDate[date] = { count: 0, xp: 0 };
-      activityByDate[date].count += 1;
-      activityByDate[date].xp += log.xp_earned || 0;
-    });
-    
-    res.json({ activityByDate, total_days: Object.keys(activityByDate).length });
-  } catch (err: any) {
-    res.status(500).json({ error: err.message || 'Failed to load heatmap data' });
-  }
-});
 
 // Duplicate /api/ai/manuscript/generate removed — canonical version with full try/catch is defined above (line ~1768).
 
@@ -4258,61 +3881,6 @@ Return ONLY a JSON array (no explanation):
 });
 
 // -------------------------------------------------------------------------
-// DAILY GOALS — Track daily research goals
-// -------------------------------------------------------------------------
-const DAILY_GOALS = [
-  { id: 'paper', label: 'Add or read a paper', xp: 15, icon: '📄' },
-  { id: 'log', label: 'Log an experiment', xp: 20, icon: '🧪' },
-  { id: 'helix', label: 'Ask Helix a question', xp: 10, icon: '🧬' },
-];
-
-app.get('/api/daily-goals/today', requireAuth, async (req: any, res) => {
-  const today = new Date().toISOString().split('T')[0];
-  const { data } = await supabaseAdmin
-    .from('daily_goals')
-    .select('goals_completed')
-    .eq('user_id', req.user.id)
-    .eq('date', today)
-    .maybeSingle();
-  
-  const completed = data?.goals_completed || [];
-  const goals = DAILY_GOALS.map(g => ({ ...g, done: completed.includes(g.id) }));
-  const allDone = goals.every(g => g.done);
-  
-  res.json({ goals, all_done: allDone, xp_available: goals.filter(g => !g.done).reduce((s, g) => s + g.xp, 0) });
-});
-
-app.post('/api/daily-goals/complete', requireAuth, async (req: any, res) => {
-  const { goal_id } = req.body;
-  const today = new Date().toISOString().split('T')[0];
-  
-  const { data: existing } = await supabaseAdmin.from('daily_goals').select('*').eq('user_id', req.user.id).eq('date', today).maybeSingle();
-  const completed = existing?.goals_completed || [];
-  if (completed.includes(goal_id)) return res.json({ already_done: true });
-  
-  const newCompleted = [...completed, goal_id];
-  const allDone = DAILY_GOALS.every(g => newCompleted.includes(g.id));
-  
-  await supabaseAdmin.from('daily_goals').upsert({
-    user_id: req.user.id,
-    date: today,
-    goals_completed: newCompleted,
-    xp_awarded: newCompleted.reduce((s, id) => s + (DAILY_GOALS.find(g => g.id === id)?.xp || 0), 0),
-  }, { onConflict: 'user_id,date' });
-  
-  const goal = DAILY_GOALS.find(g => g.id === goal_id);
-  const xpResult = await awardXP(req.user.id, `daily_goal_${goal_id}`, goal?.xp || 10);
-  
-  let bonusXp = 0;
-  if (allDone) {
-    bonusXp = 30;
-    await awardXP(req.user.id, 'complete_daily_goals', 30);
-  }
-  
-  res.json({ ...xpResult, all_done: allDone, bonus_xp: bonusXp });
-});
-
-// -------------------------------------------------------------------------
 // RAG STATS ENDPOINT
 // -------------------------------------------------------------------------
 app.get('/api/rag/stats', requireAuth, async (req: any, res) => {
@@ -4424,7 +3992,6 @@ Return ONLY a JSON array:
       });
     } catch {}
 
-    awardXP(req.user.id, 'generate_questions').catch(console.warn);
     res.json({ questions, citations, follow_up_questions: followUpQuestions });
   } catch (err: any) {
     res.status(500).json({ error: err.message || 'Question generation failed.' });
@@ -4447,7 +4014,6 @@ app.post('/api/projects/from-question', requireAuth, async (req: any, res) => {
     }).select().single();
 
     if (error) return res.status(500).json({ error: error.message });
-    awardXP(req.user.id, 'add_project').catch(console.warn);
     res.json({ project });
   } catch (err: any) {
     res.status(500).json({ error: err.message || 'Failed to create project.' });
@@ -4482,7 +4048,7 @@ async function startServer() {
 async function checkMissingTables() {
   const tables = [
     'profiles', 'projects', 'experiment_logs', 'papers',
-    'hypotheses', 'helix_conversations', 'daily_goals',
+    'hypotheses', 'helix_conversations',
     'research_memory', 'waitlist', 'promo_keys',
   ];
   const missing: string[] = [];
@@ -4495,8 +4061,8 @@ async function checkMissingTables() {
     } catch { /* network issue — skip */ }
   }
   if (missing.length) {
-    console.warn('\n⚠️  MISSING SUPABASE TABLES — run the migration SQL in your Supabase SQL Editor:');
-    missing.forEach(t => console.warn(`   ✗ ${t}`));
+    console.warn('\n MISSING SUPABASE TABLES — run the migration SQL in your Supabase SQL Editor:');
+    missing.forEach(t => console.warn(`   ${t}`));
     console.warn('   → Copy the SQL from the migration comment block at the top of server.ts\n');
   }
 }

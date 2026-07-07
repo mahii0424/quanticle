@@ -92,10 +92,10 @@ export function renderMentionedText(
         <button
           key={i}
           onClick={() => onNavigate?.(seg.type!, seg.id!)}
-          className="inline-flex items-center gap-0.5 px-1 py-0.5 bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded text-[10px] font-mono font-bold cursor-pointer hover:bg-teal-500/20 hover:border-teal-400/40 transition-all"
+          className="inline-flex items-center gap-0.5 px-1 py-0.5 bg-[#8b5cf6]/10 text-[#8b5cf6] border border-[#8b5cf6]/20 rounded text-[13px] font-mono font-bold cursor-pointer hover:bg-[#8b5cf6]/20 hover:border-[#8b5cf6]/40 transition-all"
           title={`Navigate to ${seg.type}: ${seg.text.slice(1)}`}
         >
-          <span className="text-[9px]">@</span>
+          <span className="text-[12px]">@</span>
           {seg.text.slice(1)}
         </button>
       );

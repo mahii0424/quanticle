@@ -191,19 +191,19 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
   // Render a clean helpful empty state when projects is empty
   if (projects.length === 0) {
     return (
-      <div className="bg-[#071420] border-2 border-[#1A3347] rounded-2xl p-10 text-center max-w-xl mx-auto space-y-6">
+      <div className="bg-[#1f1634] border-2 border-[#322154] rounded-2xl p-10 text-center max-w-xl mx-auto space-y-6">
         <div className="w-16 h-16 rounded-full bg-nt-primary/10 flex items-center justify-center mx-auto border border-nt-primary/30">
           <Milestone className="w-8 h-8 text-nt-primary" />
         </div>
         <div className="space-y-2">
-          <h3 className="text-lg font-black font-display text-white uppercase tracking-tight">No Active Research Project</h3>
-          <p className="text-xs text-[#7BA3B8] leading-relaxed max-w-md mx-auto">
+          <h3 className="text-xl font-black font-display text-white tracking-tight">No Active Research Project</h3>
+          <p className="text-sm text-[#8b5cf6] leading-relaxed max-w-md mx-auto">
             Before generating a personalized academic timeline, you must register a project trace directory to bind your scientific milestones.
           </p>
         </div>
         <button
           onClick={() => onSelectTab("projects")}
-          className="px-5 py-2.5 bg-nt-primary hover:bg-nt-primary/95 text-[#020B12] font-mono font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+          className="px-5 py-2.5 bg-nt-primary hover:bg-nt-primary/95 text-[#0a080f] font-mono font-bold text-sm tracking-wider transition-colors cursor-pointer"
         >
           Initialize First Project Board
         </button>
@@ -216,11 +216,11 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
       {/* Overview Block */}
       <div className="p-6 bg-slate-900/50 border border-slate-800 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-            <Milestone className="w-5 h-5 text-teal-400" />
+          <h2 className="text-2xl font-bold text-slate-100 flex items-center gap-2">
+            <Milestone className="w-5 h-5 text-[#8b5cf6]" />
             My Research Timeline
           </h2>
-          <p className="text-slate-400 text-sm mt-1">
+          <p className="text-slate-400 text-base mt-1">
             Generate and manage custom academic step-by-step pathways mapped to your local experimental configurations.
           </p>
         </div>
@@ -229,11 +229,11 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
           {timeline.length > 0 && (
             <div className="flex items-center gap-3">
               <div className="text-right">
-                <span className="text-[10px] uppercase font-mono font-bold text-slate-500">Timeline Completion</span>
-                <div className="text-xl font-black text-teal-400 font-mono leading-none">{progressPercentage}%</div>
+                <span className="text-[13px] font-mono font-bold text-slate-500">Timeline Completion</span>
+                <div className="text-2xl font-black text-[#8b5cf6] font-mono leading-none">{progressPercentage}%</div>
               </div>
               <div className="w-20 bg-slate-800 h-2 rounded-full overflow-hidden border border-slate-700">
-                <div className="bg-teal-400 h-full transition-all duration-500" style={{ width: `${progressPercentage}%` }} />
+                <div className="bg-[#8b5cf6] h-full transition-all duration-500" style={{ width: `${progressPercentage}%` }} />
               </div>
             </div>
           )}
@@ -242,16 +242,16 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
             <div className="flex bg-slate-800 rounded-lg p-1">
               <button
                 onClick={() => setViewMode("timeline")}
-                className={`px-3 py-1.5 text-xs font-mono font-bold uppercase rounded transition-all ${
-                  viewMode === "timeline" ? "bg-teal-500 text-slate-950" : "text-slate-400 hover:text-white"
+                className={`px-3 py-1.5 text-sm font-mono font-bold rounded transition-all ${
+                  viewMode === "timeline" ? "bg-[#8b5cf6] text-slate-950" : "text-slate-400 hover:text-white"
                 }`}
               >
                 Timeline
               </button>
               <button
                 onClick={() => setViewMode("gantt")}
-                className={`px-3 py-1.5 text-xs font-mono font-bold uppercase rounded transition-all ${
-                  viewMode === "gantt" ? "bg-teal-500 text-slate-950" : "text-slate-400 hover:text-white"
+                className={`px-3 py-1.5 text-sm font-mono font-bold rounded transition-all ${
+                  viewMode === "gantt" ? "bg-[#8b5cf6] text-slate-950" : "text-slate-400 hover:text-white"
                 }`}
               >
                 Gantt
@@ -264,15 +264,15 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in">
         {/* Planner controls block */}
         <div className="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
-          <span className="text-[9px] uppercase font-bold text-teal-400 font-mono tracking-wider block border-b border-slate-800 pb-1.5">Configure Roadmap Variables</span>
+          <span className="text-[12px] font-bold text-[#8b5cf6] font-mono tracking-wider block border-b border-slate-800 pb-1.5">Configure Roadmap Variables</span>
           
-          <div className="space-y-3 text-xs">
+          <div className="space-y-3 text-sm">
             <div>
-              <label className="text-[10px] text-slate-500 uppercase font-bold">Select Bound Project</label>
+              <label className="text-[13px] text-slate-500 font-bold">Select Bound Project</label>
               <select
                 value={selectedProjectId}
                 onChange={(e) => setSelectedProjectId(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-xs text-slate-200 mt-1 focus:border-teal-500 focus:outline-none"
+                className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-sm text-slate-200 mt-1 focus:border-[#8b5cf6] focus:outline-none"
               >
                 {projects.map(p => (
                   <option key={p.id} value={p.id} className="bg-slate-950 text-slate-200">{p.title}</option>
@@ -281,11 +281,11 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
             </div>
 
             <div>
-              <label className="text-[10px] text-slate-500 uppercase font-bold">Experience Level</label>
+              <label className="text-[13px] text-slate-500 font-bold">Experience Level</label>
               <select
                 value={experienceLevel}
                 onChange={(e) => setExperienceLevel(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-xs text-slate-200 mt-1 focus:border-teal-500 focus:outline-none"
+                className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-sm text-slate-200 mt-1 focus:border-[#8b5cf6] focus:outline-none"
               >
                 <option value="high_school" className="bg-slate-950">High School Student</option>
                 <option value="undergraduate" className="bg-slate-950">Undergraduate Researcher</option>
@@ -294,12 +294,12 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
             </div>
 
             <div>
-              <label className="text-[10px] text-slate-500 uppercase font-bold">Target Completion Date</label>
+              <label className="text-[13px] text-slate-500 font-bold">Target Completion Date</label>
               <input
                 type="date"
                 value={targetDate}
                 onChange={(e) => setTargetDate(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-xs text-slate-200 mt-1 focus:border-teal-500 focus:outline-none"
+                className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-sm text-slate-200 mt-1 focus:border-[#8b5cf6] focus:outline-none"
               />
             </div>
           </div>
@@ -307,7 +307,7 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
           <button
             onClick={handleGenerateTimeline}
             disabled={loading}
-            className="w-full py-2 bg-teal-500 hover:bg-teal-400 disabled:bg-teal-500/30 text-slate-950 font-bold rounded text-xs cursor-pointer transition-colors flex items-center justify-center gap-1.5 uppercase font-mono tracking-wider"
+            className="w-full py-2 bg-[#8b5cf6] hover:bg-[#8b5cf6] disabled:bg-[#8b5cf6]/30 text-slate-950 font-bold rounded text-sm cursor-pointer transition-colors flex items-center justify-center gap-1.5 font-mono tracking-wider"
           >
             {loading ? (
               <>
@@ -323,7 +323,7 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
           </button>
 
           {error && (
-            <div className="p-3 bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[10px] rounded-lg leading-relaxed flex gap-2">
+            <div className="p-3 bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[13px] rounded-lg leading-relaxed flex gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0 text-amber-400 mt-0.5" />
               <span>{error}</span>
             </div>
@@ -333,11 +333,11 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
         {/* Milestone Display block */}
         <div className="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-            <span className="text-[9px] uppercase font-bold text-teal-400 font-mono tracking-wider block">
+            <span className="text-[12px] font-bold text-[#8b5cf6] font-mono tracking-wider block">
               {viewMode === "timeline" ? "Bound Timeline Pathway" : "Gantt Chart View"}
             </span>
             {activeProject && (
-              <span className="text-[10px] font-mono text-slate-500 truncate max-w-xs">{activeProject.title}</span>
+              <span className="text-[13px] font-mono text-slate-500 truncate max-w-xs">{activeProject.title}</span>
             )}
           </div>
 
@@ -354,8 +354,8 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
                           onClick={() => handleToggleCompleted(m.id)}
                           className={`absolute -left-[30px] top-1 w-5 h-5 rounded-full flex items-center justify-center cursor-pointer transition-all border ${
                             m.completed
-                              ? "bg-teal-500 border-teal-400 text-slate-950"
-                              : "bg-slate-950 border-slate-800 hover:border-teal-500/50 text-transparent"
+                              ? "bg-[#8b5cf6] border-[#8b5cf6] text-slate-950"
+                              : "bg-slate-950 border-slate-800 hover:border-[#8b5cf6]/50 text-transparent"
                           }`}
                         >
                           <CheckSquare className="w-3.5 h-3.5 font-bold" />
@@ -363,17 +363,17 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
 
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-baseline gap-2">
-                            <span className="text-[10px] font-mono font-bold text-teal-400 uppercase tracking-widest">{m.weeks}</span>
-                            <h4 className={`text-sm font-bold font-display uppercase tracking-tight transition-all ${m.completed ? "text-slate-500 line-through" : "text-white"}`}>
+                            <span className="text-[13px] font-mono font-bold text-[#8b5cf6] tracking-widest">{m.weeks}</span>
+                            <h4 className={`text-base font-bold font-display tracking-tight transition-all ${m.completed ? "text-slate-500 line-through" : "text-white"}`}>
                               {m.title}
                             </h4>
                           </div>
-                          <p className="text-[11px] text-slate-400 leading-relaxed font-sans font-light max-w-2xl">{m.description}</p>
+                          <p className="text-[14px] text-slate-400 leading-relaxed font-sans font-light max-w-2xl">{m.description}</p>
                           
                           <div className="pt-1">
                             <button
                               onClick={() => onSelectTab(m.tool_id)}
-                              className="inline-flex items-center gap-1.5 text-[9px] font-mono font-bold uppercase tracking-wider text-teal-400 hover:text-teal-300 bg-slate-950/40 hover:bg-slate-950 px-2 py-1 border border-slate-800 rounded cursor-pointer transition-all"
+                              className="inline-flex items-center gap-1.5 text-[12px] font-mono font-bold tracking-wider text-[#8b5cf6] hover:text-[#c4b5fd] bg-slate-950/40 hover:bg-slate-950 px-2 py-1 border border-slate-800 rounded cursor-pointer transition-all"
                             >
                               Launch Bound Tool: <span className="text-white">{m.tool_id}</span>
                               <ChevronRight className="w-3 h-3" />
@@ -385,7 +385,7 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
                   })}
                 </div>
               ) : (
-                <div className="py-12 text-center text-slate-500 text-xs space-y-3 font-mono">
+                <div className="py-12 text-center text-slate-500 text-sm space-y-3 font-mono">
                   <Compass className="w-8 h-8 text-slate-600 mx-auto" />
                   <div>No personalized milestone path generated yet. Fill out the roadmap configurations on the left to initialize.</div>
                 </div>
@@ -398,7 +398,7 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
                   <div className="flex justify-end">
                     <button
                       onClick={handleExportGantt}
-                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-mono font-bold uppercase rounded flex items-center gap-1.5 transition-colors"
+                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-mono font-bold rounded flex items-center gap-1.5 transition-colors"
                     >
                       <Download className="w-3.5 h-3.5" /> Export PNG
                     </button>
@@ -411,24 +411,24 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
                         layout="horizontal"
                         margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
                       >
-                        <CartesianGrid strokeDasharray="3 3" stroke="#1A3347" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#322154" />
                         <XAxis 
                           type="number" 
                           dataKey="end" 
-                          stroke="#7BA3B8"
+                          stroke="#8b5cf6"
                           fontSize={10}
                           tickFormatter={(value) => `Week ${value}`}
                         />
                         <YAxis 
                           type="category" 
                           dataKey="name" 
-                          stroke="#7BA3B8"
+                          stroke="#8b5cf6"
                           fontSize={10}
                           width={120}
                           tickFormatter={(value) => value.length > 20 ? value.substring(0, 20) + "..." : value}
                         />
                         <Tooltip
-                          contentStyle={{ backgroundColor: "#0A1628", border: "1px solid #1A3347", borderRadius: "8px" }}
+                          contentStyle={{ backgroundColor: "#0A1628", border: "1px solid #322154", borderRadius: "8px" }}
                           itemStyle={{ color: "#E2E8F0" }}
                           formatter={(value: any, name: string) => {
                             if (name === "duration") return [`${value} weeks`, "Duration"];
@@ -440,7 +440,7 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
                           {ganttData.map((entry, index) => (
                             <Cell 
                               key={`cell-${index}`} 
-                              fill={entry.status === "completed" ? "#00C2A8" : entry.status === "in_progress" ? "#F59E0B" : "#64748B"}
+                              fill={entry.status === "completed" ? "#8b5cf6" : entry.status === "in_progress" ? "#F59E0B" : "#64748B"}
                             />
                           ))}
                         </Bar>
@@ -449,9 +449,9 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
                   </div>
 
                   {/* Legend */}
-                  <div className="flex items-center gap-4 text-xs font-mono">
+                  <div className="flex items-center gap-4 text-sm font-mono">
                     <div className="flex items-center gap-1.5">
-                      <div className="w-3 h-3 rounded bg-teal-500" />
+                      <div className="w-3 h-3 rounded bg-[#8b5cf6]" />
                       <span className="text-slate-400">Completed</span>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -468,45 +468,45 @@ export default function ResearchTimeline({ projects, activeTab, onSelectTab, pro
                   {editingMilestone && (
                     <div className="bg-slate-800 border border-slate-700 rounded-lg p-4 space-y-3">
                       <div className="flex items-center justify-between">
-                        <h4 className="text-sm font-bold text-white">Edit Milestone</h4>
+                        <h4 className="text-base font-bold text-white">Edit Milestone</h4>
                         <button onClick={() => setEditingMilestone(null)} className="text-slate-400 hover:text-white">
                           <X className="w-4 h-4" />
                         </button>
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <div>
-                          <label className="text-[10px] text-slate-500 uppercase font-bold">Start Week</label>
+                          <label className="text-[13px] text-slate-500 font-bold">Start Week</label>
                           <input
                             type="number"
                             defaultValue={ganttData.find(d => d.id === editingMilestone)?.start}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white mt-1"
+                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-sm text-white mt-1"
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] text-slate-500 uppercase font-bold">End Week</label>
+                          <label className="text-[13px] text-slate-500 font-bold">End Week</label>
                           <input
                             type="number"
                             defaultValue={ganttData.find(d => d.id === editingMilestone)?.end}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white mt-1"
+                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-sm text-white mt-1"
                           />
                         </div>
                       </div>
                       <div>
-                        <label className="text-[10px] text-slate-500 uppercase font-bold">Status</label>
-                        <select className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white mt-1">
+                        <label className="text-[13px] text-slate-500 font-bold">Status</label>
+                        <select className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-sm text-white mt-1">
                           <option value="not_started">Not Started</option>
                           <option value="in_progress">In Progress</option>
                           <option value="completed">Completed</option>
                         </select>
                       </div>
-                      <button className="w-full py-2 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs rounded">
+                      <button className="w-full py-2 bg-[#8b5cf6] hover:bg-[#8b5cf6] text-slate-950 font-bold text-sm rounded">
                         Save Changes
                       </button>
                     </div>
                   )}
                 </div>
               ) : (
-                <div className="py-12 text-center text-slate-500 text-xs space-y-3 font-mono">
+                <div className="py-12 text-center text-slate-500 text-sm space-y-3 font-mono">
                   <Compass className="w-8 h-8 text-slate-600 mx-auto" />
                   <div>Generate a timeline first to view the Gantt chart.</div>
                 </div>

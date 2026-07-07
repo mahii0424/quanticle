@@ -71,7 +71,7 @@ export default function CrossToolRecommendations({
   if (logsCount >= 3 && papersCount >= 2) {
     recommendations.push({
       id: "synthesis-from-logs",
-      icon: <TrendingUp className="w-4 h-4 text-teal-400" />,
+      icon: <TrendingUp className="w-4 h-4 text-[#8b5cf6]" />,
       title: "Run meta-analysis",
       desc: `You have ${logsCount} logs and ${papersCount} papers. Run a synthesis to find patterns.`,
       action: () => onNavigate("meta"),
@@ -129,7 +129,7 @@ export default function CrossToolRecommendations({
   if (recommendations.length === 0 && papersCount === 0 && logsCount === 0) {
     recommendations.push({
       id: "start-with-paper",
-      icon: <Search className="w-4 h-4 text-teal-400" />,
+      icon: <Search className="w-4 h-4 text-[#8b5cf6]" />,
       title: "Add your first paper",
       desc: "Start your research journey by adding a scientific paper to your library.",
       action: () => onNavigate("papers"),
@@ -150,7 +150,7 @@ export default function CrossToolRecommendations({
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center gap-1.5 text-[9px] font-mono font-bold uppercase tracking-widest text-[#00C2A8]">
+      <div className="flex items-center gap-1.5 text-[12px] font-mono font-bold tracking-widest text-[#8b5cf6]">
         <Sparkles className="w-3 h-3" />
         Suggested Next Actions
       </div>
@@ -159,26 +159,26 @@ export default function CrossToolRecommendations({
           <div
             key={rec.id}
             onClick={rec.action}
-            className="flex items-start gap-2.5 p-3 bg-[#0C1F30] hover:bg-[#1A3347] border border-[#1A3347] hover:border-[#00C2A8]/30 text-left transition-all cursor-pointer group"
+            className="flex items-start gap-2.5 p-3 bg-[#322154] hover:bg-[#322154] border border-[#322154] hover:border-[#8b5cf6]/30 text-left transition-all cursor-pointer group"
           >
             <div className="mt-0.5 shrink-0">{rec.icon}</div>
             <div className="flex-1 min-w-0">
-              <p className="text-[11px] font-bold text-white group-hover:text-[#00C2A8] transition-colors leading-tight">
+              <p className="text-[14px] font-bold text-white group-hover:text-[#8b5cf6] transition-colors leading-tight">
                 {rec.title}
               </p>
-              <p className="text-[9px] text-[#7BA3B8] mt-0.5 leading-relaxed line-clamp-2">{rec.desc}</p>
+              <p className="text-[12px] text-[#8b5cf6] mt-0.5 leading-relaxed line-clamp-2">{rec.desc}</p>
             </div>
             <div className="flex flex-col items-center gap-1">
-              <ArrowRight className="w-3 h-3 text-[#3D6478] group-hover:text-[#00C2A8] shrink-0 mt-1 transition-colors" />
+              <ArrowRight className="w-3 h-3 text-[rgba(196,181,253,0.5)] group-hover:text-[#8b5cf6] shrink-0 mt-1 transition-colors" />
               <span
                 onClick={(e) => {
                   e.stopPropagation();
                   setDismissed(prev => [...prev, rec.id]);
                 }}
-                className="text-[7px] text-[#3D6478] hover:text-red-400 font-mono opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer select-none"
+                className="text-[10px] text-[rgba(196,181,253,0.5)] hover:text-red-400 font-mono opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer select-none"
                 title="Dismiss this suggestion"
               >
-                ✕
+                
               </span>
             </div>
           </div>

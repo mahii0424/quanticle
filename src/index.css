@@ -1,17 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import "tailwindcss";
 
 :root {
-  --bg-color: #020B12;
-  --surface-color: #071420;
-  --surface-elevated-color: #0C1F30;
-  --border-color: #1A3347;
-  --primary-accent: #00C2A8;
-  --secondary-accent: #4A9EBF;
-  --brass-accent: #C8963E;
-  --text-primary: #E8F4F8;
-  --text-secondary: #7BA3B8;
-  --text-muted: #3D6478;
+  --bg-color: #0a080f;
+  --surface-color: #1f1634;
+  --surface-elevated-color: #322154;
+  --border-color: #322154;
+  --primary-accent: #8b5cf6;
+  --secondary-accent: #c4b5fd;
+  --brass-accent: #a3e635;
+  --text-primary: #c4b5fd;
+  --text-secondary: #8b5cf6;
+  --text-muted: rgba(196,181,253,0.5);
 }
 
 :root.light {
@@ -19,9 +19,9 @@
   --surface-color: #FFFFFF;
   --surface-elevated-color: #F4F4F0;
   --border-color: #D8D8D0;
-  --primary-accent: #006D5B;
-  --secondary-accent: #C8963E;
-  --brass-accent: #C8963E;
+  --primary-accent: #8b5cf6;
+  --secondary-accent: #a3e635;
+  --brass-accent: #a3e635;
   --text-primary: #1A1A18;
   --text-secondary: #4A4A44;
   --text-muted: #8A8A82;
@@ -38,44 +38,44 @@ html.light body {
 }
 
 /* Overriding major container background colors to guarantee lightness & high contrast */
-html.light .bg-\[\#020B12\],
+html.light .bg-\[\#0a080f\],
 html.light .bg-nt-bg {
   background-color: #FAFAF8 !important;
 }
 
-html.light .bg-\[\#071420\],
+html.light .bg-\[\#1f1634\],
 html.light .bg-nt-surface {
   background-color: #FFFFFF !important;
 }
 
-html.light .bg-\[\#0C1F30\],
+html.light .bg-\[\#322154\],
 html.light .bg-nt-elevated {
   background-color: #F4F4F0 !important;
 }
 
-html.light .border-\[\#1A3347\],
+html.light .border-\[\#322154\],
 html.light .border-nt-border {
   border-color: #D8D8D0 !important;
 }
 
-html.light .border-2.border-\[\#1A3347\] {
+html.light .border-2.border-\[\#322154\] {
   border-color: #D8D8D0 !important;
 }
 
 html.light .text-white,
-html.light .text-\[\#E8F4F8\],
+html.light .text-\[\#c4b5fd\],
 html.light .text-slate-100,
 html.light .text-nt-text {
   color: #1A1A18 !important;
 }
 
-html.light .text-\[\#7BA3B8\],
+html.light .text-\[\#8b5cf6\],
 html.light .text-slate-400,
 html.light .text-nt-text-sec {
   color: #4A4A44 !important;
 }
 
-html.light .text-\[\#3D6478\],
+html.light .text-\[\rgba(196,181,253,0.5)\],
 html.light .text-slate-500,
 html.light .text-nt-text-muted {
   color: #8A8A82 !important;
@@ -94,8 +94,8 @@ html.light aside .bg-nt-bg {
 
 html.light aside .sweep-nav-item.bg-nt-bg {
   background-color: #F4F4F0 !important;
-  border-left: 3px solid #006D5B !important;
-  color: #006D5B !important;
+  border-left: 3px solid #8b5cf6 !important;
+  color: #8b5cf6 !important;
 }
 
 html.light aside .sweep-nav-item {
@@ -122,47 +122,47 @@ html.light textarea {
 html.light input:focus,
 html.light select:focus,
 html.light textarea:focus {
-  border-color: #006D5B !important;
+  border-color: #8b5cf6 !important;
 }
 
 html.light .text-nt-primary,
 html.light .text-teal-400,
-html.light .text-\[\#00C2A8\] {
-  color: #006D5B !important;
+html.light .text-\[\#8b5cf6\] {
+  color: #8b5cf6 !important;
 }
 
 html.light .bg-nt-primary,
 html.light .bg-teal-400,
-html.light .bg-\[\#00C2A8\] {
-  background-color: #006D5B !important;
+html.light .bg-\[\#8b5cf6\] {
+  background-color: #8b5cf6 !important;
 }
 
 html.light .text-nt-secondary,
-html.light .text-\[\#4A9EBF\],
-html.light .text-[#4A9EBF] {
-  color: #C8963E !important;
+html.light .text-\[\#c4b5fd\],
+html.light .text-[#c4b5fd] {
+  color: #a3e635 !important;
 }
 
-html.light .text-[#C8963E],
-html.light .text-\[\#C8963E\],
+html.light .text-[#a3e635],
+html.light .text-\[\#a3e635\],
 html.light .text-nt-brass {
-  color: #C8963E !important;
+  color: #a3e635 !important;
 }
 
-html.light .bg-[#C8963E]\/20,
-html.light .bg-\[\#C8963E\]\/20 {
+html.light .bg-[#a3e635]\/20,
+html.light .bg-\[\#a3e635\]\/20 {
   background-color: rgba(200, 150, 62, 0.15) !important;
 }
 
-html.light .border-\[\#C8963E\]\/30 {
+html.light .border-\[\#a3e635\]\/30 {
   border-color: rgba(200, 150, 62, 0.3) !important;
 }
 
 @theme {
-  --font-serif: "Source Serif 4", serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Playfair Display", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --color-nt-bg: var(--bg-color);
   --color-nt-surface: var(--surface-color);
@@ -253,9 +253,10 @@ html.data-light .helix-bounce-idle {
   animation: none !important;
 }
 
-/* Base style resets to enforce prompt constraints */
+/* Base corner rounding — applies to any element without its own explicit
+   rounded-* utility (those still win via higher selector specificity). */
 *, *::before, *::after {
-  border-radius: 0px !important; /* Sharp corners everywhere - strict requirement */
+  border-radius: 8px;
 }
 
 /* Interactive sweeping line animation */
@@ -438,7 +439,7 @@ html.data-light .helix-bounce-idle {
 /* ── Custom scrollbars — replaces the ugly black OS corner ── */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #1A3347 transparent;
+  scrollbar-color: #322154 transparent;
 }
 
 *::-webkit-scrollbar {
@@ -451,12 +452,12 @@ html.data-light .helix-bounce-idle {
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: #1A3347;
+  background-color: #322154;
   border-radius: 999px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background-color: #00C2A8;
+  background-color: #8b5cf6;
 }
 
 *::-webkit-scrollbar-corner {

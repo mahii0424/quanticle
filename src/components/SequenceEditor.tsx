@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import GuidedOverlay from "./GuidedOverlay";
-import { 
-  Dna, Sparkles, AlertCircle, FileText, Download, Play, 
+import {
+  Dna, Sparkles, AlertCircle, FileText, Download, Play,
   Trash2, Plus, Info, ChevronRight, HelpCircle, Copy, Check
 } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
@@ -40,11 +40,11 @@ export default function SequenceEditor() {
   const [seqInput, setSeqInput] = useState<string>("");
   const [seqType, setSeqType] = useState<"DNA" | "RNA" | "Protein">("DNA");
   const [detectedType, setDetectedType] = useState<string>("DNA");
-  
+
   // Selection ranges
   const [selectionStart, setSelectionStart] = useState<number>(1);
   const [selectionEnd, setSelectionEnd] = useState<number>(20);
-  
+
   // SantaLucia Parameters
   const [sodiumMolar, setSodiumMolar] = useState<number>(0.05); // 50 mM default
   const [oligoMolar, setOligoMolar] = useState<number>(0.5e-6);   // 0.5 µM default
@@ -56,7 +56,7 @@ export default function SequenceEditor() {
   const [annLabel, setAnnLabel] = useState("");
   const [annStart, setAnnStart] = useState<number>(1);
   const [annEnd, setAnnEnd] = useState<number>(10);
-  const [annColor, setAnnColor] = useState("#14b8a6");
+  const [annColor, setAnnColor] = useState("#a3e635");
 
   // Copy status
   const [copied, setCopied] = useState(false);
@@ -136,7 +136,7 @@ export default function SequenceEditor() {
   const detectType = (sequence: string) => {
     const clean = sequence.replace(/[\s\r\n\t0-9]/g, "").toUpperCase();
     if (!clean) return "DNA";
-    
+
     // Count specific occurrences
     let atcgCount = 0;
     let aucgCount = 0;
@@ -273,11 +273,11 @@ export default function SequenceEditor() {
       if (c === "G" || c === "C") gcCount++;
     }
     const gcPercent = len > 0 ? (gcCount / len) * 100 : 0;
-    
+
     let baseMw = 330; // average DNA nucleotide g/mol
     if (seqType === "RNA") baseMw = 340;
     else if (seqType === "Protein") baseMw = 110; // average amino acid residue
-    
+
     const weight = len * baseMw;
     return {
       length: len,
@@ -319,7 +319,7 @@ export default function SequenceEditor() {
       const end = Math.min(i + rowSize, len);
       const subSeq = cleanSeq.slice(i, end);
       const subComp = complementStrand ? complementStrand.slice(i, end) : "";
-      
+
       // Compute positions indices
       const indices = [];
       for (let j = i; j < end; j += 10) {
@@ -366,7 +366,7 @@ export default function SequenceEditor() {
   };
 
   const iconSvg = (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-8 h-8 text-amber-500">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-8 h-8 text-[#a3e635]">
       <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12a7.5 7.5 0 0015 0m-15 0a7.5 7.5 0 1115 0H12" />
       <circle cx="6" cy="12" r="1.5" fill="currentColor" />
       <circle cx="18" cy="12" r="1.5" fill="currentColor" />
@@ -382,8 +382,8 @@ export default function SequenceEditor() {
     setSelectionStart(1);
     setSelectionEnd(30);
     setAnnotations([
-      { id: "1", label: "T7 Promoter Region", start: 1, end: 12, color: "#14b8a6" },
-      { id: "2", label: "Ribozyme Trigger Locus", start: 25, end: 42, color: "#f59e0b" },
+      { id: "1", label: "T7 Promoter Region", start: 1, end: 12, color: "#a3e635" },
+      { id: "2", label: "Ribozyme Trigger Locus", start: 25, end: 42, color: "#c4b5fd" },
     ]);
   };
 
@@ -401,45 +401,49 @@ export default function SequenceEditor() {
         onDismiss={() => {}}
         iconSvg={iconSvg}
       />
-      
-      {/* Dynamic Title Card */}
-      <div className="p-6 bg-[#031525]/80 border border-[#1A3347] rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+
+      {/* Console header — brass corner brackets instead of a generic rounded card */}
+      <div className="relative border border-nt-border bg-nt-surface px-6 py-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <span className="absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-[#a3e635]" />
+        <span className="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-[#a3e635]" />
+        <span className="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-[#a3e635]" />
+        <span className="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-[#a3e635]" />
         <div>
-          <h2 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-            <Dna className="w-5.5 h-5.5 text-amber-500 animate-pulse" />
-            Analyze a DNA Sequence & Melting Temperature
+          <p className="text-[13px] font-mono font-bold tracking-widest text-[#a3e635] flex items-center gap-1.5 mb-1.5">
+            <Dna className="w-3 h-3 animate-pulse" /> Module — DNA Sequence
+          </p>
+          <h2 className="text-2xl font-black text-nt-text font-display tracking-tight">
+            Sequence &amp; Melting Point Bench
           </h2>
-          <p className="text-slate-400 text-sm mt-1">
-            Analyze chemical details, calculate melting temperatures using the precision-validated <span className="cursor-help border-b border-dashed border-slate-400 group relative inline-block">SantaLucia 1998<span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-48 -translate-x-1/2 rounded bg-slate-950 p-2 text-[10px] text-slate-250 opacity-0 transition-opacity group-hover:opacity-100 leading-normal font-sans shadow-lg border border-slate-800">A standard rule used by scientists to calculate exactly at what temperature a DNA match will separate into two strands.</span></span> models, construct segment labels, and export standard sequence files securely.
+          <p className="text-nt-text-sec text-sm mt-1 max-w-2xl leading-relaxed">
+            Calculate melting temperatures using the precision-validated <span className="cursor-help border-b border-dashed border-nt-text-muted group relative inline-block">SantaLucia 1998<span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-48 -translate-x-1/2 bg-nt-bg p-2 text-[13px] text-nt-text-sec opacity-0 transition-opacity group-hover:opacity-100 leading-normal font-sans border border-nt-border">A standard rule used by scientists to calculate exactly at what temperature a DNA match will separate into two strands.</span></span> model, add segment labels, and export standard sequence files.
           </p>
         </div>
-        
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={handleExportFASTA}
-            className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer rounded-lg font-mono shadow-md"
-          >
-            <Download className="w-3.5 h-3.5" />
-            Export Sequence (FASTA)
-          </button>
-        </div>
+
+        <button
+          type="button"
+          onClick={handleExportFASTA}
+          className="px-4 py-2.5 bg-[#a3e635] hover:bg-[#b3ef52] text-[#0a080f] font-black text-sm tracking-wider flex items-center gap-1.5 transition-all cursor-pointer font-mono shrink-0"
+        >
+          <Download className="w-3.5 h-3.5" />
+          Export (FASTA)
+        </button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 text-left">
-        
+
         {/* Left Control Parameters Deck */}
         <div className="lg:col-span-4 space-y-4">
-          
+
           {/* Deck 1: Metadata Config */}
-          <div className="bg-[#020B12] border border-[#1A3347] rounded-xl p-5 space-y-4">
-            <h3 className="font-mono font-bold text-[10px] text-slate-400 uppercase tracking-widest pb-2 border-b border-[#1A3347]">
-              1. Platform Config
+          <div className="bg-nt-surface border border-nt-border p-5 space-y-4">
+            <h3 className="font-mono font-bold text-[13px] text-nt-text-muted tracking-widest pb-2 border-b border-nt-border">
+              01 · Platform Config
             </h3>
-            
+
             <div className="space-y-3">
               <div>
-                <label className="block text-[10px] uppercase font-mono font-bold text-[#7BA3B8] mb-1">
+                <label className="block text-[13px] font-mono font-bold text-[#8b5cf6] mb-1">
                   Sequence Strand Type
                 </label>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-1">
@@ -448,49 +452,49 @@ export default function SequenceEditor() {
                       key={type}
                       type="button"
                       onClick={() => setSeqType(type)}
-                      className={`py-1.5 px-2 text-center text-xs font-mono uppercase font-black cursor-pointer border ${
+                      className={`py-1.5 px-2 text-center text-sm font-mono font-black cursor-pointer border ${
                         seqType === type
-                          ? "bg-amber-500/15 border-amber-500 text-amber-500"
-                          : "bg-slate-950/40 border-[#1A3347] text-slate-500 hover:text-slate-300"
+                          ? "bg-[#a3e635]/15 border-[#a3e635] text-[#a3e635]"
+                          : "bg-nt-bg/40 border-nt-border text-nt-text-muted hover:text-nt-text"
                       }`}
                     >
                       {type}
                     </button>
                   ))}
                 </div>
-                <div className="mt-1.5 px-2 py-1 bg-slate-950/60 rounded border border-[#1D2F3F] text-[10px] text-slate-400 flex items-center justify-between">
+                <div className="mt-1.5 px-2 py-1 bg-nt-bg/60 border border-nt-border text-[13px] text-nt-text-sec flex items-center justify-between">
                   <span>Auto-Detected:</span>
-                  <span className="font-mono font-bold text-amber-500">{detectedType}</span>
+                  <span className="font-mono font-bold text-[#a3e635]">{detectedType}</span>
                 </div>
               </div>
 
               {seqType === "DNA" && (
-                <div className="space-y-3 pt-2 border-t border-[#1A3347]/50">
-                  <h4 className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider">
+                <div className="space-y-3 pt-2 border-t border-nt-border/50">
+                  <h4 className="text-[13px] font-mono font-bold text-nt-text-muted tracking-wider">
                     Thermodynamic Benchmarks (SantaLucia 1998)
                   </h4>
-                  
+
                   <div>
-                    <label className="block text-[9px] uppercase font-mono text-slate-400 mb-1">
+                    <label className="block text-[12px] font-mono text-nt-text-sec mb-1">
                       Monovalent Cations [Na⁺] (molar)
                     </label>
-                    <input 
+                    <input
                       type="number"
                       step={0.01}
                       min={0.001}
                       max={2.0}
                       value={sodiumMolar}
                       onChange={(e) => setSodiumMolar(parseFloat(e.target.value) || 0.05)}
-                      className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white font-mono text-xs focus:outline-none focus:border-amber-500"
+                      className="w-full bg-nt-bg border border-nt-border p-2 text-nt-text font-mono text-sm focus:outline-none focus:border-[#a3e635]"
                     />
-                    <span className="text-[9px] text-[#7BA3B8]">Recommended standard range: 0.01M to 1.0M NaCl.</span>
+                    <span className="text-[12px] text-[#8b5cf6]">Recommended standard range: 0.01M to 1.0M NaCl.</span>
                   </div>
 
                   <div>
-                    <label className="block text-[9px] uppercase font-mono text-slate-400 mb-1">
+                    <label className="block text-[12px] font-mono text-nt-text-sec mb-1">
                       Oligonucleotide Ct (molar)
                     </label>
-                    <input 
+                    <input
                       type="text"
                       value={oligoMolar.toExponential(2)}
                       onChange={(e) => {
@@ -499,9 +503,9 @@ export default function SequenceEditor() {
                           setOligoMolar(parsed);
                         }
                       }}
-                      className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white font-mono text-xs focus:outline-none focus:border-amber-500"
+                      className="w-full bg-nt-bg border border-nt-border p-2 text-nt-text font-mono text-sm focus:outline-none focus:border-[#a3e635]"
                     />
-                    <span className="text-[9px] text-[#7BA3B8]">Typical biological assay: 1.0e-7 to 1.0e-5 M.</span>
+                    <span className="text-[12px] text-[#8b5cf6]">Typical biological assay: 1.0e-7 to 1.0e-5 M.</span>
                   </div>
                 </div>
               )}
@@ -509,76 +513,76 @@ export default function SequenceEditor() {
           </div>
 
           {/* Deck 2: Selection Focus */}
-          <div className="bg-[#020B12] border border-[#1A3347] rounded-xl p-5 space-y-4">
-            <h3 className="font-mono font-bold text-[10px] text-slate-400 uppercase tracking-widest pb-2 border-b border-[#1A3347]">
-              2. Selection Subrange Coordinates
+          <div className="bg-nt-surface border border-nt-border p-5 space-y-4">
+            <h3 className="font-mono font-bold text-[13px] text-nt-text-muted tracking-widest pb-2 border-b border-nt-border">
+              02 · Selection Subrange Coordinates
             </h3>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
               <div>
-                <label className="block text-[9px] font-mono uppercase text-slate-450 mb-1">Start Pos (1Based)</label>
+                <label className="block text-[12px] font-mono text-nt-text-muted mb-1">Start Pos (1-based)</label>
                 <input
                   type="number"
                   min={1}
                   max={cleanSeq.length || 1}
                   value={selectionStart}
                   onChange={(e) => setSelectionStart(Math.max(1, parseInt(e.target.value) || 1))}
-                  className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white text-xs font-mono focus:outline-none focus:border-amber-500"
+                  className="w-full bg-nt-bg border border-nt-border p-2 text-nt-text text-sm font-mono focus:outline-none focus:border-[#a3e635]"
                 />
               </div>
               <div>
-                <label className="block text-[9px] font-mono uppercase text-slate-455 mb-1">End Pos (Inclusive)</label>
+                <label className="block text-[12px] font-mono text-nt-text-muted mb-1">End Pos (Inclusive)</label>
                 <input
                   type="number"
                   min={selectionStart}
                   max={cleanSeq.length || 1}
                   value={selectionEnd}
                   onChange={(e) => setSelectionEnd(Math.max(selectionStart, parseInt(e.target.value) || 1))}
-                  className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white text-xs font-mono focus:outline-none focus:border-amber-500"
+                  className="w-full bg-nt-bg border border-nt-border p-2 text-nt-text text-sm font-mono focus:outline-none focus:border-[#a3e635]"
                 />
               </div>
             </div>
 
-            <div className="p-3 bg-slate-950 rounded border border-[#1A3347]/50 space-y-2 text-xs font-serif font-medium">
-              <div className="flex justify-between border-b border-[#1A3347]/30 pb-1.5">
-                <span className="text-[#7BA3B8]">Active length:</span>
-                <span className="font-mono text-slate-200">{generalStats.length} bases</span>
+            <div className="p-3 bg-nt-bg border border-nt-border/50 space-y-2 text-sm font-serif font-medium">
+              <div className="flex justify-between border-b border-nt-border/30 pb-1.5">
+                <span className="text-[#8b5cf6]">Active length:</span>
+                <span className="font-mono text-nt-text">{generalStats.length} bases</span>
               </div>
-              <div className="flex justify-between border-b border-[#1A3347]/30 pb-1.5">
-                <span className="text-[#7BA3B8] cursor-help border-b border-dashed border-[#7BA3B8]/60 group relative inline-block">
+              <div className="flex justify-between border-b border-nt-border/30 pb-1.5">
+                <span className="text-[#8b5cf6] cursor-help border-b border-dashed border-[#8b5cf6]/60 group relative inline-block">
                   G and C base percentage:
-                  <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-48 -translate-x-1/2 rounded bg-slate-950 p-2 text-[10px] text-slate-250 opacity-0 transition-opacity group-hover:opacity-100 leading-normal font-sans shadow-lg border border-slate-800">
+                  <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-48 -translate-x-1/2 bg-nt-bg p-2 text-[13px] text-nt-text-sec opacity-0 transition-opacity group-hover:opacity-100 leading-normal font-sans border border-nt-border">
                     The proportion of Guanine and Cytosine bases, which bind more tightly and affect melting temperature.
                   </span>
                 </span>
-                <span className="font-mono text-slate-200">{generalStats.gc.toFixed(1)}%</span>
+                <span className="font-mono text-nt-text">{generalStats.gc.toFixed(1)}%</span>
               </div>
-              <div className="flex justify-between border-b border-[#1A3347]/30 pb-1.5">
-                <span className="text-[#7BA3B8]">Molecular weight:</span>
-                <span className="font-mono text-slate-200">{generalStats.mw.toLocaleString()} g/mol</span>
+              <div className="flex justify-between border-b border-nt-border/30 pb-1.5">
+                <span className="text-[#8b5cf6]">Molecular weight:</span>
+                <span className="font-mono text-nt-text">{generalStats.mw.toLocaleString()} g/mol</span>
               </div>
-              
+
               {seqType === "DNA" ? (
                 <div className="pt-2">
-                  <span className="text-[10px] font-mono font-black text-amber-500 block mb-1">
+                  <span className="text-[13px] font-mono font-black text-[#a3e635] block mb-1">
                     MELTING TEMPERATURE (
-                    <span className="cursor-help border-b border-dashed border-amber-500/60 group relative inline-block">
+                    <span className="cursor-help border-b border-dashed border-[#a3e635]/60 group relative inline-block">
                       SantaLucia 1998
-                      <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-48 -translate-x-1/2 rounded bg-slate-950 p-2 text-[10px] text-slate-250 opacity-0 transition-opacity group-hover:opacity-100 leading-normal font-sans shadow-lg border border-slate-800">
+                      <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-48 -translate-x-1/2 bg-nt-bg p-2 text-[13px] text-nt-text-sec opacity-0 transition-opacity group-hover:opacity-100 leading-normal font-sans border border-nt-border">
                         A standard prediction rule used to calculate exactly at what temperature a DNA match will separate into two strands.
                       </span>
                     </span>
                     )
                   </span>
-                  <div className="text-lg font-mono font-black text-white">
+                  <div className="text-xl font-mono font-black text-nt-text">
                     {santaLuciaStats.tm > 0 ? `${santaLuciaStats.tm.toFixed(1)} °C` : "N/A (< 2bp)"}
                   </div>
-                  <p className="text-[9px] text-[#7BA3B8] leading-tight font-mono mt-1">
+                  <p className="text-[12px] text-[#8b5cf6] leading-tight font-mono mt-1">
                     ΔH: {santaLuciaStats.H.toFixed(1)} kcal/mol | ΔS: {santaLuciaStats.S.toFixed(1)} cal/K
                   </p>
                 </div>
               ) : (
-                <p className="text-[10px] text-zinc-500 italic font-sans pt-1">
+                <p className="text-[13px] text-nt-text-muted italic font-sans pt-1">
                   Melting temperature calculations only active in DNA double-strand format.
                 </p>
               )}
@@ -586,66 +590,67 @@ export default function SequenceEditor() {
           </div>
 
           {/* Deck 3: Custom Annotations Track Maker */}
-          <div className="bg-[#020B12] border border-[#1A3347] rounded-xl p-5 space-y-4">
-            <h3 className="font-mono font-bold text-[10px] text-slate-400 uppercase tracking-widest pb-1 border-b border-[#1A3347]">
-              3. Annotate Features Map
+          <div className="bg-nt-surface border border-nt-border p-5 space-y-4">
+            <h3 className="font-mono font-bold text-[13px] text-nt-text-muted tracking-widest pb-1 border-b border-nt-border">
+              03 · Annotate Features Map
             </h3>
 
             <form onSubmit={handleAddAnnotation} className="space-y-3">
               <div>
-                <label className="block text-[9px] font-mono uppercase text-slate-400 mb-1">Feature Label Name</label>
+                <label className="block text-[12px] font-mono text-nt-text-muted mb-1">Feature Label Name</label>
                 <input
                   type="text"
                   placeholder="e.g. TATA Box Primer"
                   value={annLabel}
                   onChange={(e) => setAnnLabel(e.target.value)}
-                  className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white text-xs focus:outline-none focus:border-amber-500"
+                  className="w-full bg-nt-bg border border-nt-border p-2 text-nt-text text-sm focus:outline-none focus:border-[#a3e635]"
                 />
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
                 <div>
-                  <label className="block text-[9px] font-mono uppercase text-slate-400 mb-1">Start Pos</label>
+                  <label className="block text-[12px] font-mono text-nt-text-muted mb-1">Start Pos</label>
                   <input
                     type="number"
                     min={1}
                     max={cleanSeq.length}
                     value={annStart}
                     onChange={(e) => setAnnStart(Math.max(1, parseInt(e.target.value) || 1))}
-                    className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white text-xs font-mono focus:outline-none"
+                    className="w-full bg-nt-bg border border-nt-border p-2 text-nt-text text-sm font-mono focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[9px] font-mono uppercase text-slate-400 mb-1">End Pos</label>
+                  <label className="block text-[12px] font-mono text-nt-text-muted mb-1">End Pos</label>
                   <input
                     type="number"
                     min={annStart}
                     max={cleanSeq.length}
                     value={annEnd}
                     onChange={(e) => setAnnEnd(Math.max(annStart, parseInt(e.target.value) || 1))}
-                    className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white text-xs font-mono focus:outline-none"
+                    className="w-full bg-nt-bg border border-nt-border p-2 text-nt-text text-sm font-mono focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[9px] font-mono uppercase text-slate-400 mb-1.5">Focus Highlight Color</label>
+                <label className="block text-[12px] font-mono text-nt-text-muted mb-1.5">Focus Highlight Color</label>
                 <div className="flex gap-2">
                   {[
-                    { hex: "#14b8a6", label: "Teal" },
-                    { hex: "#f59e0b", label: "Amber" },
+                    { hex: "#a3e635", label: "Lime" },
+                    { hex: "#c4b5fd", label: "Lavender" },
                     { hex: "#ef4444", label: "Scarlet" },
                     { hex: "#3b82f6", label: "Biolume" },
-                    { hex: "#10b981", label: "Mint" }
+                    { hex: "#8b5cf6", label: "Violet" }
                   ].map(col => (
                     <button
                       key={col.hex}
                       type="button"
                       onClick={() => setAnnColor(col.hex)}
-                      className={`w-5 h-5 rounded-full cursor-pointer transition-transform relative`}
+                      title={col.label}
+                      className="w-5 h-5 cursor-pointer transition-transform relative"
                       style={{ backgroundColor: col.hex }}
                     >
                       {annColor === col.hex && (
-                        <span className="absolute inset-0 flex items-center justify-center text-slate-950 font-bold text-[8px]">✓</span>
+                        <span className="absolute inset-0 flex items-center justify-center text-[#0a080f] font-bold text-[11px]"></span>
                       )}
                     </button>
                   ))}
@@ -654,7 +659,7 @@ export default function SequenceEditor() {
 
               <button
                 type="submit"
-                className="w-full py-1.5 bg-[#1A3347] text-white hover:bg-[#1A3347]/80 text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer border border-[#2B4961]"
+                className="w-full py-2 bg-nt-elevated text-nt-text hover:bg-nt-elevated/70 text-sm font-mono font-bold tracking-wider flex items-center justify-center gap-1.5 cursor-pointer border border-nt-border"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Inject Annotation
@@ -662,20 +667,20 @@ export default function SequenceEditor() {
             </form>
 
             {annotations.length > 0 && (
-              <div className="pt-3 border-t border-[#1A3347]/40 space-y-2">
-                <span className="block text-[9px] font-mono font-bold text-slate-500 uppercase tracking-wider">Active Library</span>
+              <div className="pt-3 border-t border-nt-border/40 space-y-2">
+                <span className="block text-[12px] font-mono font-bold text-nt-text-muted tracking-wider">Active Library</span>
                 <div className="max-h-[140px] overflow-y-auto space-y-1.5 pr-1 scrollbar-thin">
                   {annotations.map(ann => (
-                    <div key={ann.id} className="flex items-center justify-between p-1.5 bg-slate-950 border border-[#1A3347]/40 text-[10px] font-sans">
+                    <div key={ann.id} className="flex items-center justify-between p-1.5 bg-nt-bg border border-nt-border/40 text-[13px] font-sans">
                       <div className="flex items-center gap-1.5 truncate">
-                        <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: ann.color }} />
-                        <span className="text-slate-300 font-medium truncate" title={ann.label}>{ann.label}</span>
-                        <span className="font-mono text-[9px] text-[#7BA3B8]">({ann.start}-{ann.end})</span>
+                        <span className="w-2.5 h-2.5 flex-shrink-0" style={{ backgroundColor: ann.color }} />
+                        <span className="text-nt-text-sec font-medium truncate" title={ann.label}>{ann.label}</span>
+                        <span className="font-mono text-[12px] text-[#8b5cf6]">({ann.start}-{ann.end})</span>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleRemoveAnn(ann.id)}
-                        className="p-1 min-h-[44px] min-w-[44px] text-slate-500 hover:text-red-400 cursor-pointer transition-colors"
+                        className="p-1 min-h-[44px] min-w-[44px] text-nt-text-muted hover:text-rose-400 cursor-pointer transition-colors"
                       >
                         <Trash2 className="w-3 h-3" />
                       </button>
@@ -688,10 +693,10 @@ export default function SequenceEditor() {
         </div>
 
         {/* Right Active Typing Board Editor area */}
-        <div className="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col space-y-5">
+        <div className="lg:col-span-8 bg-nt-surface border border-nt-border p-5 flex flex-col space-y-5">
           <div>
-            <h3 className="font-semibold text-slate-200 text-xs uppercase tracking-wider">Sequence Inputs Console</h3>
-            <p className="text-[11px] text-slate-500 mt-0.5">Paste FASTA, raw, or nested sequence data below. Non-aligned characters will be automatically parsed to focus coordinates.</p>
+            <h3 className="font-bold text-nt-text text-[13px] tracking-widest font-mono">Sequence Input Console</h3>
+            <p className="text-[14px] text-nt-text-muted mt-0.5">Paste FASTA, raw, or nested sequence data below. Non-aligned characters will be automatically parsed to focus coordinates.</p>
           </div>
 
           <div className="relative">
@@ -701,14 +706,14 @@ export default function SequenceEditor() {
               onChange={handleSequenceChange}
               onPaste={handleSequencePaste}
               placeholder="Paste sequence..."
-              className="w-full bg-[#020B12] border border-[#1A3347] focus:border-amber-500 text-[#00E0C0] p-3 text-xs font-mono focus:outline-none transition-all resize-y select-text"
+              className="w-full bg-nt-bg border border-nt-border focus:border-[#a3e635] text-[#00E0C0] p-3 text-sm font-mono focus:outline-none transition-all resize-y select-text"
             />
-            
+
             <div className="absolute right-2 bottom-3 flex gap-2">
               <button
                 type="button"
                 onClick={handleCopySequence}
-                className="py-1 px-2.5 bg-slate-850 hover:bg-slate-750 text-slate-300 text-[10px] font-mono font-bold uppercase transition-all rounded cursor-pointer border border-slate-700/60 flex items-center justify-center gap-1"
+                className="py-1 px-2.5 bg-nt-elevated hover:bg-nt-elevated/70 text-nt-text-sec text-[13px] font-mono font-bold transition-all cursor-pointer border border-nt-border flex items-center justify-center gap-1"
               >
                 {copied ? (
                   <>
@@ -726,31 +731,31 @@ export default function SequenceEditor() {
           </div>
 
           {/* Visual Sequence Alignment Board */}
-          <div className="border border-[#1A3347] bg-[#02070D] rounded-lg p-5 overflow-x-auto">
-            <div className="flex border-b border-[#1A3347]/60 pb-2 mb-4 justify-between items-center min-w-[450px]">
-              <span className="text-[9px] font-mono font-black text-[#5B8FA8] uppercase tracking-wider">
+          <div className="border border-nt-border bg-nt-bg p-5 overflow-x-auto">
+            <div className="flex border-b border-nt-border/60 pb-2 mb-4 justify-between items-center min-w-[450px]">
+              <span className="text-[12px] font-mono font-black text-[#c4b5fd] tracking-wider">
                 aligned nucleotide strand mapping · {seqType} MODE
               </span>
-              <span className="text-[9px] font-mono font-bold text-slate-400">
+              <span className="text-[12px] font-mono font-bold text-nt-text-muted">
                 Length: {cleanSeq.length} bases
               </span>
             </div>
 
             {cleanSeq.length === 0 ? (
-              <div className="py-8 text-center text-slate-500 text-[11px] font-serif italic">
+              <div className="py-8 text-center text-nt-text-muted text-[14px] font-serif italic">
                 Please type or paste some sequence blocks above to activate alignment channels.
               </div>
             ) : (
-              <div className="space-y-6 font-mono text-sm leading-none scrollbar-thin select-text min-w-[480px]">
+              <div className="space-y-6 font-mono text-base leading-none scrollbar-thin select-text min-w-[480px]">
                 {chunkedRows.map((row, rIdx) => (
-                  <div key={rIdx} className="space-y-1 relative pb-2 border-b border-[#1A3347]/10 last:border-b-0">
-                    
+                  <div key={rIdx} className="space-y-1 relative pb-2 border-b border-nt-border/10 last:border-b-0">
+
                     {/* Aligned Ruler Numbers track (every 10 bases) */}
-                    <div className="h-4 relative text-[9px] text-[#3A6B84] font-black tracking-normal">
+                    <div className="h-4 relative text-[12px] text-[#8b5cf6]/70 font-black tracking-normal">
                       {row.indices.map((ind, iIdx) => (
-                        <div 
-                          key={iIdx} 
-                          className="absolute text-left" 
+                        <div
+                          key={iIdx}
+                          className="absolute text-left"
                           style={{ left: `${ind.offset * 12}px` }}
                         >
                           {ind.pos}
@@ -759,22 +764,22 @@ export default function SequenceEditor() {
                     </div>
 
                     {/* Aligned Tickmarks Tick track */}
-                    <div className="h-2 relative font-black text-slate-600/80 leading-none">
+                    <div className="h-2 relative font-black text-nt-text-muted leading-none">
                       {row.seq.split("").map((_, charIdx) => {
                         const globalPos = row.startPos + charIdx;
                         // Draw tick dot at multiples of 10, otherwise custom thin bar
                         const isTen = globalPos % 10 === 0;
                         const isFive = globalPos % 5 === 0;
                         return (
-                          <span 
-                            key={charIdx} 
-                            style={{ 
-                              display: "inline-block", 
-                              width: "12px", 
-                              textAlign: "center" 
+                          <span
+                            key={charIdx}
+                            style={{
+                              display: "inline-block",
+                              width: "12px",
+                              textAlign: "center"
                             }}
-                            className={`text-[8px] leading-none ${
-                              isTen ? "text-amber-500 font-bold" : isFive ? "text-slate-400" : "text-slate-700/60"
+                            className={`text-[11px] leading-none ${
+                              isTen ? "text-[#a3e635] font-bold" : isFive ? "text-nt-text-sec" : "text-nt-border"
                             }`}
                           >
                             {isTen ? "|" : isFive ? "+" : "."}
@@ -789,22 +794,22 @@ export default function SequenceEditor() {
                         const globalPos = row.startPos + charIdx;
                         // Is inside selection?
                         const isSelected = globalPos >= selectionStart && globalPos <= selectionEnd;
-                        
-                        // Color color mapping for bases
-                        let colorClass = "text-slate-300";
+
+                        // Color mapping for bases — kept as distinct functional per-base colors
+                        let colorClass = "text-nt-text-sec";
                         if (char === "A") colorClass = "text-emerald-400";
-                        else if (char === "T" || char === "U") colorClass = "text-red-400";
-                        else if (char === "G") colorClass = "text-amber-400";
-                        else if (char === "C") colorClass = "text-[#00C2A8]";
+                        else if (char === "T" || char === "U") colorClass = "text-rose-400";
+                        else if (char === "G") colorClass = "text-[#a3e635]";
+                        else if (char === "C") colorClass = "text-[#8b5cf6]";
 
                         return (
                           <span
                             key={charIdx}
-                            style={{ 
-                              display: "inline-block", 
-                              width: "12px", 
+                            style={{
+                              display: "inline-block",
+                              width: "12px",
                               textAlign: "center",
-                              backgroundColor: isSelected ? "rgba(245, 158, 11, 0.22)" : "transparent"
+                              backgroundColor: isSelected ? "rgba(163, 230, 53, 0.18)" : "transparent"
                             }}
                             className={`font-mono font-bold leading-none ${colorClass}`}
                             title={`Position ${globalPos}: ${char}`}
@@ -817,25 +822,25 @@ export default function SequenceEditor() {
 
                     {/* DNA/RNA Complement Strand Track */}
                     {row.comp && (
-                      <div className="h-5 leading-none flex items-center select-all opacity-80 pt-0.5 border-t border-[#1A3347]/10">
+                      <div className="h-5 leading-none flex items-center select-all opacity-80 pt-0.5 border-t border-nt-border/10">
                         {row.comp.split("").map((char, charIdx) => {
                           const globalPos = row.startPos + charIdx;
                           const isSelected = globalPos >= selectionStart && globalPos <= selectionEnd;
 
-                          let colorClass = "text-slate-500";
-                          if (char === "T" || char === "U") colorClass = "text-red-500/80";
+                          let colorClass = "text-nt-text-muted";
+                          if (char === "T" || char === "U") colorClass = "text-rose-500/80";
                           else if (char === "A") colorClass = "text-emerald-500/80";
-                          else if (char === "C") colorClass = "text-[#00A18C]/80";
-                          else if (char === "G") colorClass = "text-amber-500/80";
+                          else if (char === "C") colorClass = "text-[#a3e635]/80";
+                          else if (char === "G") colorClass = "text-[#8b5cf6]/80";
 
                           return (
                             <span
                               key={charIdx}
-                              style={{ 
-                                display: "inline-block", 
-                                width: "12px", 
+                              style={{
+                                display: "inline-block",
+                                width: "12px",
                                 textAlign: "center",
-                                backgroundColor: isSelected ? "rgba(245, 158, 11, 0.12)" : "transparent"
+                                backgroundColor: isSelected ? "rgba(163, 230, 53, 0.1)" : "transparent"
                               }}
                               className={`font-mono leading-none ${colorClass}`}
                               title={`Complement ${globalPos}: ${char}`}
@@ -856,14 +861,14 @@ export default function SequenceEditor() {
                           const leftOffset = ann.overlapStart * 12;
 
                           return (
-                            <div 
+                            <div
                               key={aIdx}
-                              className="relative h-4.5 rounded text-[9px] text-slate-100 px-1 font-sans font-bold flex items-center overflow-hidden whitespace-nowrap truncate select-none shadow"
+                              className="relative h-4.5 text-[12px] text-nt-bg px-1 font-sans font-bold flex items-center overflow-hidden whitespace-nowrap truncate select-none"
                               style={{
                                 marginLeft: `${leftOffset}px`,
                                 width: `${spanWidth}px`,
                                 backgroundColor: ann.color,
-                                color: "#02070D"
+                                color: "#0a080f"
                               }}
                               title={`${ann.label} (${ann.start} - ${ann.end})`}
                             >
@@ -882,12 +887,12 @@ export default function SequenceEditor() {
 
           {/* NUCLEOTIDE COLOR TRACK — first 200 chars */}
           {cleanSeq.length > 0 && (
-            <div className="border border-[#1A3347] bg-[#02070D] rounded-lg p-5 space-y-3">
+            <div className="border border-nt-border bg-nt-bg p-5 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] font-mono font-black text-teal-400 uppercase tracking-wider">
+                <span className="text-[12px] font-mono font-black text-[#c4b5fd] tracking-wider">
                   Nucleotide Color Track (first 200 bp)
                 </span>
-                <span className="text-[9px] font-mono text-slate-400">
+                <span className="text-[12px] font-mono text-nt-text-muted">
                   Hover for position
                 </span>
               </div>
@@ -896,38 +901,38 @@ export default function SequenceEditor() {
                   let color = "#64748b";
                   if (base === "A") color = "#22c55e";
                   else if (base === "T") color = "#ef4444";
-                  else if (base === "G") color = "#00C2A8";
-                  else if (base === "C") color = "#f59e0b";
-                  else if (base === "U") color = "#a855f7";
+                  else if (base === "G") color = "#a3e635";
+                  else if (base === "C") color = "#8b5cf6";
+                  else if (base === "U") color = "#c4b5fd";
                   return (
                     <div
                       key={idx}
-                      className="w-2.5 h-4 rounded-sm relative group cursor-pointer"
+                      className="w-2.5 h-4 relative group cursor-pointer"
                       style={{ backgroundColor: color }}
                       title={`Position ${idx + 1}: ${base}`}
                     />
                   );
                 })}
               </div>
-              <div className="flex gap-4 text-[9px] font-mono">
-                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm" style={{ backgroundColor: "#22c55e" }} /> A</span>
-                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm" style={{ backgroundColor: "#ef4444" }} /> T</span>
-                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm" style={{ backgroundColor: "#00C2A8" }} /> G</span>
-                <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm" style={{ backgroundColor: "#f59e0b" }} /> C</span>
-                {cleanSeq.includes("U") && <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm" style={{ backgroundColor: "#a855f7" }} /> U</span>}
+              <div className="flex gap-4 text-[12px] font-mono">
+                <span className="flex items-center gap-1"><span className="w-2 h-2" style={{ backgroundColor: "#22c55e" }} /> A</span>
+                <span className="flex items-center gap-1"><span className="w-2 h-2" style={{ backgroundColor: "#ef4444" }} /> T</span>
+                <span className="flex items-center gap-1"><span className="w-2 h-2" style={{ backgroundColor: "#a3e635" }} /> G</span>
+                <span className="flex items-center gap-1"><span className="w-2 h-2" style={{ backgroundColor: "#8b5cf6" }} /> C</span>
+                {cleanSeq.includes("U") && <span className="flex items-center gap-1"><span className="w-2 h-2" style={{ backgroundColor: "#c4b5fd" }} /> U</span>}
               </div>
             </div>
           )}
 
           {/* RESTRICTION SITE MARKERS */}
           {restrictionMatches.length > 0 && (
-            <div className="border border-[#1A3347] bg-[#02070D] rounded-lg p-5 space-y-3">
-              <span className="text-[9px] font-mono font-black text-amber-400 uppercase tracking-wider">
+            <div className="border border-nt-border bg-nt-bg p-5 space-y-3">
+              <span className="text-[12px] font-mono font-black text-[#a3e635] tracking-wider">
                 Restriction Sites ({restrictionMatches.length} found)
               </span>
               <div className="relative h-16">
                 {/* Track line */}
-                <div className="absolute top-6 left-0 right-0 h-0.5 bg-slate-700" />
+                <div className="absolute top-6 left-0 right-0 h-0.5 bg-nt-border" />
                 {restrictionMatches.slice(0, 20).map((match, idx) => {
                   const maxLen = Math.min(cleanSeq.length, 200);
                   const pct = (match.position / maxLen) * 100;
@@ -938,7 +943,7 @@ export default function SequenceEditor() {
                       style={{ left: `${Math.min(pct, 95)}%`, top: 0 }}
                     >
                       <span
-                        className="text-[7px] font-bold font-mono whitespace-nowrap px-1 py-0.5 rounded"
+                        className="text-[10px] font-bold font-mono whitespace-nowrap px-1 py-0.5"
                         style={{ backgroundColor: match.color + "30", color: match.color }}
                       >
                         {match.enzyme}
@@ -953,8 +958,8 @@ export default function SequenceEditor() {
 
           {/* GC SLIDING WINDOW CHART */}
           {gcWindowData.length > 0 && (
-            <div className="border border-[#1A3347] bg-[#02070D] rounded-lg p-5 space-y-3">
-              <span className="text-[9px] font-mono font-black text-teal-400 uppercase tracking-wider">
+            <div className="border border-nt-border bg-nt-bg p-5 space-y-3">
+              <span className="text-[12px] font-mono font-black text-[#c4b5fd] tracking-wider">
                 GC Content Sliding Window (10-nt)
               </span>
               <div className="h-48">
@@ -962,20 +967,20 @@ export default function SequenceEditor() {
                   <AreaChart data={gcWindowData} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
                     <defs>
                       <linearGradient id="gcGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#00C2A8" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="#00C2A8" stopOpacity={0} />
+                        <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.3} />
+                        <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <XAxis dataKey="position" stroke="#64748b" fontSize={10} />
-                    <YAxis domain={[0, 100]} stroke="#64748b" fontSize={10} tickFormatter={(v) => `${v}%`} />
+                    <XAxis dataKey="position" stroke="#7c6a9e" fontSize={10} />
+                    <YAxis domain={[0, 100]} stroke="#7c6a9e" fontSize={10} tickFormatter={(v) => `${v}%`} />
                     <Tooltip
-                      contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155", fontSize: 11 }}
+                      contentStyle={{ backgroundColor: "#1f1634", borderColor: "#322154", fontSize: 11 }}
                       formatter={(value: number) => [`${value.toFixed(1)}%`, "GC%"]}
                     />
                     <Area
                       type="monotone"
                       dataKey="gcPercent"
-                      stroke="#00C2A8"
+                      stroke="#8b5cf6"
                       strokeWidth={2}
                       fill="url(#gcGradient)"
                     />
@@ -987,17 +992,17 @@ export default function SequenceEditor() {
 
           {/* CODON TRANSLATION */}
           {cleanSeq.length > 0 && cleanSeq.length % 3 === 0 && (
-            <div className="border border-[#1A3347] bg-[#02070D] rounded-lg p-5 space-y-3">
+            <div className="border border-nt-border bg-nt-bg p-5 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] font-mono font-black text-purple-400 uppercase tracking-wider">
+                <span className="text-[12px] font-mono font-black text-[#8b5cf6] tracking-wider">
                   Codon Translation
                 </span>
                 <button
                   onClick={() => setShowTranslation(!showTranslation)}
-                  className={`px-3 py-1 text-[9px] font-mono font-bold uppercase rounded cursor-pointer border transition-all ${
+                  className={`px-3 py-1 text-[12px] font-mono font-bold cursor-pointer border transition-all ${
                     showTranslation
-                      ? "bg-purple-500/20 border-purple-500 text-purple-400"
-                      : "bg-slate-950 border-[#1A3347] text-slate-400 hover:text-white"
+                      ? "bg-[#8b5cf6]/20 border-[#8b5cf6] text-[#8b5cf6]"
+                      : "bg-nt-surface border-nt-border text-nt-text-muted hover:text-nt-text"
                   }`}
                 >
                   {showTranslation ? "Hide Translation" : "Translate"}
@@ -1009,16 +1014,16 @@ export default function SequenceEditor() {
                   <div className="flex flex-wrap gap-1">
                     {translatedAAs.map((aa, idx) => {
                       const cat = getAminoAcidCategory(aa.aminoAcid);
-                      let color = "text-slate-300";
-                      let bg = "bg-slate-800";
-                      if (cat === "hydrophobic") { color = "text-amber-300"; bg = "bg-amber-950/30"; }
-                      else if (cat === "charged") { color = "text-teal-300"; bg = "bg-teal-950/30"; }
-                      else if (cat === "polar") { color = "text-green-300"; bg = "bg-green-950/30"; }
-                      
+                      let color = "text-nt-text-sec";
+                      let bg = "bg-nt-elevated";
+                      if (cat === "hydrophobic") { color = "text-[#a3e635]"; bg = "bg-[#a3e635]/10"; }
+                      else if (cat === "charged") { color = "text-[#c4b5fd]"; bg = "bg-[#c4b5fd]/10"; }
+                      else if (cat === "polar") { color = "text-emerald-300"; bg = "bg-emerald-950/30"; }
+
                       return (
                         <div
                           key={idx}
-                          className={`${bg} border border-[#1A3347] px-1.5 py-0.5 rounded text-[9px] font-mono ${color} group relative cursor-help`}
+                          className={`${bg} border border-nt-border px-1.5 py-0.5 text-[12px] font-mono ${color} group relative cursor-help`}
                           title={`${aa.codon} → ${aa.aminoAcid}`}
                         >
                           {aa.aminoAcid.charAt(0)}
@@ -1026,13 +1031,13 @@ export default function SequenceEditor() {
                       );
                     })}
                   </div>
-                  <div className="flex gap-3 text-[8px] font-mono text-slate-500">
-                    <span className="text-amber-400">■ Hydrophobic</span>
-                    <span className="text-teal-400">■ Charged</span>
-                    <span className="text-green-400">■ Polar</span>
-                    <span className="text-slate-400">■ Other</span>
+                  <div className="flex gap-3 text-[11px] font-mono text-nt-text-muted">
+                    <span className="text-[#a3e635]">■ Hydrophobic</span>
+                    <span className="text-[#c4b5fd]">■ Charged</span>
+                    <span className="text-emerald-400">■ Polar</span>
+                    <span className="text-nt-text-muted">■ Other</span>
                   </div>
-                  <p className="text-[9px] text-slate-500 italic">
+                  <p className="text-[12px] text-nt-text-muted italic">
                     Hover over each amino acid to see the codon triplet.
                   </p>
                 </div>
@@ -1040,10 +1045,10 @@ export default function SequenceEditor() {
             </div>
           )}
 
-          <div className="p-4 bg-slate-950 rounded-xl border border-[#1A3347] flex items-start gap-2.5">
-            <Info className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
-            <div className="text-[11px] text-[#A2C7DB] leading-relaxed">
-              <strong className="text-white">Coordinate Tip:</strong> Drag or input specific base start/end numbers on the left sidebar to isolate specific promoter ranges, gene payloads, or primer bindings. SantaLucia 1998 calculations auto-initiate for the selected dynamic duplex, integrating physical phosphate entropy corrections at low temperatures.
+          <div className="p-4 bg-nt-bg border border-nt-border flex items-start gap-2.5">
+            <Info className="w-4 h-4 text-[#a3e635] mt-0.5 flex-shrink-0" />
+            <div className="text-[14px] text-nt-text-sec leading-relaxed">
+              <strong className="text-nt-text">Coordinate Tip:</strong> Drag or input specific base start/end numbers on the left sidebar to isolate specific promoter ranges, gene payloads, or primer bindings. SantaLucia 1998 calculations auto-initiate for the selected dynamic duplex, integrating physical phosphate entropy corrections at low temperatures.
             </div>
           </div>
 

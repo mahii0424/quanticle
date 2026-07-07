@@ -1,7 +1,12 @@
 import React, { useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { fetchWithErrorHandling } from "../utils/fetchWithErrorHandling";
-import { ArrowRight, ChevronLeft } from "lucide-react";
+import {
+  ArrowRight, ChevronLeft, Microscope, GraduationCap, Target, Lightbulb,
+  Dna, FlaskConical, Atom, Globe, Cpu, Network,
+  Sprout, Rocket, Telescope,
+  Trophy, FileText, Sparkles,
+} from "lucide-react";
 import { Profile } from "../types";
 
 interface OnboardingProps {
@@ -13,45 +18,45 @@ const STEPS = [
   {
     step: 1,
     question: "What type of scientist are you?",
-    emoji: "🔬",
+    icon: Microscope,
     subtitle: "This helps Helix personalize every response",
     options: [
-      { value: 'biology', label: 'Biologist', emoji: '🧬', description: 'Cells, organisms, ecology' },
-      { value: 'chemistry', label: 'Chemist', emoji: '⚗️', description: 'Molecules, reactions, synthesis' },
-      { value: 'physics', label: 'Physicist', emoji: '⚛️', description: 'Forces, energy, matter' },
-      { value: 'environmental', label: 'Environmental Scientist', emoji: '🌍', description: 'Climate, ecology, sustainability' },
-      { value: 'cs', label: 'Computational', emoji: '💻', description: 'Algorithms, data science, AI' },
-      { value: 'interdisciplinary', label: 'Interdisciplinary', emoji: '🌐', description: 'Multiple fields' },
+      { value: 'biology', label: 'Biologist', icon: Dna, description: 'Cells, organisms, ecology' },
+      { value: 'chemistry', label: 'Chemist', icon: FlaskConical, description: 'Molecules, reactions, synthesis' },
+      { value: 'physics', label: 'Physicist', icon: Atom, description: 'Forces, energy, matter' },
+      { value: 'environmental', label: 'Environmental Scientist', icon: Globe, description: 'Climate, ecology, sustainability' },
+      { value: 'cs', label: 'Computational', icon: Cpu, description: 'Algorithms, data science, AI' },
+      { value: 'interdisciplinary', label: 'Interdisciplinary', icon: Network, description: 'Multiple fields' },
     ],
   },
   {
     step: 2,
     question: "What's your experience level?",
-    emoji: "📚",
+    icon: GraduationCap,
     subtitle: "Helix adapts its explanations and vocabulary to your level",
     options: [
-      { value: 'middle_school', label: 'Middle School', emoji: '🌱', description: 'Grades 6-8, first science fair' },
-      { value: 'high_school', label: 'High School', emoji: '🚀', description: 'Grades 9-12, AP/IB courses' },
-      { value: 'undergrad', label: 'Undergraduate', emoji: '🎓', description: 'University level research' },
-      { value: 'graduate', label: 'Graduate/Masters', emoji: '🔭', description: 'Advanced research training' },
+      { value: 'middle_school', label: 'Middle School', icon: Sprout, description: 'Grades 6-8, first science fair' },
+      { value: 'high_school', label: 'High School', icon: Rocket, description: 'Grades 9-12, AP/IB courses' },
+      { value: 'undergrad', label: 'Undergraduate', icon: GraduationCap, description: 'University level research' },
+      { value: 'graduate', label: 'Graduate/Masters', icon: Telescope, description: 'Advanced research training' },
     ],
   },
   {
     step: 3,
     question: "What's your main research goal?",
-    emoji: "🎯",
+    icon: Target,
     subtitle: "We'll surface the most relevant tools first",
     options: [
-      { value: 'science_fair', label: 'Science Fair', emoji: '🏆', description: 'ISEF, state competitions' },
-      { value: 'publication', label: 'Publish a Paper', emoji: '📄', description: 'Journal or preprint submission' },
-      { value: 'lab_internship', label: 'Lab Internship', emoji: '🧪', description: 'Working in a research lab' },
-      { value: 'curiosity', label: 'Curiosity & Learning', emoji: '✨', description: 'Self-directed exploration' },
+      { value: 'science_fair', label: 'Science Fair', icon: Trophy, description: 'ISEF, state competitions' },
+      { value: 'publication', label: 'Publish a Paper', icon: FileText, description: 'Journal or preprint submission' },
+      { value: 'lab_internship', label: 'Lab Internship', icon: FlaskConical, description: 'Working in a research lab' },
+      { value: 'curiosity', label: 'Curiosity & Learning', icon: Sparkles, description: 'Self-directed exploration' },
     ],
   },
   {
     step: 4,
     question: "What's your active research topic?",
-    emoji: "💡",
+    icon: Lightbulb,
     subtitle: "Type anything — Helix will look up papers for you right now",
     freeText: true,
     placeholder: "e.g. CRISPR gene editing in cancer therapy...",
@@ -140,24 +145,26 @@ export default function Onboarding({ profile, onComplete }: OnboardingProps) {
   const progressPercent = ((currentStep - 1) / totalSteps) * 100;
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0a0e27] flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 bg-[#0a080f] flex items-center justify-center p-4">
       <div className="w-full max-w-2xl mx-auto">
         {/* Progress bar */}
-        <div className="w-full h-1 bg-[#2a3050] rounded-full mb-8 overflow-hidden">
-          <div className="h-full bg-gradient-to-r from-[#00C2A8] to-teal-300 rounded-full transition-all duration-500"
+        <div className="w-full h-1 bg-[#322154] rounded-full mb-8 overflow-hidden">
+          <div className="h-full bg-gradient-to-r from-[#8b5cf6] to-[#a3e635] rounded-full transition-all duration-500"
                style={{ width: progressPercent + '%' }} />
         </div>
 
         {/* Step content */}
         <div className="text-center space-y-8 animate-fade-in" key={currentStep}>
-          {/* Emoji header */}
-          <div className="text-6xl mb-4">{stepDef.emoji}</div>
+          {/* Step icon */}
+          <div className="flex justify-center mb-4">
+            <stepDef.icon className="w-14 h-14 text-[#8b5cf6]" strokeWidth={1.5} />
+          </div>
 
           <div className="space-y-2">
-            <h1 className="text-3xl font-black text-white font-display uppercase tracking-tight">
+            <h1 className="text-4xl font-black text-white font-display tracking-tight">
               {stepDef.question}
             </h1>
-            <p className="text-sm text-gray-400">{stepDef.subtitle}</p>
+            <p className="text-base text-gray-400">{stepDef.subtitle}</p>
           </div>
 
           {stepDef.freeText ? (
@@ -168,13 +175,13 @@ export default function Onboarding({ profile, onComplete }: OnboardingProps) {
                 onChange={(e) => setFreeText(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleFreeTextSubmit()}
                 placeholder={stepDef.placeholder}
-                className="w-full bg-[#1a1f3a] border-2 border-[#2a3050] focus:border-[#00C2A8] rounded-xl px-6 py-4 text-lg text-white placeholder-gray-600 outline-none transition-colors"
+                className="w-full bg-[#322154] border-2 border-[#322154] focus:border-[#8b5cf6] rounded-xl px-6 py-4 text-xl text-white placeholder-gray-600 outline-none transition-colors"
                 autoFocus
               />
               <button
                 onClick={handleFreeTextSubmit}
                 disabled={!freeText.trim() || saving}
-                className="px-8 py-3 bg-[#00C2A8] hover:bg-[#00a896] text-black font-bold text-base rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-2 mx-auto"
+                className="px-8 py-3 bg-[#8b5cf6] hover:bg-[#a3e635] text-black font-bold text-lg rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-2 mx-auto"
               >
                 {saving ? 'Saving...' : 'Start Researching'} <ArrowRight className="w-4 h-4" />
               </button>
@@ -186,19 +193,19 @@ export default function Onboarding({ profile, onComplete }: OnboardingProps) {
                   key={opt.value}
                   onClick={() => handleSelect(opt.value)}
                   disabled={saving}
-                  className="p-4 bg-[#1a1f3a] border border-[#2a3050] hover:border-[#00C2A8] hover:bg-[#00C2A8]/10 rounded-xl transition-all text-left group"
+                  className="p-4 bg-[#322154] border border-[#322154] hover:border-[#8b5cf6] hover:bg-[#8b5cf6]/10 rounded-xl transition-all text-left group"
                   style={{ minHeight: '120px' }}
                 >
-                  <div className="text-2xl mb-2">{opt.emoji}</div>
-                  <p className="text-sm font-bold text-white group-hover:text-[#00C2A8] transition-colors">{opt.label}</p>
-                  <p className="text-[10px] text-gray-500 mt-1">{opt.description}</p>
+                  <opt.icon className="w-6 h-6 mb-2 text-[#8b5cf6]" strokeWidth={1.5} />
+                  <p className="text-base font-bold text-white group-hover:text-[#8b5cf6] transition-colors">{opt.label}</p>
+                  <p className="text-[13px] text-gray-500 mt-1">{opt.description}</p>
                 </button>
               ))}
             </div>
           )}
 
           {/* Step indicator */}
-          <p className="text-[10px] text-gray-500 font-mono">
+          <p className="text-[13px] text-gray-500 font-mono">
             Step {currentStep} of {totalSteps}
           </p>
         </div>

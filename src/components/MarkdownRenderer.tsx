@@ -12,7 +12,7 @@ import {
 import "katex/dist/katex.min.css";
 
 // ── Chart colours ────────────────────────────────────────────────────────────
-const COLORS = ["#14b8a6", "#6366f1", "#f59e0b", "#ef4444", "#10b981", "#8b5cf6", "#f97316"];
+const COLORS = ["#8b5cf6", "#6366f1", "#f59e0b", "#ef4444", "#10b981", "#8b5cf6", "#f97316"];
 
 // ── Parse a ```chart block ───────────────────────────────────────────────────
 interface ChartSpec {
@@ -31,8 +31,8 @@ function ChartBlock({ raw }: { raw: string }) {
 
   if (!spec || !spec.data?.length) {
     return (
-      <pre className="bg-[#0d1f33] border border-red-500/30 rounded-lg p-3 text-red-400 text-xs">
-        ⚠ Invalid chart JSON
+      <pre className="bg-[#0d1f33] border border-red-500/30 rounded-lg p-3 text-red-400 text-sm">
+        Invalid chart JSON
       </pre>
     );
   }
@@ -42,32 +42,32 @@ function ChartBlock({ raw }: { raw: string }) {
   const yKeys: string[] = Array.isArray(rawY) ? rawY : [rawY];
 
   return (
-    <div className="my-4 bg-[#0a1628] border border-[#1A3347] rounded-xl p-4">
-      {spec.title && <p className="text-teal-400 text-xs font-semibold mb-3 uppercase tracking-wide">{spec.title}</p>}
+    <div className="my-4 bg-[#0a1628] border border-[#322154] rounded-xl p-4">
+      {spec.title && <p className="text-[#8b5cf6] text-sm font-semibold mb-3 tracking-wide">{spec.title}</p>}
       <ResponsiveContainer width="100%" height={220}>
         {spec.type === "pie" ? (
           <PieChart>
             <Pie data={spec.data} dataKey={yKeys[0]} nameKey={xKey} cx="50%" cy="50%" outerRadius={80} label>
               {spec.data.map((_: any, i: number) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
             </Pie>
-            <Tooltip contentStyle={{ background: "#0d1f33", border: "1px solid #1A3347", borderRadius: 8 }} />
+            <Tooltip contentStyle={{ background: "#0d1f33", border: "1px solid #322154", borderRadius: 8 }} />
             <Legend />
           </PieChart>
         ) : spec.type === "line" ? (
           <LineChart data={spec.data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#1A3347" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#322154" />
             <XAxis dataKey={xKey} tick={{ fill: "#94a3b8", fontSize: 11 }} />
             <YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} />
-            <Tooltip contentStyle={{ background: "#0d1f33", border: "1px solid #1A3347", borderRadius: 8 }} />
+            <Tooltip contentStyle={{ background: "#0d1f33", border: "1px solid #322154", borderRadius: 8 }} />
             <Legend />
             {yKeys.map((k, i) => <Line key={k} type="monotone" dataKey={k} stroke={COLORS[i % COLORS.length]} strokeWidth={2} dot={false} />)}
           </LineChart>
         ) : (
           <BarChart data={spec.data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#1A3347" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#322154" />
             <XAxis dataKey={xKey} tick={{ fill: "#94a3b8", fontSize: 11 }} />
             <YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} />
-            <Tooltip contentStyle={{ background: "#0d1f33", border: "1px solid #1A3347", borderRadius: 8 }} />
+            <Tooltip contentStyle={{ background: "#0d1f33", border: "1px solid #322154", borderRadius: 8 }} />
             <Legend />
             {yKeys.map((k, i) => <Bar key={k} dataKey={k} fill={COLORS[i % COLORS.length]} radius={[3, 3, 0, 0]} />)}
           </BarChart>
@@ -98,7 +98,7 @@ export default function MarkdownRenderer({ children, className = "" }: MarkdownR
 
             if (inline) {
               return (
-                <code className="bg-[#1A3347] text-teal-300 px-1.5 py-0.5 rounded text-[0.8em] font-mono" {...props}>
+                <code className="bg-[#322154] text-[#c4b5fd] px-1.5 py-0.5 rounded text-[0.8em] font-mono" {...props}>
                   {codeChildren}
                 </code>
               );
@@ -109,9 +109,9 @@ export default function MarkdownRenderer({ children, className = "" }: MarkdownR
             }
 
             return (
-              <div className="my-3 rounded-xl overflow-hidden border border-[#1A3347]">
-                <div className="flex items-center justify-between bg-[#0d1f33] px-3 py-1.5 border-b border-[#1A3347]">
-                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest">{lang || "code"}</span>
+              <div className="my-3 rounded-xl overflow-hidden border border-[#322154]">
+                <div className="flex items-center justify-between bg-[#0d1f33] px-3 py-1.5 border-b border-[#322154]">
+                  <span className="text-[13px] font-mono text-slate-400 tracking-widest">{lang || "code"}</span>
                 </div>
                 <SyntaxHighlighter
                   style={vscDarkPlus}
@@ -128,8 +128,8 @@ export default function MarkdownRenderer({ children, className = "" }: MarkdownR
           // ── Tables ───────────────────────────────────────────────────────
           table({ children: tc }: any) {
             return (
-              <div className="my-4 overflow-x-auto rounded-xl border border-[#1A3347]">
-                <table className="w-full text-xs border-collapse">{tc}</table>
+              <div className="my-4 overflow-x-auto rounded-xl border border-[#322154]">
+                <table className="w-full text-sm border-collapse">{tc}</table>
               </div>
             );
           },
@@ -137,36 +137,36 @@ export default function MarkdownRenderer({ children, className = "" }: MarkdownR
             return <thead className="bg-[#0d1f33]">{tc}</thead>;
           },
           tbody({ children: tc }: any) {
-            return <tbody className="divide-y divide-[#1A3347]">{tc}</tbody>;
+            return <tbody className="divide-y divide-[#322154]">{tc}</tbody>;
           },
           tr({ children: tc }: any) {
             return <tr className="hover:bg-[#0d1f33]/50 transition-colors">{tc}</tr>;
           },
           th({ children: tc }: any) {
-            return <th className="px-4 py-2.5 text-left text-teal-400 font-semibold text-[10px] uppercase tracking-widest border-b border-[#1A3347]">{tc}</th>;
+            return <th className="px-4 py-2.5 text-left text-[#8b5cf6] font-semibold text-[13px] tracking-widest border-b border-[#322154]">{tc}</th>;
           },
           td({ children: tc }: any) {
             return <td className="px-4 py-2.5 text-slate-300">{tc}</td>;
           },
 
           // ── Headings ─────────────────────────────────────────────────────
-          h1({ children: hc }: any) { return <h1 className="text-lg font-bold text-white mt-5 mb-2 border-b border-[#1A3347] pb-1">{hc}</h1>; },
-          h2({ children: hc }: any) { return <h2 className="text-base font-bold text-teal-300 mt-4 mb-2">{hc}</h2>; },
-          h3({ children: hc }: any) { return <h3 className="text-sm font-semibold text-slate-200 mt-3 mb-1">{hc}</h3>; },
-          h4({ children: hc }: any) { return <h4 className="text-xs font-semibold text-slate-300 mt-2 mb-1">{hc}</h4>; },
+          h1({ children: hc }: any) { return <h1 className="text-xl font-bold text-white mt-5 mb-2 border-b border-[#322154] pb-1">{hc}</h1>; },
+          h2({ children: hc }: any) { return <h2 className="text-lg font-bold text-[#c4b5fd] mt-4 mb-2">{hc}</h2>; },
+          h3({ children: hc }: any) { return <h3 className="text-base font-semibold text-slate-200 mt-3 mb-1">{hc}</h3>; },
+          h4({ children: hc }: any) { return <h4 className="text-sm font-semibold text-slate-300 mt-2 mb-1">{hc}</h4>; },
 
           // ── Paragraphs ───────────────────────────────────────────────────
-          p({ children: pc }: any) { return <p className="text-slate-300 text-xs leading-relaxed mb-2">{pc}</p>; },
+          p({ children: pc }: any) { return <p className="text-slate-300 text-sm leading-relaxed mb-2">{pc}</p>; },
 
           // ── Lists ────────────────────────────────────────────────────────
-          ul({ children: lc }: any) { return <ul className="list-disc list-inside space-y-1 text-slate-300 text-xs my-2 pl-2">{lc}</ul>; },
-          ol({ children: lc }: any) { return <ol className="list-decimal list-inside space-y-1 text-slate-300 text-xs my-2 pl-2">{lc}</ol>; },
+          ul({ children: lc }: any) { return <ul className="list-disc list-inside space-y-1 text-slate-300 text-sm my-2 pl-2">{lc}</ul>; },
+          ol({ children: lc }: any) { return <ol className="list-decimal list-inside space-y-1 text-slate-300 text-sm my-2 pl-2">{lc}</ol>; },
           li({ children: lc }: any) { return <li className="leading-relaxed">{lc}</li>; },
 
           // ── Blockquote ───────────────────────────────────────────────────
           blockquote({ children: bc }: any) {
             return (
-              <blockquote className="border-l-2 border-teal-500 pl-3 my-3 text-slate-400 italic text-xs">
+              <blockquote className="border-l-2 border-[#8b5cf6] pl-3 my-3 text-slate-400 italic text-sm">
                 {bc}
               </blockquote>
             );
@@ -176,14 +176,14 @@ export default function MarkdownRenderer({ children, className = "" }: MarkdownR
           a({ href, children: ac }: any) {
             return (
               <a href={href} target="_blank" rel="noopener noreferrer"
-                className="text-teal-400 hover:text-teal-300 underline underline-offset-2">
+                className="text-[#8b5cf6] hover:text-[#c4b5fd] underline underline-offset-2">
                 {ac}
               </a>
             );
           },
 
           // ── Horizontal rule ──────────────────────────────────────────────
-          hr() { return <hr className="border-[#1A3347] my-4" />; },
+          hr() { return <hr className="border-[#322154] my-4" />; },
 
           // ── Strong / em ──────────────────────────────────────────────────
           strong({ children: sc }: any) { return <strong className="text-white font-semibold">{sc}</strong>; },

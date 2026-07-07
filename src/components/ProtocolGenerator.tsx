@@ -65,16 +65,16 @@ interface ReagentItem {
 function ExplainWhy({ text, initiallyOpen = true }: { text: string; initiallyOpen?: boolean }) {
   const [open, setOpen] = useState(initiallyOpen);
   return (
-    <div className="mt-1 bg-[#020B12] border border-[#1A3347] p-2 text-left">
+    <div className="mt-1 bg-[#0a080f] border border-[#322154] p-2 text-left">
       <button 
         type="button"
         onClick={() => setOpen(!open)}
-        className="text-[10px] text-[#00C2A8] font-mono flex items-center gap-1 hover:underline cursor-pointer bg-none border-none"
+        className="text-[13px] text-[#8b5cf6] font-mono flex items-center gap-1 hover:underline cursor-pointer bg-none border-none"
       >
         <span>{open ? "▼ Rationale" : "▶ Explain why"}</span>
       </button>
       {open && (
-        <p className="text-[11px] text-slate-350 leading-relaxed italic mt-1 font-sans">{text}</p>
+        <p className="text-[14px] text-slate-350 leading-relaxed italic mt-1 font-sans">{text}</p>
       )}
     </div>
   );
@@ -259,7 +259,6 @@ export default function ProtocolGenerator({
         setProtocolFollowUps(result.data.follow_up_questions || []);
         setProtocolPmids((result.data.citations || []).map((c: any) => c.pmid).filter(Boolean));
         syncRoadmapStatus("generate_protocol", "Complete");
-        window.dispatchEvent(new CustomEvent('quanticle-xp', { detail: { action: 'generate_protocol' } }));
 
         // Fetch flowchart from AI
         setFlowchartLoading(true);
@@ -340,8 +339,8 @@ export default function ProtocolGenerator({
             @page { margin: 2cm; }
             body { font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.6; color: #000; }
             h1, h2, h3 { font-family: 'Helvetica Neue', sans-serif; }
-            h1 { border-bottom: 2px solid #00C2A8; padding-bottom: 8px; }
-            pre { background: #f5f5f5; padding: 12px; border-left: 3px solid #00C2A8; white-space: pre-wrap; }
+            h1 { border-bottom: 2px solid #8b5cf6; padding-bottom: 8px; }
+            pre { background: #f5f5f5; padding: 12px; border-left: 3px solid #8b5cf6; white-space: pre-wrap; }
             .footer { margin-top: 40px; font-size: 9pt; color: #666; border-top: 1px solid #ccc; padding-top: 8px; text-align: center; }
           </style>
         </head>
@@ -438,8 +437,8 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
 
     const getNodeFill = (type: string) => {
       switch(type) {
-        case 'start': return '#00C2A8';
-        case 'end': return '#00C2A8';
+        case 'start': return '#8b5cf6';
+        case 'end': return '#8b5cf6';
         case 'decision': return '#F59E0B';
         default: return '#0A1628';
       }
@@ -450,7 +449,7 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
       return '#FFFFFF';
     };
     const getNodeStroke = (type: string) => {
-      if (type === 'step') return '#1A3347';
+      if (type === 'step') return '#322154';
       return getNodeFill(type);
     };
 
@@ -472,7 +471,7 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
         <svg width={chartWidth} height={totalHeight} viewBox={`0 0 ${chartWidth} ${totalHeight}`} xmlns="http://www.w3.org/2000/svg" style={{ maxWidth: '100%', height: 'auto' }}>
           <defs>
             <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-              <polygon points="0 0, 10 3.5, 0 7" fill="#00C2A8" />
+              <polygon points="0 0, 10 3.5, 0 7" fill="#8b5cf6" />
             </marker>
             <style>{String.raw`
               @keyframes fnFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -496,7 +495,7 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
 
             return (
               <g key={`edge-${ei}`} style={{ animationDelay: `${(nodes.length + ei) * 0.1}s` }} className="fn-node">
-                <line x1={fromX} y1={fromY} x2={toX} y2={toY} stroke="#00C2A8" strokeWidth="2" markerEnd="url(#arrowhead)" />
+                <line x1={fromX} y1={fromY} x2={toX} y2={toY} stroke="#8b5cf6" strokeWidth="2" markerEnd="url(#arrowhead)" />
                 {edge.label && (
                   <text x={(fromX + toX) / 2} y={(fromY + toY) / 2 - 8} fill="#94A3B8" fontSize="10" textAnchor="middle" fontFamily="monospace">
                     {edge.label}
@@ -536,7 +535,7 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
               shape = (
                 <>
                   <rect x={pos.x} y={pos.y} width={nodeWidth} height={nodeHeight} rx="4" ry="4" fill={fill} stroke={stroke} strokeWidth="2" />
-                  <rect x={pos.x + 2} y={pos.y + 4} width="4" height={nodeHeight - 8} rx="2" ry="2" fill="#00C2A8" />
+                  <rect x={pos.x + 2} y={pos.y + 4} width="4" height={nodeHeight - 8} rx="2" ry="2" fill="#8b5cf6" />
                 </>
               );
             }
@@ -569,17 +568,17 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
       
       {/* Smart suggestion banner — papers matching protocol type */}
       {matchedPapers.length > 0 && (
-        <div className="bg-[#071420] border-2 border-[#00C2A8]/30 border-l-4 border-l-[#00C2A8] p-4 flex items-center justify-between gap-4 text-xs">
+        <div className="bg-[#1f1634] border-2 border-[#8b5cf6]/30 border-l-4 border-l-[#8b5cf6] p-4 flex items-center justify-between gap-4 text-sm">
           <div className="flex items-center gap-3">
-            <BookOpen className="w-4 h-4 text-[#00C2A8] flex-shrink-0" />
-            <p className="text-[#E8F4F8] leading-relaxed">
-              📄 You have <strong>{matchedPapers.length}</strong> paper{matchedPapers.length > 1 ? 's' : ''} about <strong>{selectedType}</strong> in your library.
+            <BookOpen className="w-4 h-4 text-[#8b5cf6] flex-shrink-0" />
+            <p className="text-[#c4b5fd] leading-relaxed">
+              You have <strong>{matchedPapers.length}</strong> paper{matchedPapers.length > 1 ? 's' : ''} about <strong>{selectedType}</strong> in your library.
               Helix has read them and can customize this protocol for your specific reagents.
             </p>
           </div>
           <button
             onClick={handleCustomizeWithPapers}
-            className="flex-shrink-0 px-3 py-1.5 bg-[#00C2A8]/10 border border-[#00C2A8]/40 text-[#00C2A8] hover:bg-[#00C2A8]/20 font-mono text-[9px] font-bold uppercase tracking-wider transition-all cursor-pointer"
+            className="flex-shrink-0 px-3 py-1.5 bg-[#8b5cf6]/10 border border-[#8b5cf6]/40 text-[#8b5cf6] hover:bg-[#8b5cf6]/20 font-mono text-[12px] font-bold tracking-wider transition-all cursor-pointer"
           >
             Customize with my papers →
           </button>
@@ -587,33 +586,33 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
       )}
 
       {/* Title */}
-      <div className="p-6 bg-[#071420] border-2 border-[#1A3347] relative">
-        <h2 className="text-xl font-bold text-white flex items-center gap-2">
-          <ListPlus className="w-5 h-5 text-[#00C2A8] animate-pulse" />
+      <div className="p-6 bg-[#1f1634] border-2 border-[#322154] relative">
+        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+          <ListPlus className="w-5 h-5 text-[#8b5cf6] animate-pulse" />
           Step-by-Step Lab Guide Assistant
         </h2>
-        <p className="text-[#7BA3B8] text-xs mt-1 leading-relaxed">
+        <p className="text-[#8b5cf6] text-sm mt-1 leading-relaxed">
           Create clear, step-by-step instructions for your lab experiments, complete with explanations of why each step matters.
         </p>
 
         {/* MODE CONTROLLER */}
-        <div id="protocol-mode-switch" className="absolute top-6 right-6 flex bg-[#020B12] border border-[#1A3347] overflow-hidden">
+        <div id="protocol-mode-switch" className="absolute top-6 right-6 flex bg-[#0a080f] border border-[#322154] overflow-hidden">
           <button
             onClick={() => setMode("standard")}
-            className={`px-3 py-1.5 text-[9px] font-mono font-bold uppercase transition-all cursor-pointer ${
-              mode === "standard" ? "bg-[#00C2A8] text-slate-950" : "text-[#7BA3B8] hover:text-white"
+            className={`px-3 py-1.5 text-[12px] font-mono font-bold transition-all cursor-pointer ${
+              mode === "standard" ? "bg-[#8b5cf6] text-slate-950" : "text-[#8b5cf6] hover:text-white"
             }`}
           >
             SOP Wizard
           </button>
           <button
             onClick={() => setMode("custom")}
-            className={`px-3 py-1.5 text-[9px] font-mono font-bold uppercase transition-all cursor-pointer relative ${
-              mode === "custom" ? "bg-[#00C2A8] text-slate-950" : "text-[#7BA3B8] hover:text-white"
+            className={`px-3 py-1.5 text-[12px] font-mono font-bold transition-all cursor-pointer relative ${
+              mode === "custom" ? "bg-[#8b5cf6] text-slate-950" : "text-[#8b5cf6] hover:text-white"
             }`}
           >
             {profile.tier === "private" && (
-              <Lock className="w-2.5 h-2.5 inline mr-1 text-[#C8963E]" />
+              <Lock className="w-2.5 h-2.5 inline mr-1 text-[#a3e635]" />
             )}
             Write Your Own Prompt
           </button>
@@ -621,17 +620,17 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
       </div>
 
       {/* LEARN THIS MODE TOGGLE */}
-      <div className="flex items-center justify-between bg-[#071420] border-2 border-[#1A3347] p-4">
+      <div className="flex items-center justify-between bg-[#1f1634] border-2 border-[#322154] p-4">
         <div className="flex items-center gap-2">
-          <GraduationCap className="w-4 h-4 text-[#00C2A8]" />
-          <span className="text-sm font-bold text-white">Learn This Mode</span>
+          <GraduationCap className="w-4 h-4 text-[#8b5cf6]" />
+          <span className="text-base font-bold text-white">Learn This Mode</span>
         </div>
         <button
           onClick={() => setLearnThisMode(!learnThisMode)}
-          className={`px-3 py-1.5 text-xs font-mono font-bold uppercase transition-all ${
+          className={`px-3 py-1.5 text-sm font-mono font-bold transition-all ${
             learnThisMode 
-              ? "bg-[#00C2A8] text-slate-950" 
-              : "bg-[#020B12] text-[#7BA3B8] hover:text-white border border-[#1A3347]"
+              ? "bg-[#8b5cf6] text-slate-950" 
+              : "bg-[#0a080f] text-[#8b5cf6] hover:text-white border border-[#322154]"
           }`}
         >
           {learnThisMode ? "Active" : "Enable"}
@@ -649,13 +648,13 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
 
       {/* STEP INDICATORS FOR PRESET WIZARD MODE */}
       {guidedMode && mode === "standard" && (
-        <div className="bg-[#071420] border-2 border-[#1A3347] p-5">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1A3347] pb-4">
+        <div className="bg-[#1f1634] border-2 border-[#322154] p-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#322154] pb-4">
             <div className="space-y-0.5">
-              <span className="text-[9px] font-mono font-bold text-[#00C2A8] uppercase tracking-widest block">
+              <span className="text-[12px] font-mono font-bold text-[#8b5cf6] tracking-widest block">
                 Protocol Wizard Roadmaps · STEP {step} OF 4
               </span>
-              <h3 className="text-sm font-bold text-white uppercase font-display">
+              <h3 className="text-base font-bold text-white font-display">
                 {step === 1 && "Select Your Lab Method"}
                 {step === 2 && "Enter Your Ingredients & Amounts"}
                 {step === 3 && "Set Your Temperatures & Times"}
@@ -667,14 +666,14 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
               <button
                 disabled={step === 1}
                 onClick={() => setStep(step - 1)}
-                className="p-1.5 px-3 bg-[#0C1F30] border border-[#1A3347] hover:border-[#00C2A8] text-[10px] font-mono font-bold uppercase transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40 text-white"
+                className="p-1.5 px-3 bg-[#322154] border border-[#322154] hover:border-[#8b5cf6] text-[13px] font-mono font-bold transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40 text-white"
               >
                 <ChevronLeft className="w-3.5 h-3.5" /> Prev
               </button>
               <button
                 disabled={step === 4}
                 onClick={() => setStep(step + 1)}
-                className="p-1.5 px-3 bg-[#00C2A8] text-slate-950 hover:bg-[#00C2A8]/90 text-[10px] font-mono font-bold uppercase transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                className="p-1.5 px-3 bg-[#8b5cf6] text-slate-950 hover:bg-[#8b5cf6]/90 text-[13px] font-mono font-bold transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40"
               >
                 Next <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -695,12 +694,12 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
                 <button
                   key={idx}
                   onClick={() => setStep(idx)}
-                  className={`flex-1 text-[9px] font-mono font-bold uppercase text-center p-2 border transition-all cursor-pointer ${
+                  className={`flex-1 text-[12px] font-mono font-bold text-center p-2 border transition-all cursor-pointer ${
                     isActive 
-                      ? "bg-[#00C2A8]/10 border-[#00C2A8] text-[#00C2A8]" 
+                      ? "bg-[#8b5cf6]/10 border-[#8b5cf6] text-[#8b5cf6]" 
                       : isPast 
-                        ? "bg-[#0C1F30] border-[#1A3347] text-[#7BA3B8]" 
-                        : "bg-[#020B12] border-[#1A3347]/45 text-slate-650 hover:border-[#1A3347]"
+                        ? "bg-[#322154] border-[#322154] text-[#8b5cf6]" 
+                        : "bg-[#0a080f] border-[#322154]/45 text-slate-650 hover:border-[#322154]"
                   }`}
                 >
                   {v}
@@ -715,53 +714,53 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 text-left">
         
         {/* LEFT COLUMN: PARAMETER CONFIGURATION OR PROMPT EDITOR */}
-        <div className="lg:col-span-5 bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4 h-fit">
+        <div className="lg:col-span-5 bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4 h-fit">
           
           {profile.tier === "private" && mode === "custom" ? (
             /* TIer BARRIER WARNING */
             <div className="space-y-4 p-2 py-4 text-center animate-fade-in">
-              <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-[#C8963E]/40 flex items-center justify-center mx-auto">
-                <Lock className="w-5 h-5 text-[#C8963E]" />
+              <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-[#a3e635]/40 flex items-center justify-center mx-auto">
+                <Lock className="w-5 h-5 text-[#a3e635]" />
               </div>
-              <h4 className="text-sm font-bold text-white uppercase font-mono tracking-wide">Premium Custom Assays</h4>
-              <p className="text-xs text-[#7BA3B8] leading-relaxed max-w-xs mx-auto">
+              <h4 className="text-base font-bold text-white font-mono tracking-wide">Premium Custom Assays</h4>
+              <p className="text-sm text-[#8b5cf6] leading-relaxed max-w-xs mx-auto">
                 The unrestricted Free-Prompt Protocol Generator is a premium Personal Tier feature.
               </p>
-              <div className="bg-[#020B12] p-3 border border-[#1A3347] text-left text-[11px] text-slate-400 space-y-2">
-                <span className="text-[#C8963E] font-bold font-mono uppercase text-[9px] block">Personal Tier Benefits:</span>
+              <div className="bg-[#0a080f] p-3 border border-[#322154] text-left text-[14px] text-slate-400 space-y-2">
+                <span className="text-[#a3e635] font-bold font-mono text-[12px] block">Personal Tier Benefits:</span>
                 <ul className="space-y-1 font-sans">
-                  <li>✔ Freeform manual prompts (Zika LAMP, custom gel reagents)</li>
-                  <li>✔ Automated inline "Explain Why" rationales</li>
-                  <li>✔ LaTeX paper exports for school lab portfolios</li>
+                  <li>Freeform manual prompts (Zika LAMP, custom gel reagents)</li>
+                  <li>Automated inline "Explain Why" rationales</li>
+                  <li>LaTeX paper exports for school lab portfolios</li>
                 </ul>
               </div>
               <button
                 onClick={onPaywallTrigger}
-                className="w-full py-2 bg-[#C8963E] hover:bg-amber-500 text-[#020B12] text-xs font-mono font-bold uppercase transition-colors cursor-pointer"
+                className="w-full py-2 bg-[#a3e635] hover:bg-amber-500 text-[#0a080f] text-sm font-mono font-bold transition-colors cursor-pointer"
               >
                 Upgrade to Personal ($10/mo)
               </button>
             </div>
           ) : mode === "custom" ? (
             /* VERY VERSATILE FREEFORM PROMPT INPUT PANEL */
-            <div className="space-y-4 animate-fade-in text-xs">
-              <div className="border-b border-[#1A3347] pb-2">
-                <span className="text-[10px] font-mono text-[#00C2A8] uppercase block tracking-wider font-bold">MODE: UNRESTRICTED PROTOCOL GENERATOR</span>
-                <h4 className="text-sm font-bold text-white uppercase font-display">Enter Custom Bench Instructions Prompt</h4>
+            <div className="space-y-4 animate-fade-in text-sm">
+              <div className="border-b border-[#322154] pb-2">
+                <span className="text-[13px] font-mono text-[#8b5cf6] block tracking-wider font-bold">MODE: UNRESTRICTED PROTOCOL GENERATOR</span>
+                <h4 className="text-base font-bold text-white font-display">Enter Custom Bench Instructions Prompt</h4>
               </div>
 
-              <p className="text-xs text-[#7BA3B8] leading-relaxed">
+              <p className="text-sm text-[#8b5cf6] leading-relaxed">
                 Provide any research prompt, experimental technique (LAMP, CRISPR cleavage, GQD centrifugation gradients), or modifications. Helix will draft a publication-ready protocol automatically.
               </p>
 
               <div className="space-y-1.5 text-left">
-                <label className="text-[10px] font-mono font-bold uppercase text-slate-400 block">Your Custom Molecular Protocol Prompt</label>
+                <label className="text-[13px] font-mono font-bold text-slate-400 block">Your Custom Molecular Protocol Prompt</label>
                 <textarea
                   value={customPrompt}
                   onChange={(e) => setCustomPrompt(e.target.value)}
                   placeholder="e.g. Synthesize a detailed diagnostic protocol using loop-mediated isothermal amplification (LAMP) to screen for transgenic plasmid inserts..."
                   rows={6}
-                  className="w-full bg-[#020B12] border border-[#1A3347] p-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#00C2A8] font-mono text-[11px] leading-relaxed"
+                  className="w-full bg-[#0a080f] border border-[#322154] p-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#8b5cf6] font-mono text-[14px] leading-relaxed"
                 />
               </div>
 
@@ -769,7 +768,7 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
                 <button
                   onClick={handleRunGenerator}
                   disabled={loading || !customPrompt.trim()}
-                  className="flex-1 py-3 bg-[#00C2A8] hover:bg-teal-400 disabled:opacity-40 text-slate-950 font-mono font-bold uppercase text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  className="flex-1 py-3 bg-[#8b5cf6] hover:bg-[#8b5cf6] disabled:opacity-40 text-slate-950 font-mono font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
                 >
                   {loading ? (
                     <RefreshCw className="w-4 h-4 animate-spin text-slate-950" />
@@ -780,7 +779,7 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
                 </button>
                 <button
                   onClick={() => queryMentorText("verify_inputs")}
-                  className="p-3 bg-[#0C1F30] border border-[#1A3347] hover:border-[#00C2A8] text-white transition-colors cursor-pointer"
+                  className="p-3 bg-[#322154] border border-[#322154] hover:border-[#8b5cf6] text-white transition-colors cursor-pointer"
                   title="Ask AI Mentor about this Custom prompt"
                 >
                   <GraduationCap className="w-4 h-4" />
@@ -792,10 +791,10 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
             <div className="space-y-4">
               {/* Wizard Content Step 1 */}
               {step === 1 && (
-                <div className="space-y-4 animate-fade-in text-xs">
-                  <div className="border-b border-[#1A3347] pb-2 text-left">
-                    <span className="text-[10px] font-mono text-[#7BA3B8] uppercase block">GUIDED PROTOCOL STEP 1</span>
-                    <h4 className="text-sm font-bold text-white uppercase font-display">Target Assay Standard</h4>
+                <div className="space-y-4 animate-fade-in text-sm">
+                  <div className="border-b border-[#322154] pb-2 text-left">
+                    <span className="text-[13px] font-mono text-[#8b5cf6] block">Guided Protocol Step 1</span>
+                    <h4 className="text-base font-bold text-white font-display">Target Assay Standard</h4>
                   </div>
                   
                   <p className="text-slate-400 leading-relaxed">
@@ -803,11 +802,11 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
                   </p>
 
                   <div className="space-y-1.5 text-left">
-                    <label className="text-[10px] font-mono font-bold uppercase text-slate-400 block">Standardized Template Template</label>
+                    <label className="text-[13px] font-mono font-bold text-slate-400 block">Standardized Template Template</label>
                     <select
                       value={selectedType}
                       onChange={(e) => setSelectedType(e.target.value as ProtocolType)}
-                      className="w-full bg-[#020B12] border border-[#1A3347] p-2.5 text-xs text-[#00C2A8] font-mono focus:outline-none focus:border-[#00C2A8] outline-none"
+                      className="w-full bg-[#0a080f] border border-[#322154] p-2.5 text-sm text-[#8b5cf6] font-mono focus:outline-none focus:border-[#8b5cf6] outline-none"
                     >
                       <option value="PCR">Polymerase Chain Reaction (PCR)</option>
                       <option value="Gel Electrophoresis">Agarose Gel Electrophoresis</option>
@@ -822,7 +821,7 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
 
                   <button
                     onClick={() => queryMentorText("explain_method")}
-                    className="w-full py-2 bg-[#0C1F30] border border-[#1A3347] text-white hover:border-[#00C2A8] text-[10px] font-mono font-bold uppercase transition-all"
+                    className="w-full py-2 bg-[#322154] border border-[#322154] text-white hover:border-[#8b5cf6] text-[13px] font-mono font-bold transition-all"
                   >
                     Review Controls for {selectedType}
                   </button>
@@ -831,26 +830,26 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
 
               {/* Wizard Content Step 2 */}
               {step === 2 && (
-                <div className="space-y-4 animate-fade-in text-xs">
-                  <div className="border-b border-[#1A3347] pb-2 text-left">
-                    <span className="text-[10px] font-mono text-[#7BA3B8] uppercase block">GUIDED PROTOCOL STEP 2</span>
-                    <h4 className="text-sm font-bold text-white uppercase font-display">{selectedType} Reagent Concentration Formulas</h4>
+                <div className="space-y-4 animate-fade-in text-sm">
+                  <div className="border-b border-[#322154] pb-2 text-left">
+                    <span className="text-[13px] font-mono text-[#8b5cf6] block">Guided Protocol Step 2</span>
+                    <h4 className="text-base font-bold text-white font-display">{selectedType} Reagent Concentration Formulas</h4>
                   </div>
 
                   {selectedType === "PCR" && (
                     <div className="space-y-3.5">
                       <div className="space-y-1.5 text-left">
-                        <label className="text-[9px] font-mono font-bold uppercase text-slate-400">Target Locus Segment</label>
-                        <input type="text" value={pcrInputs.targetGene} onChange={(e) => setPcrInputs({...pcrInputs, targetGene: e.target.value})} className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white text-xs" />
+                        <label className="text-[12px] font-mono font-bold text-slate-400">Target Locus Segment</label>
+                        <input type="text" value={pcrInputs.targetGene} onChange={(e) => setPcrInputs({...pcrInputs, targetGene: e.target.value})} className="w-full bg-[#0a080f] border border-[#322154] p-2 text-white text-sm" />
                         <ExplainWhy text="Isolates specific target nucleotide fragments within a larger genomic soup." />
                       </div>
                       <div className="space-y-1.5 text-left">
-                        <label className="text-[9px] font-mono font-bold uppercase text-slate-400">Forward Primer (5'-3')</label>
-                        <input type="text" value={pcrInputs.primerForward} onChange={(e) => setPcrInputs({...pcrInputs, primerForward: e.target.value})} className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white font-mono text-xs" />
+                        <label className="text-[12px] font-mono font-bold text-slate-400">Forward Primer (5'-3')</label>
+                        <input type="text" value={pcrInputs.primerForward} onChange={(e) => setPcrInputs({...pcrInputs, primerForward: e.target.value})} className="w-full bg-[#0a080f] border border-[#322154] p-2 text-white font-mono text-sm" />
                       </div>
                       <div className="space-y-1.5 text-left">
-                        <label className="text-[9px] font-mono font-bold uppercase text-slate-400">Thermostable Polymerase Enzyme</label>
-                        <input type="text" value={pcrInputs.polymerase} onChange={(e) => setPcrInputs({...pcrInputs, polymerase: e.target.value})} className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white text-xs" />
+                        <label className="text-[12px] font-mono font-bold text-slate-400">Thermostable Polymerase Enzyme</label>
+                        <input type="text" value={pcrInputs.polymerase} onChange={(e) => setPcrInputs({...pcrInputs, polymerase: e.target.value})} className="w-full bg-[#0a080f] border border-[#322154] p-2 text-white text-sm" />
                       </div>
                     </div>
                   )}
@@ -858,13 +857,13 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
                   {selectedType === "Gel Electrophoresis" && (
                     <div className="space-y-3.5">
                       <div className="space-y-1.5 text-left">
-                        <label className="text-[9px] font-mono font-bold uppercase text-slate-400">Agarose Density (%)</label>
-                        <input type="text" value={gelInputs.agarosePercentage} onChange={(e) => setGelInputs({...gelInputs, agarosePercentage: e.target.value})} className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white font-mono text-xs" />
+                        <label className="text-[12px] font-mono font-bold text-slate-400">Agarose Density (%)</label>
+                        <input type="text" value={gelInputs.agarosePercentage} onChange={(e) => setGelInputs({...gelInputs, agarosePercentage: e.target.value})} className="w-full bg-[#0a080f] border border-[#322154] p-2 text-white font-mono text-sm" />
                         <ExplainWhy text="Sets the physical molecular sieving matrix diameter for sorting macromolecular bands safely." />
                       </div>
                       <div className="space-y-1.5 text-left">
-                        <label className="text-[9px] font-mono font-bold uppercase text-slate-400">Dilution Buffer System</label>
-                        <input type="text" value={gelInputs.bufferType} onChange={(e) => setGelInputs({...gelInputs, bufferType: e.target.value})} className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white text-xs animate-fade-in" />
+                        <label className="text-[12px] font-mono font-bold text-slate-400">Dilution Buffer System</label>
+                        <input type="text" value={gelInputs.bufferType} onChange={(e) => setGelInputs({...gelInputs, bufferType: e.target.value})} className="w-full bg-[#0a080f] border border-[#322154] p-2 text-white text-sm animate-fade-in" />
                       </div>
                     </div>
                   )}
@@ -872,18 +871,18 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
                   {selectedType === "Ligation" && (
                     <div className="space-y-3.5">
                       <div className="space-y-1.5 text-left">
-                        <label className="text-[9px] font-mono font-bold uppercase text-slate-400">Vector Plasmid Backbone</label>
-                        <input type="text" value={ligationInputs.vectorName} onChange={(e) => setLigationInputs({...ligationInputs, vectorName: e.target.value})} className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white text-xs" />
+                        <label className="text-[12px] font-mono font-bold text-slate-400">Vector Plasmid Backbone</label>
+                        <input type="text" value={ligationInputs.vectorName} onChange={(e) => setLigationInputs({...ligationInputs, vectorName: e.target.value})} className="w-full bg-[#0a080f] border border-[#322154] p-2 text-white text-sm" />
                       </div>
                       <div className="space-y-1.5 text-left">
-                        <label className="text-[9px] font-mono font-bold uppercase text-slate-400">Insert Fragment Name</label>
-                        <input type="text" value={ligationInputs.insertName} onChange={(e) => setLigationInputs({...ligationInputs, insertName: e.target.value})} className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white text-xs" />
+                        <label className="text-[12px] font-mono font-bold text-slate-400">Insert Fragment Name</label>
+                        <input type="text" value={ligationInputs.insertName} onChange={(e) => setLigationInputs({...ligationInputs, insertName: e.target.value})} className="w-full bg-[#0a080f] border border-[#322154] p-2 text-white text-sm" />
                       </div>
                     </div>
                   )}
 
                   {selectedType !== "PCR" && selectedType !== "Gel Electrophoresis" && selectedType !== "Ligation" && (
-                    <p className="text-[10px] text-slate-400 font-mono italic">
+                    <p className="text-[13px] text-slate-400 font-mono italic">
                       Preloaded default literature values are optimized for this assay standard. Adjust them freely under Custom Mode.
                     </p>
                   )}
@@ -891,7 +890,7 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
                   <button
                     onClick={() => queryMentorText("verify_inputs")}
                     disabled={loadingMentor}
-                    className="w-full py-2 bg-slate-950 border border-[#1A3347] text-[#00C2A8] hover:border-[#00C2A8] text-[10px] font-mono font-bold uppercase transition-all"
+                    className="w-full py-2 bg-slate-950 border border-[#322154] text-[#8b5cf6] hover:border-[#8b5cf6] text-[13px] font-mono font-bold transition-all"
                   >
                     Check Reagent Safety Checks
                   </button>
@@ -899,48 +898,48 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
               )}
 
               {step === 3 && (
-                <div className="space-y-4 animate-fade-in text-xs">
-                  <div className="border-b border-[#1A3347] pb-2 text-left">
-                    <span className="text-[10px] font-mono text-[#7BA3B8] uppercase block">GUIDED PROTOCOL STEP 3</span>
-                    <h4 className="text-sm font-bold text-white uppercase font-display">Thermal Cycle & Physical Control Limits</h4>
+                <div className="space-y-4 animate-fade-in text-sm">
+                  <div className="border-b border-[#322154] pb-2 text-left">
+                    <span className="text-[13px] font-mono text-[#8b5cf6] block">Guided Protocol Step 3</span>
+                    <h4 className="text-base font-bold text-white font-display">Thermal Cycle & Physical Control Limits</h4>
                   </div>
 
                   {selectedType === "PCR" && (
                     <div className="space-y-3">
                       <div className="space-y-1.5 text-left">
-                        <label className="text-[9px] font-mono font-bold uppercase text-slate-400">Primer Annealing Temp (°C)</label>
-                        <input type="text" value={pcrInputs.annealingTemp} onChange={(e) => setPcrInputs({...pcrInputs, annealingTemp: e.target.value})} className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white font-mono text-xs" />
+                        <label className="text-[12px] font-mono font-bold text-slate-400">Primer Annealing Temp (°C)</label>
+                        <input type="text" value={pcrInputs.annealingTemp} onChange={(e) => setPcrInputs({...pcrInputs, annealingTemp: e.target.value})} className="w-full bg-[#0a080f] border border-[#322154] p-2 text-white font-mono text-sm" />
                         <ExplainWhy text="Calculated based on G/C primer ratios to avoid total sequence mismatching." />
                       </div>
                       <div className="space-y-1.5 text-left">
-                        <label className="text-[9px] font-mono font-bold uppercase text-slate-400">Total Cycle Count</label>
-                        <input type="text" value={pcrInputs.cycles} onChange={(e) => setPcrInputs({...pcrInputs, cycles: e.target.value})} className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white font-mono text-xs" />
+                        <label className="text-[12px] font-mono font-bold text-slate-400">Total Cycle Count</label>
+                        <input type="text" value={pcrInputs.cycles} onChange={(e) => setPcrInputs({...pcrInputs, cycles: e.target.value})} className="w-full bg-[#0a080f] border border-[#322154] p-2 text-white font-mono text-sm" />
                       </div>
                     </div>
                   )}
 
                   {selectedType === "Gel Electrophoresis" && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
                       <div className="space-y-1.5 text-left">
-                        <label className="text-[9px] font-mono font-bold uppercase text-slate-400">Voltage (V)</label>
-                        <input type="text" value={gelInputs.voltage} onChange={(e) => setGelInputs({...gelInputs, voltage: e.target.value})} className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white font-mono text-xs animate-fade-in" />
+                        <label className="text-[12px] font-mono font-bold text-slate-400">Voltage (V)</label>
+                        <input type="text" value={gelInputs.voltage} onChange={(e) => setGelInputs({...gelInputs, voltage: e.target.value})} className="w-full bg-[#0a080f] border border-[#322154] p-2 text-white font-mono text-sm animate-fade-in" />
                       </div>
                       <div className="space-y-1.5 text-left">
-                        <label className="text-[9px] font-mono font-bold uppercase text-slate-400">Run Duration</label>
-                        <input type="text" value={gelInputs.runTime} onChange={(e) => setGelInputs({...gelInputs, runTime: e.target.value})} className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-white font-mono text-xs animate-fade-in" />
+                        <label className="text-[12px] font-mono font-bold text-slate-400">Run Duration</label>
+                        <input type="text" value={gelInputs.runTime} onChange={(e) => setGelInputs({...gelInputs, runTime: e.target.value})} className="w-full bg-[#0a080f] border border-[#322154] p-2 text-white font-mono text-sm animate-fade-in" />
                       </div>
                     </div>
                   )}
 
                   {selectedType !== "PCR" && selectedType !== "Gel Electrophoresis" && (
-                    <p className="text-[10px] text-slate-400 font-mono italic">
+                    <p className="text-[13px] text-slate-400 font-mono italic">
                       Lysis/kinetic time schedules pre-calculated. Review full SOP parameters on compilers.
                     </p>
                   )}
 
                   <button
                     onClick={() => queryMentorText("explain_thermo")}
-                    className="w-full py-2 bg-[#0C1F30] border border-[#1A3347] text-white hover:border-[#00C2A8] text-[10px] font-mono font-bold uppercase transition-colors uppercase"
+                    className="w-full py-2 bg-[#322154] border border-[#322154] text-white hover:border-[#8b5cf6] text-[13px] font-mono font-bold transition-colors "
                   >
                     Inspect Melting Thermodynamics
                   </button>
@@ -948,10 +947,10 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
               )}
 
               {step === 4 && (
-                <div className="space-y-4 animate-fade-in text-xs">
-                  <div className="border-b border-[#1A3347] pb-2 text-left">
-                    <span className="text-[10px] font-mono text-[#7BA3B8] uppercase block">GUIDED PROTOCOL STEP 4</span>
-                    <h4 className="text-sm font-bold text-white uppercase font-display">Compile Finished Methodology SOP</h4>
+                <div className="space-y-4 animate-fade-in text-sm">
+                  <div className="border-b border-[#322154] pb-2 text-left">
+                    <span className="text-[13px] font-mono text-[#8b5cf6] block">Guided Protocol Step 4</span>
+                    <h4 className="text-base font-bold text-white font-display">Compile Finished Methodology SOP</h4>
                   </div>
 
                   <p className="text-slate-400 leading-relaxed">
@@ -961,7 +960,7 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
                   <button
                     onClick={handleRunGenerator}
                     disabled={loading}
-                    className="w-full py-3 bg-[#00C2A8] text-slate-950 hover:bg-[#00C2A8]/90 font-mono font-extrabold uppercase text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                    className="w-full py-3 bg-[#8b5cf6] text-slate-950 hover:bg-[#8b5cf6]/90 font-mono font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
                   >
                     {loading ? (
                       <>
@@ -989,12 +988,12 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
           
           {/* Scientific recommendations alert banner */}
           {mentorFeedback && (
-            <div className="bg-[#071420] border border-[#C8963E]/40 p-4 shrink-0 text-left animate-fade-in space-y-2 border-l-4 border-l-[#C8963E]">
-              <div className="flex items-center gap-1.5 font-bold text-[#C8963E] uppercase font-mono text-[9px] tracking-widest leading-none">
+            <div className="bg-[#1f1634] border border-[#a3e635]/40 p-4 shrink-0 text-left animate-fade-in space-y-2 border-l-4 border-l-[#a3e635]">
+              <div className="flex items-center gap-1.5 font-bold text-[#a3e635] font-mono text-[12px] tracking-widest leading-none">
                 <AlertCircle className="w-3.5 h-3.5" />
                 Helix Advisor Guidance
               </div>
-              <div className="text-slate-200 text-xs leading-relaxed font-sans whitespace-pre-wrap">
+              <div className="text-slate-200 text-sm leading-relaxed font-sans whitespace-pre-wrap">
                 {mentorFeedback}
               </div>
             </div>
@@ -1002,20 +1001,20 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
 
           {/* Render compiled protocol output */}
           {markdownOutput ? (
-            <div className="bg-[#071420] border-2 border-[#1A3347] p-6 space-y-4 animate-fade-in">
-              <div className="flex justify-between items-center pb-2.5 border-b border-[#1A3347]">
-                <h3 className="font-bold text-white text-xs font-mono uppercase tracking-widest flex items-center gap-1.5">
-                  <FileText className="w-4 h-4 text-[#00C2A8]" />
+            <div className="bg-[#1f1634] border-2 border-[#322154] p-6 space-y-4 animate-fade-in">
+              <div className="flex justify-between items-center pb-2.5 border-b border-[#322154]">
+                <h3 className="font-bold text-white text-sm font-mono tracking-widest flex items-center gap-1.5">
+                  <FileText className="w-4 h-4 text-[#8b5cf6]" />
                   Authorized Procedural SOP
                 </h3>
                 
-                <span className="text-[9px] bg-emerald-500/15 border border-emerald-500/25 text-emerald-400 font-mono py-0.5 px-2 font-bold uppercase">
+                <span className="text-[12px] bg-emerald-500/15 border border-emerald-500/25 text-emerald-400 font-mono py-0.5 px-2 font-bold ">
                   CALIBRATED
                 </span>
               </div>
 
               {/* MD Output */}
-              <div className="bg-[#020B12] p-5 border border-[#1A3347] max-h-[500px] overflow-y-auto scrollbar-thin select-text text-left prose prose-sm prose-invert max-w-none text-xs leading-relaxed space-y-3 font-sans">
+              <div className="bg-[#0a080f] p-5 border border-[#322154] max-h-[500px] overflow-y-auto scrollbar-thin select-text text-left prose prose-sm prose-invert max-w-none text-sm leading-relaxed space-y-3 font-sans">
                 <MarkdownRenderer>{markdownOutput}</MarkdownRenderer>
                 <CitationStrip citations={protocolCitations} />
               </div>
@@ -1030,9 +1029,9 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
 
               {/* Flowchart Visualization */}
               {(flowchartData || flowchartLoading) && (
-                <div className="bg-[#0A1628] border border-[#1A3347] p-4">
+                <div className="bg-[#0A1628] border border-[#322154] p-4">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-[10px] font-mono font-bold text-[#00C2A8] uppercase tracking-widest">
+                    <span className="text-[13px] font-mono font-bold text-[#8b5cf6] tracking-widest">
                       <GitBranch className="w-3.5 h-3.5 inline mr-1" />Protocol Flowchart
                     </span>
                     <div className="flex gap-1.5">
@@ -1040,13 +1039,13 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
                         <>
                           <button
                             onClick={handleCopySvg}
-                            className="text-[9px] font-mono text-[#7BA3B8] hover:text-white flex items-center gap-1 border border-[#1A3347] px-2 py-1 cursor-pointer"
+                            className="text-[12px] font-mono text-[#8b5cf6] hover:text-white flex items-center gap-1 border border-[#322154] px-2 py-1 cursor-pointer"
                           >
                             <Copy className="w-3 h-3" /> Copy SVG
                           </button>
                           <button
                             onClick={handleExportSvg}
-                            className="text-[9px] font-mono text-[#00C2A8] hover:text-teal-300 flex items-center gap-1 border border-[#00C2A8]/30 px-2 py-1 cursor-pointer"
+                            className="text-[12px] font-mono text-[#8b5cf6] hover:text-[#c4b5fd] flex items-center gap-1 border border-[#8b5cf6]/30 px-2 py-1 cursor-pointer"
                           >
                             <Image className="w-3 h-3" /> Export SVG
                           </button>
@@ -1055,7 +1054,7 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
                     </div>
                   </div>
                   {flowchartLoading ? (
-                    <div className="flex items-center justify-center h-[150px] text-[10px] text-[#7BA3B8] font-mono">
+                    <div className="flex items-center justify-center h-[150px] text-[13px] text-[#8b5cf6] font-mono">
                       <RefreshCw className="w-4 h-4 animate-spin mr-2" /> Generating flowchart...
                     </div>
                   ) : flowchartData ? (
@@ -1064,30 +1063,30 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
                     </div>
                   ) : null}
                   {flowchartError && (
-                    <p className="text-[10px] text-red-400 mt-2">{flowchartError}</p>
+                    <p className="text-[13px] text-red-400 mt-2">{flowchartError}</p>
                   )}
                 </div>
               )}
 
               {/* Reagent Summary Card */}
               {reagentItems.length > 0 && (
-                <div className="bg-[#0A1628] border border-[#1A3347] p-4">
-                  <span className="text-[10px] font-mono font-bold text-[#00C2A8] uppercase tracking-widest block mb-3 flex items-center gap-1.5">
+                <div className="bg-[#0A1628] border border-[#322154] p-4">
+                  <span className="text-[13px] font-mono font-bold text-[#8b5cf6] tracking-widest block mb-3 flex items-center gap-1.5">
                     <Beaker className="w-3.5 h-3.5" /> Materials at a Glance
                   </span>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-xs font-mono">
+                    <table className="w-full text-sm font-mono">
                       <thead>
-                        <tr className="border-b border-[#1A3347] text-[#7BA3B8] text-[9px] uppercase">
+                        <tr className="border-b border-[#322154] text-[#8b5cf6] text-[12px] ">
                           <th className="py-1.5 pr-2 text-left font-bold">Reagent</th>
                           <th className="py-1.5 px-2 text-left font-bold">Amount</th>
                           <th className="py-1.5 pl-2 text-left font-bold">Notes</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#1A3347]/40">
+                      <tbody className="divide-y divide-[#322154]/40">
                         {reagentItems.map((item, i) => (
                           <tr key={i} className="text-white">
-                            <td className="py-1.5 pr-2 text-[#00C2A8]">{item.reagent}</td>
+                            <td className="py-1.5 pr-2 text-[#8b5cf6]">{item.reagent}</td>
                             <td className="py-1.5 px-2 font-bold">{item.amount}</td>
                             <td className="py-1.5 pl-2 text-[#94A3B8]">{item.notes}</td>
                           </tr>
@@ -1109,9 +1108,9 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
               )}
 
               {/* Troubleshooting Decision Tree */}
-              <div className="bg-[#0A1628] border border-[#C8963E]/30 p-4 space-y-3">
+              <div className="bg-[#0A1628] border border-[#a3e635]/30 p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono font-bold text-[#C8963E] uppercase tracking-widest flex items-center gap-1.5">
+                  <span className="text-[13px] font-mono font-bold text-[#a3e635] tracking-widest flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5" /> Troubleshooting Decision Tree
                   </span>
                 </div>
@@ -1121,7 +1120,7 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
                     value={troubleSymptoms}
                     onChange={(e) => setTroubleSymptoms(e.target.value)}
                     placeholder="Describe your issue — e.g. 'no bands on gel'..."
-                    className="flex-1 bg-[#020B12] border border-[#1A3347] p-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-[#C8963E] font-mono"
+                    className="flex-1 bg-[#0a080f] border border-[#322154] p-2 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-[#a3e635] font-mono"
                   />
                   <button
                     onClick={async () => {
@@ -1145,23 +1144,23 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
                       setTroubleTreeLoading(false);
                     }}
                     disabled={troubleTreeLoading || !troubleSymptoms.trim()}
-                    className="px-3 py-2 bg-[#C8963E] hover:bg-amber-500 text-slate-950 font-bold text-[10px] font-mono uppercase transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                    className="px-3 py-2 bg-[#a3e635] hover:bg-amber-500 text-slate-950 font-bold text-[13px] font-mono transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40"
                   >
                     <Wrench className="w-3.5 h-3.5" />
                     Diagnose
                   </button>
                 </div>
                 {troubleTreeLoading && (
-                  <div className="flex items-center justify-center h-[100px] text-[10px] text-[#C8963E] font-mono">
+                  <div className="flex items-center justify-center h-[100px] text-[13px] text-[#a3e635] font-mono">
                     <RefreshCw className="w-4 h-4 animate-spin mr-2" /> Building diagnostic tree...
                   </div>
                 )}
                 {troubleTreeData && (
-                  <div className="overflow-x-auto bg-[#020B12] border border-[#1A3347] p-3 mt-2">
+                  <div className="overflow-x-auto bg-[#0a080f] border border-[#322154] p-3 mt-2">
                     <svg width={500} height={troubleTreeData.nodes.length * 70 + 40} viewBox={`0 0 500 ${troubleTreeData.nodes.length * 70 + 40}`} style={{ maxWidth: '100%', height: 'auto' }}>
                       <defs>
                         <marker id="trouble-arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-                          <polygon points="0 0, 10 3.5, 0 7" fill="#C8963E" />
+                          <polygon points="0 0, 10 3.5, 0 7" fill="#a3e635" />
                         </marker>
                       </defs>
                       {troubleTreeData.edges.map((edge, ei) => {
@@ -1170,15 +1169,15 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
                         if (from < 0 || to < 0) return null;
                         return (
                           <line key={`te-${ei}`} x1={250} y1={from * 70 + 50} x2={250} y2={to * 70 + 30}
-                            stroke="#C8963E" strokeWidth="1.5" markerEnd="url(#trouble-arrow)" strokeDasharray="4 3" />
+                            stroke="#a3e635" strokeWidth="1.5" markerEnd="url(#trouble-arrow)" strokeDasharray="4 3" />
                         );
                       })}
                       {troubleTreeData.nodes.map((node, ni) => (
                         <g key={`tn-${ni}`} style={{ animationDelay: `${ni * 0.15}s` }} className="fn-node">
                           <rect x={node.type === 'decision' ? 160 : 200} y={ni * 70 + 20} width={node.type === 'decision' ? 180 : 100} height={36} rx="4" ry="4"
                             fill={node.type === 'decision' ? '#7C3A00' : node.type === 'end' ? '#065F46' : '#0A1628'}
-                            stroke={node.type === 'decision' ? '#C8963E' : '#1A3347'} strokeWidth="1.5" />
-                          <text x={260} y={ni * 70 + 42} fill={node.type === 'decision' ? '#FDE68A' : '#E8F4F8'}
+                            stroke={node.type === 'decision' ? '#a3e635' : '#322154'} strokeWidth="1.5" />
+                          <text x={260} y={ni * 70 + 42} fill={node.type === 'decision' ? '#FDE68A' : '#c4b5fd'}
                             fontSize="10" textAnchor="middle" fontFamily="sans-serif" fontWeight="bold">{node.label}</text>
                         </g>
                       ))}
@@ -1188,50 +1187,50 @@ Identify typical positive/negative controls for this assay and list 3 polite, hi
               </div>
 
               {/* Action Exports */}
-              <div className="flex flex-wrap gap-3 pt-3 border-t border-[#1A3347]">
+              <div className="flex flex-wrap gap-3 pt-3 border-t border-[#322154]">
                 <button
                   onClick={() => handleExport("LaTeX")}
-                  className="p-2 bg-[#0C1F30] border border-[#1A3347] text-white hover:border-[#00C2A8] text-[10px] font-mono font-bold uppercase transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="p-2 bg-[#322154] border border-[#322154] text-white hover:border-[#8b5cf6] text-[13px] font-mono font-bold transition-all flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Download className="w-3.5 h-3.5 text-[#00C2A8]" />
+                  <Download className="w-3.5 h-3.5 text-[#8b5cf6]" />
                   LaTeX Export
                 </button>
                 <button
                   onClick={() => handleExport("Word")}
-                  className="p-2 bg-[#0C1F30] border border-[#1A3347] text-white hover:border-[#00C2A8] text-[10px] font-mono font-bold uppercase transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="p-2 bg-[#322154] border border-[#322154] text-white hover:border-[#8b5cf6] text-[13px] font-mono font-bold transition-all flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Download className="w-3.5 h-3.5 text-[#00C2A8]" />
+                  <Download className="w-3.5 h-3.5 text-[#8b5cf6]" />
                   Word Document
                 </button>
                 <button
                   onClick={handleExportSvg}
                   disabled={!flowchartData}
-                  className="p-2 bg-[#0C1F30] border border-[#1A3347] text-white hover:border-[#00C2A8] text-[10px] font-mono font-bold uppercase transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
+                  className="p-2 bg-[#322154] border border-[#322154] text-white hover:border-[#8b5cf6] text-[13px] font-mono font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
                 >
-                  <Image className="w-3.5 h-3.5 text-[#00C2A8]" />
+                  <Image className="w-3.5 h-3.5 text-[#8b5cf6]" />
                   Export SVG
                 </button>
                 <button
                   onClick={handleExportPdf}
-                  className="p-2 bg-[#0C1F30] border border-[#1A3347] text-white hover:border-[#00C2A8] text-[10px] font-mono font-bold uppercase transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="p-2 bg-[#322154] border border-[#322154] text-white hover:border-[#8b5cf6] text-[13px] font-mono font-bold transition-all flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Printer className="w-3.5 h-3.5 text-[#00C2A8]" />
+                  <Printer className="w-3.5 h-3.5 text-[#8b5cf6]" />
                   Print / PDF
                 </button>
               </div>
             </div>
           ) : (
-            <div className="p-12 text-center bg-[#071420]/35 border-2 border-dashed border-[#1A3347] flex flex-col justify-center items-center h-full min-h-[350px]">
+            <div className="p-12 text-center bg-[#1f1634]/35 border-2 border-dashed border-[#322154] flex flex-col justify-center items-center h-full min-h-[350px]">
               <FileText className="w-10 h-10 text-slate-600 mb-4 opacity-50" />
-              <span className="text-white text-xs font-bold font-mono uppercase tracking-widest">Procedural Guide Inactive</span>
-              <p className="text-[#7BA3B8] text-[10px] max-w-sm mt-2 leading-relaxed">
+              <span className="text-white text-sm font-bold font-mono tracking-widest">Procedural Guide Inactive</span>
+              <p className="text-[#8b5cf6] text-[13px] max-w-sm mt-2 leading-relaxed">
                 Click on "Custom Assay Prompt" to write any protocol guidelines, or complete the visual wizard steps of our pre-populated standard templates.
               </p>
             </div>
           )}
 
           {pastedStatus && (
-            <div className="p-3 bg-[#0C1F30] border border-[#1A3347] text-[#00C2A8] text-[10.5px] rounded-none font-mono text-center">
+            <div className="p-3 bg-[#322154] border border-[#322154] text-[#8b5cf6] text-[13px] rounded-none font-mono text-center">
               {pastedStatus}
             </div>
           )}

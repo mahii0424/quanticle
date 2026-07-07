@@ -28,6 +28,16 @@ interface ResearchQuestion {
   pmid: string | null;
 }
 
+// Small bracket-cornered dial readout — replaces the generic rounded-pill score badge.
+function ScoreDial({ label, value, symbol }: { label: string; value: number; symbol: string }) {
+  const tone = value >= 4 ? "text-[#a3e635] border-[#a3e635]/40" : value >= 3 ? "text-[#c4b5fd] border-[#c4b5fd]/30" : "text-nt-text-muted border-nt-border";
+  return (
+    <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 border font-mono text-[12px] font-bold ${tone}`}>
+      {symbol} {value}/5 {label}
+    </span>
+  );
+}
+
 export default function ResearchQuestionGenerator() {
   const { accessToken } = useAuth();
   const [topic, setTopic] = useState("");
@@ -114,18 +124,6 @@ export default function ResearchQuestionGenerator() {
     }
   };
 
-  const getScoreColor = (score: number): string => {
-    if (score >= 4) return "text-emerald-400";
-    if (score >= 3) return "text-amber-400";
-    return "text-slate-400";
-  };
-
-  const getScoreBg = (score: number): string => {
-    if (score >= 4) return "bg-emerald-500/10 border-emerald-500/30";
-    if (score >= 3) return "bg-amber-500/10 border-amber-500/30";
-    return "bg-slate-800/50 border-slate-700/30";
-  };
-
   const toggleExpand = (index: number) => {
     setExpandedSet(prev => {
       const next = new Set(prev);
@@ -149,59 +147,65 @@ export default function ResearchQuestionGenerator() {
 
   return (
     <div className="space-y-6 animate-fade-in text-left">
-      {/* Header */}
-      <div className="p-6 bg-[#071420] border-2 border-[#1A3347] rounded-xl">
-        <h2 className="text-xl font-bold text-white flex items-center gap-2">
-          <Lightbulb className="w-5 h-5 text-amber-400" />
-          AI Research Question Generator
+      {/* Console header — brass corner brackets instead of a generic card */}
+      <div className="relative border border-nt-border bg-nt-surface px-6 py-5">
+        <span className="absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-[#a3e635]" />
+        <span className="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-[#a3e635]" />
+        <span className="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-[#a3e635]" />
+        <span className="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-[#a3e635]" />
+        <p className="text-[13px] font-mono font-bold tracking-widest text-[#a3e635] flex items-center gap-1.5 mb-1.5">
+          <Lightbulb className="w-3 h-3" /> Module — Research Questions
+        </p>
+        <h2 className="text-2xl font-black text-nt-text font-display tracking-tight">
+          Question Generator
         </h2>
-        <p className="text-slate-400 text-xs mt-1 leading-relaxed">
-          Generate 10 novel, scored research questions with cited evidence from PubMed — covering feasibility, novelty, and impact. Turn your best question into a full research project with one click.
+        <p className="text-nt-text-sec text-sm mt-1 leading-relaxed max-w-2xl">
+          Generate ten novel, scored research questions with cited evidence from PubMed — ranked on feasibility, novelty, and impact. Convert your strongest lead into a full project in one click.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Input Panel */}
         <div className="lg:col-span-4 space-y-4">
-          <div className="bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4 h-fit">
-            <div className="pb-3 border-b border-[#1A3347]">
-              <h3 className="font-semibold text-slate-200 text-xs uppercase font-mono tracking-wider flex items-center gap-1.5">
-                <Target className="w-4 h-4 text-amber-400" />
+          <div className="bg-nt-surface border border-nt-border p-5 space-y-4 h-fit">
+            <div className="pb-3 border-b border-nt-border">
+              <h3 className="font-bold text-nt-text text-[13px] font-mono tracking-widest flex items-center gap-1.5">
+                <Target className="w-3.5 h-3.5 text-[#a3e635]" />
                 Research Parameters
               </h3>
             </div>
 
-            <div className="space-y-3 text-xs">
+            <div className="space-y-3 text-sm">
               <div>
-                <label className="block text-[10px] font-mono font-bold text-slate-400 uppercase mb-1.5">
-                  1. Research Topic or Area <span className="text-rose-400">*</span>
+                <label className="block text-[13px] font-mono font-bold text-nt-text-muted mb-1.5">
+                  01 · Research Topic or Area <span className="text-rose-400">*</span>
                 </label>
                 <textarea
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   placeholder="e.g. The effect of microplastics on marine bacterial communities"
                   rows={3}
-                  className="w-full bg-[#020B12] border border-[#1A3347] p-2.5 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-amber-500/50 text-xs font-sans leading-relaxed"
+                  className="w-full bg-nt-bg border border-nt-border p-2.5 text-nt-text placeholder-nt-text-muted focus:outline-none focus:border-[#a3e635]/60 text-sm font-sans leading-relaxed"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-mono font-bold text-slate-400 uppercase mb-1.5">
-                  2. Research Goal (Optional)
+                <label className="block text-[13px] font-mono font-bold text-nt-text-muted mb-1.5">
+                  02 · Research Goal <span className="normal-case text-nt-text-muted">(optional)</span>
                 </label>
                 <textarea
                   value={goal}
                   onChange={(e) => setGoal(e.target.value)}
                   placeholder="e.g. I want to design a science fair project that tests how plastic particles affect ocean bacteria growth"
                   rows={2}
-                  className="w-full bg-[#020B12] border border-[#1A3347] p-2.5 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-amber-500/50 text-xs font-sans leading-relaxed"
+                  className="w-full bg-nt-bg border border-nt-border p-2.5 text-nt-text placeholder-nt-text-muted focus:outline-none focus:border-[#a3e635]/60 text-sm font-sans leading-relaxed"
                 />
               </div>
 
               <button
                 onClick={handleGenerate}
                 disabled={loading || !topic.trim()}
-                className="w-full py-2.5 bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow"
+                className="w-full py-2.5 bg-[#a3e635] hover:bg-[#b3ef52] disabled:opacity-30 text-[#0a080f] font-black text-sm tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 {loading ? (
                   <>
@@ -218,7 +222,7 @@ export default function ResearchQuestionGenerator() {
             </div>
 
             {error && (
-              <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-xs text-rose-300 flex items-start gap-2">
+              <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-sm text-rose-300 flex items-start gap-2">
                 <AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -227,7 +231,7 @@ export default function ResearchQuestionGenerator() {
 
           {/* Project Created Success */}
           {projectCreated && (
-            <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 flex items-center gap-2 animate-fade-in">
+            <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 text-sm text-emerald-300 flex items-center gap-2 animate-fade-in">
               <CheckCircle className="w-3.5 h-3.5 shrink-0" />
               <span>Project created: "{projectCreated}..."</span>
             </div>
@@ -235,14 +239,14 @@ export default function ResearchQuestionGenerator() {
 
           {/* Follow-up questions */}
           {followUps.length > 0 && (
-            <div className="bg-[#071420] border border-[#1A3347] p-4 space-y-2">
-              <h4 className="text-[9px] font-mono font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+            <div className="bg-nt-surface border border-nt-border p-4 space-y-2">
+              <h4 className="text-[12px] font-mono font-bold tracking-widest text-[#a3e635] flex items-center gap-1.5">
                 <TrendingUp className="w-3 h-3" />
                 Follow-Up Questions
               </h4>
               <ul className="space-y-1.5">
                 {followUps.map((q, i) => (
-                  <li key={i} className="text-[11px] text-slate-400 font-sans pl-3 border-l-2 border-amber-500/30 leading-relaxed">
+                  <li key={i} className="text-[14px] text-nt-text-sec font-sans pl-3 border-l-2 border-[#a3e635]/30 leading-relaxed">
                     {q}
                   </li>
                 ))}
@@ -252,24 +256,24 @@ export default function ResearchQuestionGenerator() {
 
           {/* Citations */}
           {citations.length > 0 && (
-            <div className="bg-[#071420] border border-[#1A3347] p-4 space-y-2">
-              <h4 className="text-[9px] font-mono font-bold uppercase tracking-wider text-teal-400 flex items-center gap-1.5">
+            <div className="bg-nt-surface border border-nt-border p-4 space-y-2">
+              <h4 className="text-[12px] font-mono font-bold tracking-widest text-[#c4b5fd] flex items-center gap-1.5">
                 <BookOpen className="w-3 h-3" />
                 Cited Sources ({citations.length})
               </h4>
               <ul className="space-y-1 max-h-40 overflow-y-auto">
                 {citations.map((c: any, i: number) => (
-                  <li key={i} className="text-[10px] text-slate-500 font-sans leading-relaxed">
+                  <li key={i} className="text-[13px] text-nt-text-muted font-sans leading-relaxed">
                     <a
                       href={c.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-teal-400 transition-colors inline-flex items-center gap-1"
+                      className="hover:text-[#c4b5fd] transition-colors inline-flex items-center gap-1"
                     >
                       {c.title || `PMID ${c.pmid}`}
                       <ExternalLink className="w-2.5 h-2.5 inline" />
                     </a>
-                    <span className="block text-[9px] text-slate-600">{c.authors} ({c.year})</span>
+                    <span className="block text-[12px] text-nt-text-muted/70">{c.authors} ({c.year})</span>
                   </li>
                 ))}
               </ul>
@@ -282,13 +286,13 @@ export default function ResearchQuestionGenerator() {
           {questions.length > 0 ? (
             <div className="space-y-3">
               {/* Controls bar */}
-              <div className="flex items-center justify-between bg-[#071420] border border-[#1A3347] px-4 py-2">
-                <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">
-                  <span className="text-amber-400">{questions.length}</span> Questions Generated
+              <div className="flex items-center justify-between bg-nt-surface border border-nt-border px-4 py-2">
+                <span className="text-[13px] font-mono font-bold text-nt-text-muted tracking-widest">
+                  <span className="text-[#a3e635]">{questions.length}</span> Questions Generated
                 </span>
                 <button
                   onClick={toggleExpandAll}
-                  className="text-[9px] font-mono font-bold uppercase text-slate-500 hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
+                  className="text-[12px] font-mono font-bold text-nt-text-muted hover:text-nt-text transition-colors flex items-center gap-1 cursor-pointer"
                 >
                   <Layers className="w-3 h-3" />
                   {allExpanded ? "Collapse All" : "Expand All"}
@@ -299,43 +303,37 @@ export default function ResearchQuestionGenerator() {
               {questions.map((q, i) => (
                 <div
                   key={i}
-                  className="bg-[#071420] border border-[#1A3347] hover:border-amber-500/30 transition-all overflow-hidden"
+                  className="bg-nt-surface border border-nt-border hover:border-[#a3e635]/40 transition-all overflow-hidden"
                 >
                   {/* Question Header */}
                   <button
                     onClick={() => toggleExpand(i)}
-                    className="w-full flex items-start gap-3 p-4 text-left cursor-pointer hover:bg-[#0C1F30]/50 transition-colors"
+                    className="w-full flex items-start gap-3 p-4 text-left cursor-pointer hover:bg-nt-elevated/40 transition-colors"
                   >
-                    <span className="w-6 h-6 bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center text-[10px] font-bold font-mono shrink-0 mt-0.5">
+                    <span className="w-6 h-6 bg-[#a3e635]/10 border border-[#a3e635]/40 text-[#a3e635] flex items-center justify-center text-[13px] font-bold font-mono shrink-0 mt-0.5">
                       {i + 1}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-white leading-snug">
+                      <p className="text-base font-semibold text-nt-text leading-snug">
                         {q.question}
                       </p>
-                      {/* Score badges */}
+                      {/* Score dials */}
                       <div className="flex items-center gap-2 mt-2 flex-wrap">
-                        <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 border ${getScoreBg(q.feasibility)} ${getScoreColor(q.feasibility)}`}>
-                          ⚡ {q.feasibility}/5 Feasibility
-                        </span>
-                        <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 border ${getScoreBg(q.novelty)} ${getScoreColor(q.novelty)}`}>
-                          ✦ {q.novelty}/5 Novelty
-                        </span>
-                        <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 border ${getScoreBg(q.impact)} ${getScoreColor(q.impact)}`}>
-                          ● {q.impact}/5 Impact
-                        </span>
+                        <ScoreDial label="Feasibility" value={q.feasibility} symbol="" />
+                        <ScoreDial label="Novelty" value={q.novelty} symbol="" />
+                        <ScoreDial label="Impact" value={q.impact} symbol="●" />
                         {q.pmid && (
                           <a
                             href={`https://pubmed.ncbi.nlm.nih.gov/${q.pmid}/`}
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="text-[9px] font-mono text-teal-500 hover:text-teal-300 transition-colors inline-flex items-center gap-1"
+                            className="text-[12px] font-mono text-[#c4b5fd] hover:text-nt-text transition-colors inline-flex items-center gap-1"
                           >
                             PMID:{q.pmid} <ExternalLink className="w-2.5 h-2.5" />
                           </a>
                         )}
-                        <span className="text-[9px] font-mono text-slate-600 ml-auto">
+                        <span className="text-[12px] font-mono text-nt-text-muted ml-auto">
                           {expandedSet.has(i) ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
                         </span>
                       </div>
@@ -344,40 +342,40 @@ export default function ResearchQuestionGenerator() {
 
                   {/* Expanded Details */}
                   {expandedSet.has(i) && (
-                    <div className="border-t border-[#1A3347] px-4 py-3 space-y-3 animate-fade-in bg-[#020B12]/50">
+                    <div className="border-t border-nt-border px-4 py-3 space-y-3 animate-fade-in bg-nt-bg/50">
                       {q.methods && (
                         <div>
-                          <h5 className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-1">
+                          <h5 className="text-[12px] font-mono font-bold tracking-widest text-nt-text-muted mb-1">
                             Suggested Methods
                           </h5>
-                          <p className="text-[11px] text-slate-300 leading-relaxed">{q.methods}</p>
+                          <p className="text-[14px] text-nt-text-sec leading-relaxed">{q.methods}</p>
                         </div>
                       )}
                       {q.citation_context && (
                         <div>
-                          <h5 className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-1">
+                          <h5 className="text-[12px] font-mono font-bold tracking-widest text-nt-text-muted mb-1">
                             Scientific Context
                           </h5>
-                          <p className="text-[11px] text-slate-400 leading-relaxed italic">
+                          <p className="text-[14px] text-nt-text-sec/80 leading-relaxed italic">
                             {q.citation_context}
                           </p>
                         </div>
                       )}
                       {q.pmid && citationMap.has(q.pmid) && (
                         <div>
-                          <h5 className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-1">
+                          <h5 className="text-[12px] font-mono font-bold tracking-widest text-nt-text-muted mb-1">
                             Source Paper
                           </h5>
-                          <p className="text-[10px] text-teal-400">
+                          <p className="text-[13px] text-[#c4b5fd]">
                             {citationMap.get(q.pmid)?.title || `PMID ${q.pmid}`}
-                            <span className="text-slate-500"> — {citationMap.get(q.pmid)?.authors} ({citationMap.get(q.pmid)?.year})</span>
+                            <span className="text-nt-text-muted"> — {citationMap.get(q.pmid)?.authors} ({citationMap.get(q.pmid)?.year})</span>
                           </p>
                         </div>
                       )}
                       <button
                         onClick={() => handleCreateProject(q, i)}
                         disabled={creatingProject === i}
-                        className="w-full py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white text-[10px] font-mono font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="w-full py-2 bg-nt-primary hover:bg-nt-secondary disabled:opacity-30 text-black text-[13px] font-mono font-bold tracking-widest transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         {creatingProject === i ? (
                           <>
@@ -397,23 +395,23 @@ export default function ResearchQuestionGenerator() {
               ))}
 
               {/* Overall Score Summary */}
-              <div className="bg-[#071420] border border-[#1A3347] p-4 flex items-center justify-between">
-                <div className="flex items-center gap-4 text-[10px] font-mono">
-                  <span className="text-slate-500">Average Scores:</span>
+              <div className="bg-nt-surface border border-nt-border p-4 flex items-center justify-between flex-wrap gap-3">
+                <div className="flex items-center gap-4 text-[13px] font-mono flex-wrap">
+                  <span className="text-nt-text-muted tracking-widest">Average Scores:</span>
                   <span className="text-emerald-400 font-bold">
                     Feasibility: {(questions.reduce((a, q) => a + q.feasibility, 0) / questions.length).toFixed(1)}
                   </span>
-                  <span className="text-amber-400 font-bold">
+                  <span className="text-[#a3e635] font-bold">
                     Novelty: {(questions.reduce((a, q) => a + q.novelty, 0) / questions.length).toFixed(1)}
                   </span>
-                  <span className="text-blue-400 font-bold">
+                  <span className="text-[#c4b5fd] font-bold">
                     Impact: {(questions.reduce((a, q) => a + q.impact, 0) / questions.length).toFixed(1)}
                   </span>
                 </div>
                 <button
                   onClick={handleGenerate}
                   disabled={loading || !topic.trim()}
-                  className="px-3 py-1.5 bg-amber-500/10 border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 text-[9px] font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1.5 bg-[#a3e635]/10 border border-[#a3e635]/40 text-[#a3e635] hover:bg-[#a3e635]/20 text-[12px] font-mono font-bold tracking-widest transition-all flex items-center gap-1 cursor-pointer"
                 >
                   <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} />
                   Regenerate
@@ -421,11 +419,11 @@ export default function ResearchQuestionGenerator() {
               </div>
             </div>
           ) : (
-            <div className="bg-[#071420]/30 border-2 border-dashed border-[#1A3347] h-full min-h-[500px] flex flex-col items-center justify-center p-8 text-center">
-              <Crosshair className="w-12 h-12 text-amber-500/40 mb-3" />
-              <h4 className="text-xs font-mono uppercase tracking-wider text-white">Question Generator Ready</h4>
-              <p className="text-slate-500 text-[10px] max-w-sm mt-1 leading-relaxed">
-                Enter a research topic on the left and click "Generate Research Questions" to get 10 scored, evidence-backed questions to kickstart your next project.
+            <div className="bg-nt-surface/30 border-2 border-dashed border-nt-border h-full min-h-[500px] flex flex-col items-center justify-center p-8 text-center">
+              <Crosshair className="w-12 h-12 text-[#a3e635]/40 mb-3" />
+              <h4 className="text-sm font-mono tracking-widest text-nt-text">Generator Standing By</h4>
+              <p className="text-nt-text-muted text-[13px] max-w-sm mt-1 leading-relaxed">
+                Enter a research topic on the left and generate ten scored, evidence-backed questions to kickstart your next project.
               </p>
             </div>
           )}

@@ -2,7 +2,7 @@ import React, { useState, useMemo } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { apiFetch } from "../lib/apiFetch";
 import SonarLoader from "./SonarLoader";
-import { Search, FileText, CheckCircle, AlertTriangle, ExternalLink, Download, BookOpen, ChevronDown, ChevronRight, Sparkles } from "lucide-react";
+import { Search, FileText, CheckCircle, AlertTriangle, ExternalLink, Download, BookOpen, ChevronDown, ChevronRight, Sparkles, RefreshCw } from "lucide-react";
 import CitationStrip from "./CitationStrip";
 import { FollowUpChips } from "./AIResponseRenderer";
 
@@ -104,7 +104,6 @@ export default function LiteratureReview() {
 
       setStep("done");
       setResult(data);
-      window.dispatchEvent(new CustomEvent('quanticle-xp', { detail: { action: 'literature_review' } }));
     } catch (err: any) {
       console.error("[LiteratureReview] Error:", err);
       setError(err.message || "Failed to generate literature review.");
@@ -163,10 +162,10 @@ export default function LiteratureReview() {
   const getPipelineStatus = () => {
     switch (step) {
       case "planning": return { label: "Planning review scope...", icon: <Search className="w-4 h-4 animate-pulse" />, color: "text-nt-primary" };
-      case "searching": return { label: "Searching PubMed databases...", icon: <FileText className="w-4 h-4 animate-pulse" />, color: "text-[#4A9EBF]" };
-      case "synthesizing": return { label: "Synthesizing evidence...", icon: <Sparkles className="w-4 h-4 animate-pulse" />, color: "text-[#C8963E]" };
-      case "verifying": return { label: "Verifying claims...", icon: <CheckCircle className="w-4 h-4 animate-pulse" />, color: "text-[#00C2A8]" };
-      case "done": return { label: "Review complete", icon: <CheckCircle className="w-4 h-4" />, color: "text-[#00C2A8]" };
+      case "searching": return { label: "Searching PubMed databases...", icon: <FileText className="w-4 h-4 animate-pulse" />, color: "text-[#c4b5fd]" };
+      case "synthesizing": return { label: "Synthesizing evidence...", icon: <Sparkles className="w-4 h-4 animate-pulse" />, color: "text-[#a3e635]" };
+      case "verifying": return { label: "Verifying claims...", icon: <CheckCircle className="w-4 h-4 animate-pulse" />, color: "text-[#8b5cf6]" };
+      case "done": return { label: "Review complete", icon: <CheckCircle className="w-4 h-4" />, color: "text-[#8b5cf6]" };
       case "error": return { label: "Review failed", icon: <AlertTriangle className="w-4 h-4" />, color: "text-rose-400" };
       default: return { label: "Ready", icon: null, color: "" };
     }
@@ -176,50 +175,52 @@ export default function LiteratureReview() {
 
   const getVerdictBadge = (verdict: string) => {
     switch (verdict) {
-      case "supported": return <span className="text-[10px] px-1.5 py-0.5 bg-emerald-900/40 text-emerald-400 border border-emerald-700/50 font-mono">SUPPORTED</span>;
-      case "unsupported": return <span className="text-[10px] px-1.5 py-0.5 bg-rose-900/40 text-rose-400 border border-rose-700/50 font-mono">UNSUPPORTED</span>;
-      case "inferred": return <span className="text-[10px] px-1.5 py-0.5 bg-amber-900/40 text-amber-400 border border-amber-700/50 font-mono">INFERRED</span>;
-      default: return <span className="text-[10px] px-1.5 py-0.5 bg-nt-border text-nt-text-muted font-mono">{verdict}</span>;
+      case "supported": return <span className="text-[13px] px-1.5 py-0.5 bg-emerald-900/40 text-emerald-400 border border-emerald-700/50 font-mono">Supported</span>;
+      case "unsupported": return <span className="text-[13px] px-1.5 py-0.5 bg-rose-900/40 text-rose-400 border border-rose-700/50 font-mono">Unsupported</span>;
+      case "inferred": return <span className="text-[13px] px-1.5 py-0.5 bg-amber-900/40 text-amber-400 border border-amber-700/50 font-mono">Inferred</span>;
+      default: return <span className="text-[13px] px-1.5 py-0.5 bg-nt-border text-nt-text-muted font-mono">{verdict}</span>;
     }
   };
 
   return (
     <div className="space-y-6 font-sans">
-      {/* Header */}
-      <div className="flex items-center justify-between border-b border-nt-border pb-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-[#4A9EBF]" />
-            <h2 className="text-sm font-black text-white uppercase font-display tracking-tight">Literature Review</h2>
-          </div>
-          <p className="text-[11px] text-nt-text-muted mt-0.5">
-            Systematic review with Feynman pipeline — Plan → Search → Synthesize → Verify → Deliver
-          </p>
-        </div>
+      {/* Console header — brass corner brackets instead of a generic card */}
+      <div className="relative border border-nt-border bg-nt-surface px-6 py-5">
+        <span className="absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-[#c4b5fd]" />
+        <span className="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-[#c4b5fd]" />
+        <span className="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-[#c4b5fd]" />
+        <span className="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-[#c4b5fd]" />
+        <p className="text-[13px] font-mono font-bold tracking-widest text-[#c4b5fd] flex items-center gap-1.5 mb-1.5">
+          <BookOpen className="w-3 h-3" /> Module — Literature Review
+        </p>
+        <h2 className="text-2xl font-black text-nt-text font-display tracking-tight">Chart Table</h2>
+        <p className="text-nt-text-sec text-sm mt-1 leading-relaxed max-w-2xl">
+          Systematic review pipeline — Plan → Search → Synthesize → Verify → Deliver.
+        </p>
       </div>
 
       {/* Input Form */}
       <form onSubmit={handleSubmit} className="space-y-4 bg-nt-surface border border-nt-border p-5">
         <div className="space-y-2">
-          <label className="text-[10px] uppercase font-bold text-nt-text-muted font-mono tracking-wider">Research Topic or Question</label>
+          <label className="text-[13px] font-bold text-nt-text-muted font-mono tracking-wider">Research Topic or Question</label>
           <textarea
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             placeholder="e.g., The role of gut microbiota in Alzheimer's disease progression"
-            className="w-full bg-nt-bg border border-nt-border px-4 py-3 text-xs text-white placeholder-nt-text-muted focus:border-nt-primary focus:outline-none font-mono min-h-[80px] resize-y"
+            className="w-full bg-nt-bg border border-nt-border px-4 py-3 text-sm text-white placeholder-nt-text-muted focus:border-nt-primary focus:outline-none font-mono min-h-[80px] resize-y"
             disabled={step !== "idle" && step !== "error"}
           />
         </div>
 
         <div className="space-y-2">
-          <label className="text-[10px] uppercase font-bold text-nt-text-muted font-mono tracking-wider">
+          <label className="text-[13px] font-bold text-nt-text-muted font-mono tracking-wider">
             PICO Framework (optional, from Systematic Assistant)
           </label>
           <textarea
             value={picoJson}
             onChange={(e) => setPicoJson(e.target.value)}
             placeholder='{"population": "...", "intervention": "...", "comparison": "...", "outcome": "..."}'
-            className="w-full bg-nt-bg border border-nt-border px-4 py-2 text-[11px] text-white placeholder-nt-text-muted focus:border-nt-primary focus:outline-none font-mono min-h-[60px] resize-y"
+            className="w-full bg-nt-bg border border-nt-border px-4 py-2 text-[14px] text-white placeholder-nt-text-muted focus:border-nt-primary focus:outline-none font-mono min-h-[60px] resize-y"
             disabled={step !== "idle" && step !== "error"}
           />
         </div>
@@ -228,7 +229,7 @@ export default function LiteratureReview() {
           <button
             type="submit"
             disabled={!topic.trim() || (step !== "idle" && step !== "error")}
-            className="px-5 py-2.5 bg-nt-primary text-slate-950 font-black text-xs font-mono uppercase tracking-wider hover:bg-nt-primary/90 transition-all disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-2"
+            className="px-5 py-2.5 bg-nt-primary text-black font-black text-sm font-mono tracking-wider hover:bg-nt-secondary transition-all disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-2"
           >
             <Search className="w-3.5 h-3.5" /> Run Literature Review
           </button>
@@ -236,7 +237,7 @@ export default function LiteratureReview() {
             <button
               type="button"
               onClick={handleExportDocx}
-              className="px-4 py-2.5 border border-nt-border text-nt-text-sec hover:text-white hover:border-nt-primary text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-2"
+              className="px-4 py-2.5 border border-nt-border text-nt-text-sec hover:text-white hover:border-nt-primary text-sm font-mono tracking-wider transition-all flex items-center gap-2"
             >
               <Download className="w-3.5 h-3.5" /> Export as MD
             </button>
@@ -248,25 +249,25 @@ export default function LiteratureReview() {
       {step !== "idle" && step !== "done" && step !== "error" && (
         <div className="bg-nt-surface border border-nt-border p-4 flex items-center gap-3">
           {pipelineStatus.icon}
-          <span className={`text-xs font-mono font-bold ${pipelineStatus.color}`}>{pipelineStatus.label}</span>
+          <span className={`text-sm font-mono font-bold ${pipelineStatus.color}`}>{pipelineStatus.label}</span>
           <SonarLoader />
         </div>
       )}
 
       {/* Error */}
       {error && (
-        <div className="p-4 bg-rose-950/30 border border-rose-500/30 text-rose-300 text-xs font-mono">
+        <div className="p-4 bg-rose-950/30 border border-rose-500/30 text-rose-300 text-sm font-mono">
           <AlertTriangle className="w-4 h-4 inline mr-2" />{error}
         </div>
       )}
 
 
-          {/* Tab Navigation */}
-          <div className="flex gap-0 bg-[#0a0e27] border border-[#2a3050] p-0.5 mb-4">
-            {(['synthesis', 'evidence_table', 'papers'] as const).map(tab => (
+          {/* Channel selector — square segmented control, not a rounded pill tab bar */}
+          <div className="flex gap-0 border border-nt-border mb-4">
+            {(['synthesis', 'evidence_table', 'papers'] as const).map((tab, i) => (
               <button key={tab} onClick={() => setActiveLitTab(tab)}
-                className={`flex-1 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider rounded transition-all ${
-                  activeLitTab === tab ? 'bg-[#00C2A8] text-black' : 'text-gray-400 hover:text-white'
+                className={`flex-1 py-2 text-[13px] font-mono font-bold tracking-widest transition-all cursor-pointer ${i > 0 ? 'border-l border-nt-border' : ''} ${
+                  activeLitTab === tab ? 'bg-nt-primary text-black' : 'bg-nt-surface text-nt-text-muted hover:text-nt-text'
                 }`}>
                 {tab === 'synthesis' ? 'Synthesis' : tab === 'evidence_table' ? 'Evidence Table' : 'Sources'}
               </button>
@@ -274,55 +275,55 @@ export default function LiteratureReview() {
           </div>
 
           {activeLitTab === 'evidence_table' && extractionLoading && (
-            <div className="flex items-center gap-2 text-sm text-gray-400 p-4 bg-[#0a0e27] border border-[#2a3050]">
-              <span className="w-4 h-4 animate-spin border-2 border-[#00C2A8] border-t-transparent rounded-full" />
+            <div className="flex items-center gap-2 text-base text-nt-text-muted p-4 bg-nt-surface border border-nt-border">
+              <RefreshCw className="w-4 h-4 animate-spin text-nt-primary" />
               Extracting data from {result.papers.length} papers...
             </div>
           )}
 
           {activeLitTab === 'evidence_table' && extractionTable && extractionTable.length > 0 && (
-            <div className="bg-[#0a0e27] border border-[#2a3050] p-4 space-y-3">
+            <div className="bg-nt-surface border border-nt-border p-4 space-y-3">
               <div className="flex gap-2 mb-2 flex-wrap items-center">
                 {['All', 'RCT', 'Cohort', 'In vitro', 'In vivo', 'Review', 'Meta-analysis'].map(filter => (
                   <button key={filter} onClick={() => setTableFilter(filter)}
-                    className={`text-[10px] px-2.5 py-1 rounded-full border transition-colors ${
-                      tableFilter === filter ? 'bg-[#00C2A8] text-black border-[#00C2A8]' : 'border-[#2a3050] text-gray-400 hover:border-[#00C2A8]'
+                    className={`text-[13px] px-2.5 py-1 border font-mono tracking-wide transition-colors cursor-pointer ${
+                      tableFilter === filter ? 'bg-nt-primary text-black border-nt-primary' : 'border-nt-border text-nt-text-muted hover:border-nt-primary hover:text-nt-text'
                     }`}>{filter}</button>
                 ))}
-                <button onClick={exportTableCSV} className="ml-auto text-[10px] text-[#00C2A8] hover:underline flex items-center gap-1">
-                  <Download className="w-3 h-3" size={12} /> Export CSV
+                <button onClick={exportTableCSV} className="ml-auto text-[13px] text-nt-primary hover:underline flex items-center gap-1 font-mono tracking-wide">
+                  <Download className="w-3 h-3" /> Export CSV
                 </button>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-xs border-collapse">
+                <table className="w-full text-sm border-collapse">
                   <thead>
-                    <tr className="border-b border-[#2a3050]">
+                    <tr className="border-b border-nt-border">
                       {['Paper','Design','Population','Intervention','Outcome','N','Effect','Quality'].map(col => (
-                        <th key={col} className="text-left py-2 px-2 text-[9px] font-mono text-gray-500 uppercase tracking-wider whitespace-nowrap">{col}</th>
+                        <th key={col} className="text-left py-2 px-2 text-[12px] font-mono text-nt-text-muted tracking-widest whitespace-nowrap">{col}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
                     {filteredTableRows.map((row, i) => (
-                      <tr key={row.pmid || i} className={`border-b border-[#1a1f3a] hover:bg-[#1a1f3a]/50 ${i % 2 === 0 ? '' : 'bg-[#0a0e27]/30'}`}>
+                      <tr key={row.pmid || i} className={`border-b border-nt-border hover:bg-nt-elevated/40 ${i % 2 === 0 ? '' : 'bg-nt-bg/30'}`}>
                         <td className="py-2 px-2 max-w-[160px]">
                           <a href={`https://pubmed.ncbi.nlm.nih.gov/${row.pmid}/`} target="_blank" rel="noopener noreferrer"
-                             className="text-[#00C2A8] hover:underline line-clamp-2 text-[10px]">{row.title}</a>
-                          <span className="text-gray-500 text-[9px] block">{row.authors} · {row.year}</span>
+                             className="text-nt-primary hover:underline line-clamp-2 text-[13px]">{row.title}</a>
+                          <span className="text-nt-text-muted text-[12px] block">{row.authors} · {row.year}</span>
                         </td>
                         <td className="py-2 px-2 whitespace-nowrap">
-                          <span className="bg-[#2a3050] text-gray-300 text-[9px] px-1.5 py-0.5 rounded font-mono">{row.study_design}</span>
+                          <span className="bg-nt-elevated text-nt-text-sec text-[12px] px-1.5 py-0.5 font-mono border border-nt-border">{row.study_design}</span>
                         </td>
-                        <td className="py-2 px-2 text-gray-300 max-w-[120px] text-[10px]"><span className="line-clamp-2">{row.population}</span></td>
-                        <td className="py-2 px-2 text-gray-300 max-w-[120px] text-[10px]"><span className="line-clamp-2">{row.intervention}</span></td>
-                        <td className="py-2 px-2 text-gray-300 max-w-[120px] text-[10px]"><span className="line-clamp-2">{row.outcome}</span></td>
-                        <td className="py-2 px-2 text-gray-400 text-[10px] font-mono">{row.sample_size}</td>
-                        <td className="py-2 px-2 text-white font-medium text-[10px]">{row.effect_size}</td>
+                        <td className="py-2 px-2 text-nt-text-sec max-w-[120px] text-[13px]"><span className="line-clamp-2">{row.population}</span></td>
+                        <td className="py-2 px-2 text-nt-text-sec max-w-[120px] text-[13px]"><span className="line-clamp-2">{row.intervention}</span></td>
+                        <td className="py-2 px-2 text-nt-text-sec max-w-[120px] text-[13px]"><span className="line-clamp-2">{row.outcome}</span></td>
+                        <td className="py-2 px-2 text-nt-text-muted text-[13px] font-mono">{row.sample_size}</td>
+                        <td className="py-2 px-2 text-nt-text font-medium text-[13px]">{row.effect_size}</td>
                         <td className="py-2 px-2">
-                          <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded ${
-                            row.quality === 'high' ? 'bg-emerald-900/40 text-emerald-400' :
-                            row.quality === 'medium' ? 'bg-amber-900/40 text-amber-400' :
-                            'bg-red-900/40 text-red-400'
+                          <span className={`text-[12px] font-mono px-1.5 py-0.5 border ${
+                            row.quality === 'high' ? 'bg-emerald-900/30 text-emerald-400 border-emerald-700/40' :
+                            row.quality === 'medium' ? 'bg-amber-900/30 text-amber-400 border-amber-700/40' :
+                            'bg-red-900/30 text-red-400 border-red-700/40'
                           }`}>{row.quality}</span>
                         </td>
                       </tr>
@@ -334,10 +335,10 @@ export default function LiteratureReview() {
           )}
 
           {activeLitTab === 'evidence_table' && !extractionTable && !extractionLoading && result?.papers?.length > 0 && (
-            <div className="bg-[#0a0e27] border border-[#2a3050] p-6 text-center">
+            <div className="bg-nt-surface border border-nt-border p-6 text-center">
               <button onClick={handleExtractTable}
-                className="flex items-center gap-2 text-sm bg-[#1a1f3a] border border-[#2a3050] hover:border-[#00C2A8] text-white px-4 py-2 rounded-lg transition-colors mx-auto">
-                <BookOpen className="w-4 h-4 text-[#00C2A8]" />
+                className="flex items-center gap-2 text-base bg-nt-elevated border border-nt-border hover:border-nt-primary text-nt-text px-4 py-2.5 transition-colors mx-auto font-mono tracking-wide text-sm cursor-pointer">
+                <BookOpen className="w-4 h-4 text-nt-primary" />
                 Extract Evidence Table from {result.papers.length} papers
               </button>
             </div>
@@ -353,22 +354,22 @@ export default function LiteratureReview() {
             >
               <div className="flex items-center gap-2">
                 <Search className="w-4 h-4 text-nt-primary" />
-                <span className="text-xs font-bold text-white font-mono uppercase tracking-wider">Review Plan</span>
-                <span className="text-[10px] text-nt-text-muted font-mono">({(result.plan.key_questions || []).length} questions)</span>
+                <span className="text-sm font-bold text-white font-mono tracking-wider">Review Plan</span>
+                <span className="text-[13px] text-nt-text-muted font-mono">({(result.plan.key_questions || []).length} questions)</span>
               </div>
               {expandedSections.plan ? <ChevronDown className="w-4 h-4 text-nt-text-muted" /> : <ChevronRight className="w-4 h-4 text-nt-text-muted" />}
             </button>
             {expandedSections.plan && (
               <div className="px-4 pb-4 space-y-3 border-t border-nt-border pt-3">
-                <p className="text-xs text-nt-text font-mono"><span className="text-nt-text-muted">Topic:</span> {result.plan.topic}</p>
+                <p className="text-sm text-nt-text font-mono"><span className="text-nt-text-muted">Topic:</span> {result.plan.topic}</p>
                 {result.plan.time_period && (
-                  <p className="text-xs text-nt-text font-mono"><span className="text-nt-text-muted">Time period:</span> {result.plan.time_period}</p>
+                  <p className="text-sm text-nt-text font-mono"><span className="text-nt-text-muted">Time period:</span> {result.plan.time_period}</p>
                 )}
                 <div>
-                  <p className="text-[10px] text-nt-text-muted font-mono uppercase tracking-wider mb-1">Key Questions</p>
+                  <p className="text-[13px] text-nt-text-muted font-mono tracking-wider mb-1">Key Questions</p>
                   <ul className="space-y-1">
                     {(result.plan.key_questions || []).map((q, i) => (
-                      <li key={i} className="text-[11px] text-nt-text font-mono flex items-start gap-2">
+                      <li key={i} className="text-[14px] text-nt-text font-mono flex items-start gap-2">
                         <span className="text-nt-primary mt-0.5">◆</span> {q}
                       </li>
                     ))}
@@ -376,10 +377,10 @@ export default function LiteratureReview() {
                 </div>
                 {result.plan.expected_themes && result.plan.expected_themes.length > 0 && (
                   <div>
-                    <p className="text-[10px] text-nt-text-muted font-mono uppercase tracking-wider mb-1">Expected Themes</p>
+                    <p className="text-[13px] text-nt-text-muted font-mono tracking-wider mb-1">Expected Themes</p>
                     <div className="flex flex-wrap gap-1.5">
                       {result.plan.expected_themes.map((theme, i) => (
-                        <span key={i} className="text-[10px] px-2 py-0.5 bg-[#4A9EBF]/10 border border-[#4A9EBF]/30 text-[#4A9EBF] font-mono">{theme}</span>
+                        <span key={i} className="text-[13px] px-2 py-0.5 bg-[#c4b5fd]/10 border border-[#c4b5fd]/30 text-[#c4b5fd] font-mono">{theme}</span>
                       ))}
                     </div>
                   </div>
@@ -395,17 +396,17 @@ export default function LiteratureReview() {
               className="w-full flex items-center justify-between p-4 hover:bg-nt-bg/50 transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-[#C8963E]" />
-                <span className="text-xs font-bold text-white font-mono uppercase tracking-wider">Synthesis</span>
+                <FileText className="w-4 h-4 text-[#a3e635]" />
+                <span className="text-sm font-bold text-white font-mono tracking-wider">Synthesis</span>
                 {result.papers_included > 0 && (
-                  <span className="text-[10px] text-nt-text-muted font-mono">({result.papers_included} papers included)</span>
+                  <span className="text-[13px] text-nt-text-muted font-mono">({result.papers_included} papers included)</span>
                 )}
               </div>
               {expandedSections.synthesis ? <ChevronDown className="w-4 h-4 text-nt-text-muted" /> : <ChevronRight className="w-4 h-4 text-nt-text-muted" />}
             </button>
             {expandedSections.synthesis && (
               <div className="px-4 pb-4 border-t border-nt-border pt-3">
-                <div className="prose prose-invert prose-xs max-w-none text-xs text-nt-text leading-relaxed whitespace-pre-wrap font-mono">
+                <div className="prose prose-invert prose-xs max-w-none text-sm text-nt-text leading-relaxed whitespace-pre-wrap font-mono">
                   {result.synthesis}
                 </div>
                 <CitationStrip citations={(result as any)?.citations} />
@@ -426,33 +427,33 @@ export default function LiteratureReview() {
               className="w-full flex items-center justify-between p-4 hover:bg-nt-bg/50 transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-[#4A9EBF]" />
-                <span className="text-xs font-bold text-white font-mono uppercase tracking-wider">Sources</span>
-                <span className="text-[10px] text-nt-text-muted font-mono">({result.papers?.length || 0} papers)</span>
+                <ExternalLink className="w-4 h-4 text-[#c4b5fd]" />
+                <span className="text-sm font-bold text-white font-mono tracking-wider">Sources</span>
+                <span className="text-[13px] text-nt-text-muted font-mono">({result.papers?.length || 0} papers)</span>
               </div>
               {expandedSections.papers ? <ChevronDown className="w-4 h-4 text-nt-text-muted" /> : <ChevronRight className="w-4 h-4 text-nt-text-muted" />}
             </button>
             {expandedSections.papers && (
               <div className="px-4 pb-4 border-t border-nt-border pt-3 space-y-2">
                 {(result.papers || []).map((paper) => (
-                  <div key={paper.id} className="p-3 bg-nt-bg border border-nt-border hover:border-[#4A9EBF]/30 transition-colors">
+                  <div key={paper.id} className="p-3 bg-nt-bg border border-nt-border hover:border-[#c4b5fd]/30 transition-colors">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
-                        <p className="text-[11px] font-bold text-white font-mono leading-tight truncate">{paper.title}</p>
-                        <p className="text-[10px] text-nt-text-muted mt-0.5">{paper.authors} ({paper.year})</p>
-                        <p className="text-[9px] text-[#4A9EBF] italic">{paper.journal}</p>
+                        <p className="text-[14px] font-bold text-white font-mono leading-tight truncate">{paper.title}</p>
+                        <p className="text-[13px] text-nt-text-muted mt-0.5">{paper.authors} ({paper.year})</p>
+                        <p className="text-[12px] text-[#c4b5fd] italic">{paper.journal}</p>
                       </div>
                       <a
                         href={`https://pubmed.ncbi.nlm.nih.gov/${paper.id}/`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[10px] text-nt-primary hover:text-nt-primary/80 font-mono flex items-center gap-1 shrink-0"
+                        className="text-[13px] text-nt-primary hover:text-nt-primary/80 font-mono flex items-center gap-1 shrink-0"
                       >
                         PMID {paper.id} <ExternalLink className="w-3 h-3" />
                       </a>
                     </div>
                     {paper.abstract && paper.abstract !== "No abstract available." && (
-                      <p className="text-[10px] text-nt-text-sec mt-2 line-clamp-2 leading-relaxed">{paper.abstract}</p>
+                      <p className="text-[13px] text-nt-text-sec mt-2 line-clamp-2 leading-relaxed">{paper.abstract}</p>
                     )}
                   </div>
                 ))}
@@ -468,9 +469,9 @@ export default function LiteratureReview() {
                 className="w-full flex items-center justify-between p-4 hover:bg-nt-bg/50 transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-[#00C2A8]" />
-                  <span className="text-xs font-bold text-white font-mono uppercase tracking-wider">Verification</span>
-                  <span className="text-[10px] text-nt-text-muted font-mono">({result.verified_claims.length} claims)</span>
+                  <CheckCircle className="w-4 h-4 text-[#8b5cf6]" />
+                  <span className="text-sm font-bold text-white font-mono tracking-wider">Verification</span>
+                  <span className="text-[13px] text-nt-text-muted font-mono">({result.verified_claims.length} claims)</span>
                 </div>
                 {expandedSections.verification ? <ChevronDown className="w-4 h-4 text-nt-text-muted" /> : <ChevronRight className="w-4 h-4 text-nt-text-muted" />}
               </button>
@@ -479,14 +480,14 @@ export default function LiteratureReview() {
                   {result.verified_claims.map((vc, i) => (
                     <div key={i} className="p-3 bg-nt-bg border border-nt-border flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
-                        <p className="text-[11px] text-nt-text font-mono">{vc.claim}</p>
-                        {vc.note && <p className="text-[10px] text-nt-text-muted mt-1 italic">{vc.note}</p>}
+                        <p className="text-[14px] text-nt-text font-mono">{vc.claim}</p>
+                        {vc.note && <p className="text-[13px] text-nt-text-muted mt-1 italic">{vc.note}</p>}
                         {vc.supporting_pmid && (
                           <a
                             href={`https://pubmed.ncbi.nlm.nih.gov/${vc.supporting_pmid}/`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[10px] text-nt-primary hover:text-nt-primary/80 font-mono inline-flex items-center gap-1 mt-1"
+                            className="text-[13px] text-nt-primary hover:text-nt-primary/80 font-mono inline-flex items-center gap-1 mt-1"
                           >
                             PMID {vc.supporting_pmid} <ExternalLink className="w-3 h-3" />
                           </a>
@@ -508,20 +509,20 @@ export default function LiteratureReview() {
             >
               <div className="flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-nt-text-muted" />
-                <span className="text-xs font-bold text-white font-mono uppercase tracking-wider">Provenance</span>
+                <span className="text-sm font-bold text-white font-mono tracking-wider">Provenance</span>
               </div>
               {expandedSections.provenance ? <ChevronDown className="w-4 h-4 text-nt-text-muted" /> : <ChevronRight className="w-4 h-4 text-nt-text-muted" />}
             </button>
             {expandedSections.provenance && (
               <div className="px-4 pb-4 border-t border-nt-border pt-3">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px] font-mono">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[14px] font-mono">
                   <div className="p-2 bg-nt-bg border border-nt-border">
                     <span className="text-nt-text-muted">Pipeline</span>
                     <p className="text-white mt-0.5">{result.provenance.pipeline}</p>
                   </div>
                   <div className="p-2 bg-nt-bg border border-nt-border">
                     <span className="text-nt-text-muted">Status</span>
-                    <p className={`mt-0.5 ${result.provenance.verification_status === "PASS" ? "text-[#00C2A8]" : "text-amber-400"}`}>{result.provenance.verification_status}</p>
+                    <p className={`mt-0.5 ${result.provenance.verification_status === "PASS" ? "text-[#8b5cf6]" : "text-amber-400"}`}>{result.provenance.verification_status}</p>
                   </div>
                   <div className="p-2 bg-nt-bg border border-nt-border">
                     <span className="text-nt-text-muted">Sources consulted</span>

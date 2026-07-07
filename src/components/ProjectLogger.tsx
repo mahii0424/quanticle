@@ -286,11 +286,11 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
       
       {/* Title */}
       <div className="p-6 bg-slate-900/50 border border-slate-800 rounded-xl">
-        <h2 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-          <FolderGit className="w-5 h-5 text-teal-400" />
+        <h2 className="text-2xl font-bold text-slate-100 flex items-center gap-2">
+          <FolderGit className="w-5 h-5 text-[#8b5cf6]" />
           Structured Project Logs
         </h2>
-        <p className="text-slate-400 text-sm mt-1">
+        <p className="text-slate-400 text-base mt-1">
           Maintain clean, audit-ready experimental journals complete with hypotheses, methodology, results, and full-text indexing.
         </p>
       </div>
@@ -301,7 +301,7 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
         <div className="lg:col-span-4 space-y-4">
           
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
-            <h3 className="font-semibold text-xs text-slate-400 uppercase tracking-wider pb-2 border-b border-slate-800/80">
+            <h3 className="font-semibold text-sm text-slate-400 tracking-wider pb-2 border-b border-slate-800/80">
               Select Active Investigation
             </h3>
 
@@ -310,16 +310,16 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
                 <button
                   key={p.id}
                   onClick={() => setActiveProjectId(p.id)}
-                  className={`w-full text-left px-3.5 py-3 rounded-lg border text-xs transition-all cursor-pointer flex items-start gap-2.5 ${
+                  className={`w-full text-left px-3.5 py-3 rounded-lg border text-sm transition-all cursor-pointer flex items-start gap-2.5 ${
                     activeProjectId === p.id
-                      ? "bg-teal-500/10 border-teal-500 text-teal-400 font-semibold"
+                      ? "bg-[#8b5cf6]/10 border-[#8b5cf6] text-[#8b5cf6] font-semibold"
                       : "bg-slate-950/20 border-slate-800/60 text-slate-400 hover:text-slate-200"
                   }`}
                 >
                   <CheckSquare className="w-4 h-4 mt-0.5 flex-shrink-0" />
                   <div>
                     <h4 className="font-medium tracking-tight h-[1.25rem] line-clamp-1">{p.title}</h4>
-                    <p className="text-[10px] text-slate-500 line-clamp-1 mt-0.5">{p.description}</p>
+                    <p className="text-[13px] text-slate-500 line-clamp-1 mt-0.5">{p.description}</p>
                   </div>
                 </button>
               ))}
@@ -328,44 +328,44 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
 
           {/* Create new Investigation log */}
           <form onSubmit={handleCreateProject} className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
-            <h3 className="font-semibold text-xs text-slate-400 uppercase tracking-wider pb-1 border-b border-slate-800/80">
+            <h3 className="font-semibold text-sm text-slate-400 tracking-wider pb-1 border-b border-slate-800/80">
               Create New Project Trace
             </h3>
 
             {projectError && (
-              <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-rose-450 text-[10px] rounded-lg leading-relaxed flex gap-2">
+              <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-rose-450 text-[13px] rounded-lg leading-relaxed flex gap-2">
                 <AlertTriangle className="w-4 h-4 flex-shrink-0 text-rose-400 mt-0.5" />
                 <span>{projectError}</span>
               </div>
             )}
 
             <div>
-              <label className="text-[10px] text-slate-500 uppercase font-bold">Investigation Name</label>
+              <label className="text-[13px] text-slate-500 font-bold">Investigation Name</label>
               <input
                 type="text"
                 required
                 placeholder="e.g. Synthesis of Silver Colloids"
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-xs text-slate-200"
+                className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-sm text-slate-200"
               />
             </div>
 
             <div>
-              <label className="text-[10px] text-slate-500 uppercase font-bold text-left">Primary Hypothesis scope</label>
+              <label className="text-[13px] text-slate-500 font-bold text-left">Primary Hypothesis scope</label>
               <textarea
                 rows={2}
                 value={newDesc}
                 placeholder="A brief overview describing what objectives and methods are under observation..."
                 onChange={(e) => setNewDesc(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1 text-xs text-slate-250"
+                className="w-full bg-slate-950 border border-slate-800 rounded px-2.5 py-1 text-sm text-slate-250"
               />
             </div>
 
             <button
               id="logger-project-create"
               type="submit"
-              className="w-full py-1.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold rounded text-xs cursor-pointer transition-colors"
+              className="w-full py-1.5 bg-[#8b5cf6] hover:bg-[#8b5cf6] text-slate-950 font-bold rounded text-sm cursor-pointer transition-colors"
             >
               Initialize Workspace Trace
             </button>
@@ -381,12 +381,12 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
             {/* Expanded Scope Header */}
             {activeProjectObject ? (
               <div className="border-b border-slate-800 pb-3">
-                <span className="text-[9px] font-bold text-teal-400 uppercase tracking-widest block font-mono">Workspace Detail</span>
-                <h3 className="text-base font-semibold text-slate-200 mt-0.5">{activeProjectObject.title}</h3>
-                <p className="text-xs text-slate-400 leading-relaxed mt-1">{activeProjectObject.description}</p>
+                <span className="text-[12px] font-bold text-[#8b5cf6] tracking-widest block font-mono">Workspace Detail</span>
+                <h3 className="text-lg font-semibold text-slate-200 mt-0.5">{activeProjectObject.title}</h3>
+                <p className="text-sm text-slate-400 leading-relaxed mt-1">{activeProjectObject.description}</p>
               </div>
             ) : (
-              <div className="text-slate-500 text-xs">Choose or create an active project logging directory first.</div>
+              <div className="text-slate-500 text-sm">Choose or create an active project logging directory first.</div>
             )}
 
             {/* FULL-TEXT SEARCH BLOCK */}
@@ -398,7 +398,7 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
                 placeholder="Full-test index query search across hypotheses or findings..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-3.5 py-2 text-xs text-slate-200 placeholder-slate-600 focus:outline-none"
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-3.5 py-2 text-sm text-slate-200 placeholder-slate-600 focus:outline-none"
               />
             </div>
 
@@ -409,15 +409,15 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
                 const entryText = `Hypothesis: ${log.hypothesis}\nMethodology: ${log.methodology}\nResult: ${log.result}\nConclusion: ${log.conclusion || "N/A"}`;
 
                 return (
-                  <div key={log.id} className="bg-slate-950/60 border border-slate-850 p-4 rounded-xl space-y-3 hover:border-teal-400/10 transition-colors">
+                  <div key={log.id} className="bg-slate-950/60 border border-slate-850 p-4 rounded-xl space-y-3 hover:border-[#8b5cf6]/10 transition-colors">
                     <div className="flex justify-between items-center bg-slate-900/60 py-1.5 px-3 rounded-lg border-b border-slate-850">
-                      <span className="text-xs font-semibold text-slate-400 flex items-center gap-1.5 font-mono">
-                        <Calendar className="w-3.5 h-3.5 text-teal-400" />
+                      <span className="text-sm font-semibold text-slate-400 flex items-center gap-1.5 font-mono">
+                        <Calendar className="w-3.5 h-3.5 text-[#8b5cf6]" />
                         {log.date}
                       </span>
                       <div className="flex flex-wrap gap-1.5 items-center">
                         {log.tags.map((tag, i) => (
-                          <span key={i} className="px-2 py-0.5 text-[9px] bg-teal-500/10 text-teal-400 border border-teal-500/20 font-bold rounded-md flex items-center gap-0.5">
+                          <span key={i} className="px-2 py-0.5 text-[12px] bg-[#8b5cf6]/10 text-[#8b5cf6] border border-[#8b5cf6]/20 font-bold rounded-md flex items-center gap-0.5">
                             <Tag className="w-2.5 h-2.5" />
                             {tag}
                           </span>
@@ -432,7 +432,7 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
                           }}
                           disabled={reviewState?.loading}
                           title={entryText.trim().length < 20 ? "Write at least a sentence before requesting a review." : "AI Review"}
-                          className={`px-2 py-0.5 text-[9px] font-bold rounded-md flex items-center gap-1 cursor-pointer transition-colors ${
+                          className={`px-2 py-0.5 text-[12px] font-bold rounded-md flex items-center gap-1 cursor-pointer transition-colors ${
                             reviewState?.loading
                               ? "bg-slate-800 text-slate-500"
                               : entryText.trim().length < 20
@@ -446,27 +446,27 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
                       </div>
                     </div>
 
-                    <div className="space-y-2 text-xs leading-relaxed text-slate-350">
+                    <div className="space-y-2 text-sm leading-relaxed text-slate-350">
                       <div>
-                        <strong className="text-[10px] text-teal-400 uppercase font-mono tracking-widest block">Hypothesis</strong>
-                        <p className="font-sans pl-2.5 border-l border-teal-500/30">{log.hypothesis}</p>
+                        <strong className="text-[13px] text-[#8b5cf6] font-mono tracking-widest block">Hypothesis</strong>
+                        <p className="font-sans pl-2.5 border-l border-[#8b5cf6]/30">{log.hypothesis}</p>
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1 border-t border-slate-900/40">
                         <div>
-                          <strong className="text-[10px] text-purple-400 uppercase font-mono tracking-widest block">Methodology</strong>
+                          <strong className="text-[13px] text-purple-400 font-mono tracking-widest block">Methodology</strong>
                           <p className="font-sans text-slate-400 pl-2.5">{log.methodology}</p>
                         </div>
 
                         <div>
-                          <strong className="text-[10px] text-emerald-400 uppercase font-mono tracking-widest block">Logged Findings</strong>
+                          <strong className="text-[13px] text-emerald-400 font-mono tracking-widest block">Logged Findings</strong>
                           <p className="font-sans text-slate-400 pl-2.5">{log.result}</p>
                         </div>
                       </div>
 
                       {log.conclusion && (
                         <div className="pt-2 border-t border-slate-900/40">
-                          <strong className="text-[10px] text-purple-400 uppercase font-mono tracking-widest block">Conclusion Summary</strong>
+                          <strong className="text-[13px] text-purple-400 font-mono tracking-widest block">Conclusion Summary</strong>
                           <p className="font-sans text-slate-320 pl-2.5">{log.conclusion}</p>
                         </div>
                       )}
@@ -476,25 +476,25 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
                     {reviewState && (reviewState.feedback || reviewState.error) && (
                       <div className="pt-2 border-t border-slate-800/60 space-y-2.5 animate-fade-in">
                         {reviewState.error ? (
-                          <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg text-[10px] text-rose-300">
+                          <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg text-[13px] text-rose-300">
                             {reviewState.error}
                           </div>
                         ) : reviewState.feedback ? (
                           <div className="space-y-2">
                             {/* What's recorded well — green */}
                             <div className="p-2.5 bg-emerald-500/5 border-l-2 border-emerald-500 rounded">
-                              <span className="text-[9px] font-bold text-emerald-400 uppercase tracking-wider font-mono">✓ What's recorded well</span>
-                              <p className="text-[10px] text-slate-300 mt-0.5 leading-relaxed">{reviewState.feedback.what_recorded_well}</p>
+                              <span className="text-[12px] font-bold text-emerald-400 tracking-wider font-mono">What's recorded well</span>
+                              <p className="text-[13px] text-slate-300 mt-0.5 leading-relaxed">{reviewState.feedback.what_recorded_well}</p>
                             </div>
                             {/* What's missing — amber */}
                             <div className="p-2.5 bg-amber-500/5 border-l-2 border-amber-500 rounded">
-                              <span className="text-[9px] font-bold text-amber-400 uppercase tracking-wider font-mono">⚡ What's missing</span>
-                              <p className="text-[10px] text-slate-300 mt-0.5 leading-relaxed">{reviewState.feedback.what_missing}</p>
+                              <span className="text-[12px] font-bold text-amber-400 tracking-wider font-mono">What's missing</span>
+                              <p className="text-[13px] text-slate-300 mt-0.5 leading-relaxed">{reviewState.feedback.what_missing}</p>
                             </div>
                             {/* Improvement suggestion — teal */}
-                            <div className="p-2.5 bg-teal-500/5 border-l-2 border-teal-500 rounded">
-                              <span className="text-[9px] font-bold text-teal-400 uppercase tracking-wider font-mono">✦ One improvement</span>
-                              <p className="text-[10px] text-slate-300 mt-0.5 leading-relaxed">{reviewState.feedback.one_improvement}</p>
+                            <div className="p-2.5 bg-[#8b5cf6]/5 border-l-2 border-[#8b5cf6] rounded">
+                              <span className="text-[12px] font-bold text-[#8b5cf6] tracking-wider font-mono">One improvement</span>
+                              <p className="text-[13px] text-slate-300 mt-0.5 leading-relaxed">{reviewState.feedback.one_improvement}</p>
                             </div>
                           </div>
                         ) : null}
@@ -503,14 +503,14 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
 
                     {/* Show inline warning for short entries */}
                     {!reviewState && entryText.trim().length < 20 && (
-                      <div className="text-[9px] text-slate-500 font-mono italic pt-1">Write at least a sentence before requesting a review.</div>
+                      <div className="text-[12px] text-slate-500 font-mono italic pt-1">Write at least a sentence before requesting a review.</div>
                     )}
                   </div>
                 );
               })}
 
               {filteredLogs.length === 0 && (
-                <div className="text-center py-8 text-slate-650 bg-slate-950/20 rounded-xl border border-dashed border-slate-900 text-xs font-semibold">
+                <div className="text-center py-8 text-slate-650 bg-slate-950/20 rounded-xl border border-dashed border-slate-900 text-sm font-semibold">
                   No registered test logs or active index hits found for this workspace selection.
                 </div>
               )}
@@ -522,13 +522,13 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
   <div className="mt-4 p-4 bg-[#0a0e27] border border-[#2a3050] rounded-lg">
     <div className="flex items-center justify-between mb-3">
       <div className="flex items-center gap-2">
-        <Target className="w-4 h-4 text-[#00C2A8]" />
-        <span className="text-xs font-bold text-white uppercase tracking-wider">Hypothesis Status</span>
+        <Target className="w-4 h-4 text-[#8b5cf6]" />
+        <span className="text-sm font-bold text-white tracking-wider">Hypothesis Status</span>
       </div>
       <button
         onClick={handleHypothesisCheck}
         disabled={hypothesisLoading}
-        className="text-[11px] bg-[#1a1f3a] border border-[#2a3050] hover:border-[#00C2A8] text-gray-300 px-3 py-1 rounded transition-colors disabled:opacity-50"
+        className="text-[14px] bg-[#1a1f3a] border border-[#2a3050] hover:border-[#8b5cf6] text-gray-300 px-3 py-1 rounded transition-colors disabled:opacity-50"
       >
         {hypothesisLoading ? 'Analyzing...' : 'Analyze'}
       </button>
@@ -536,34 +536,34 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
     {hypothesisResult && (
       <div className="space-y-3">
         <div className={'flex items-center gap-2 p-3 rounded-lg border ' + (hypothesisResult.verdict === 'supporting' ? 'bg-emerald-900/20 border-emerald-700/30' : hypothesisResult.verdict === 'contradicting' ? 'bg-red-900/20 border-red-700/30' : 'bg-amber-900/20 border-amber-700/30')}>
-          <span className="text-xl">{hypothesisResult.verdict === 'supporting' ? '✅' : hypothesisResult.verdict === 'contradicting' ? '❌' : '⚠️'}</span>
+          <span className="text-2xl">{hypothesisResult.verdict === 'supporting' ? '' : hypothesisResult.verdict === 'contradicting' ? '' : ''}</span>
           <div>
-            <p className={'text-xs font-bold uppercase ' + (hypothesisResult.verdict === 'supporting' ? 'text-emerald-400' : hypothesisResult.verdict === 'contradicting' ? 'text-red-400' : 'text-amber-400')}>
+            <p className={'text-sm font-bold ' + (hypothesisResult.verdict === 'supporting' ? 'text-emerald-400' : hypothesisResult.verdict === 'contradicting' ? 'text-red-400' : 'text-amber-400')}>
               {String(hypothesisResult.verdict).replace(/_/g, ' ')} · {hypothesisResult.confidence || 0}% confidence
             </p>
-            <p className="text-xs text-gray-300 mt-0.5">{hypothesisResult.summary}</p>
+            <p className="text-sm text-gray-300 mt-0.5">{hypothesisResult.summary}</p>
           </div>
         </div>
         {hypothesisResult.gaps?.length > 0 && (
           <div>
-            <p className="text-[10px] text-gray-500 font-mono uppercase mb-1">What missing</p>
+            <p className="text-[13px] text-gray-500 font-mono mb-1">What missing</p>
             {hypothesisResult.gaps.map((gap: string, i: number) => (
-              <p key={i} className="text-xs text-amber-300 flex items-start gap-1.5 mb-1">
+              <p key={i} className="text-sm text-amber-300 flex items-start gap-1.5 mb-1">
                 <span className="text-amber-500 mt-0.5">→</span> {gap}
               </p>
             ))}
           </div>
         )}
         {hypothesisResult.recommended_next_experiment && (
-          <div className="bg-[#1a1f3a] border border-[#00C2A8]/20 rounded p-2.5">
-            <p className="text-[10px] text-[#00C2A8] font-mono uppercase mb-1">Recommended next experiment</p>
-            <p className="text-xs text-gray-200">{hypothesisResult.recommended_next_experiment}</p>
+          <div className="bg-[#1a1f3a] border border-[#8b5cf6]/20 rounded p-2.5">
+            <p className="text-[13px] text-[#8b5cf6] font-mono mb-1">Recommended next experiment</p>
+            <p className="text-sm text-gray-200">{hypothesisResult.recommended_next_experiment}</p>
           </div>
         )}
       </div>
     )}
     {!hypothesisResult && !hypothesisLoading && (
-      <p className="text-xs text-gray-500">Click Analyze to check if your {projectLogs.length} log entries support your hypothesis.</p>
+      <p className="text-sm text-gray-500">Click Analyze to check if your {projectLogs.length} log entries support your hypothesis.</p>
     )}
   </div>
 )}
@@ -573,10 +573,10 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
               <button
                 onClick={handleSuggestNext}
                 disabled={suggestionLoading || logs.filter(l => l.project_id === activeProjectId).length === 0}
-                className={`px-3 py-1.5 border text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`px-3 py-1.5 border text-[13px] font-mono font-bold tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
                   suggestionLoading
                     ? "bg-slate-800 border-slate-700 text-slate-500"
-                    : "bg-transparent border-slate-700 hover:border-teal-500/40 text-slate-400 hover:text-teal-400"
+                    : "bg-transparent border-slate-700 hover:border-[#8b5cf6]/40 text-slate-400 hover:text-[#8b5cf6]"
                 }`}
               >
                 <Lightbulb className="w-3.5 h-3.5" />
@@ -584,18 +584,18 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
               </button>
 
               {suggestionError && (
-                <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg text-[10px] text-rose-300">
+                <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg text-[13px] text-rose-300">
                   {suggestionError}
                 </div>
               )}
 
               {suggestion && !suggestionError && (
-                <div className="p-4 bg-teal-500/5 border border-teal-500/20 rounded-xl space-y-3 animate-fade-in">
+                <div className="p-4 bg-[#8b5cf6]/5 border border-[#8b5cf6]/20 rounded-xl space-y-3 animate-fade-in">
                   <div className="flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-teal-400" />
-                    <span className="text-[9px] font-bold text-teal-400 uppercase tracking-wider font-mono">Suggested next entry</span>
+                    <Sparkles className="w-3.5 h-3.5 text-[#8b5cf6]" />
+                    <span className="text-[12px] font-bold text-[#8b5cf6] tracking-wider font-mono">Suggested next entry</span>
                   </div>
-                  <p className="text-[10.5px] text-slate-300 leading-relaxed font-sans">{suggestion}</p>
+                  <p className="text-[13px] text-slate-300 leading-relaxed font-sans">{suggestion}</p>
                   <button
                     onClick={() => {
                       setSuggestionEntryOpen(true);
@@ -603,7 +603,7 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
                       const form = document.getElementById("logger-log-add");
                       if (form) form.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className="px-3 py-1.5 bg-teal-500/10 border border-teal-500/30 text-teal-400 hover:bg-teal-500/20 text-[10px] font-bold rounded flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-3 py-1.5 bg-[#8b5cf6]/10 border border-[#8b5cf6]/30 text-[#8b5cf6] hover:bg-[#8b5cf6]/20 text-[13px] font-bold rounded flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     Start new entry <ArrowRight className="w-3 h-3" />
                   </button>
@@ -611,23 +611,23 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
               )}
 
               {!suggestion && !suggestionLoading && !suggestionError && logs.filter(l => l.project_id === activeProjectId).length === 0 && activeProjectObject && (
-                <p className="text-[10px] text-slate-500 font-mono italic">Write your first entry before asking for a suggestion.</p>
+                <p className="text-[13px] text-slate-500 font-mono italic">Write your first entry before asking for a suggestion.</p>
               )}
             </div>
 
             {/* ADD EXPERIMENT LOG FORM */}
             <form onSubmit={handleCreateLog} className="pt-5 border-t border-slate-800 bg-slate-950/40 p-4 rounded-xl space-y-3">
               <div className="flex justify-between items-center">
-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">Append Log Entry</span>
+                <span className="text-[13px] font-bold text-slate-500 tracking-widest block">Append Log Entry</span>
                 {lastAutoSaved && (
-                  <span className="text-[9px] font-mono text-teal-400 font-medium tracking-wide bg-teal-500/10 px-2 py-0.5 border border-teal-500/20 rounded-md animate-pulse">
+                  <span className="text-[12px] font-mono text-[#8b5cf6] font-medium tracking-wide bg-[#8b5cf6]/10 px-2 py-0.5 border border-[#8b5cf6]/20 rounded-md animate-pulse">
                     Draft Autosaved: {lastAutoSaved}
                   </span>
                 )}
               </div>
 
               {logError && (
-                <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-rose-450 text-[10px] rounded-lg leading-relaxed flex gap-2">
+                <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-rose-450 text-[13px] rounded-lg leading-relaxed flex gap-2">
                   <AlertTriangle className="w-4 h-4 flex-shrink-0 text-rose-400 mt-0.5" />
                   <span>{logError}</span>
                 </div>
@@ -636,40 +636,40 @@ export default function ProjectLogger({ profile, projects, logs, onProjectsUpdat
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div className="col-span-2 grid grid-cols-1 md:grid-cols-2 gap-2">
                   <div>
-                    <label className="text-[10px] text-slate-500 uppercase font-bold">Log Date</label>
-                    <input type="date" value={logDate} onChange={(e) => setLogDate(e.target.value)} className="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1 text-xs text-slate-200 font-mono" />
+                    <label className="text-[13px] text-slate-500 font-bold">Log Date</label>
+                    <input type="date" value={logDate} onChange={(e) => setLogDate(e.target.value)} className="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1 text-sm text-slate-200 font-mono" />
                   </div>
                   <div>
-                    <label className="text-[10px] text-slate-500 uppercase font-bold">Tags (comma split)</label>
-                    <input type="text" placeholder="e.g. PCR, GAPDH" value={rawTags} onChange={(e) => setRawTags(e.target.value)} className="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1 text-xs text-slate-200" />
+                    <label className="text-[13px] text-slate-500 font-bold">Tags (comma split)</label>
+                    <input type="text" placeholder="e.g. PCR, GAPDH" value={rawTags} onChange={(e) => setRawTags(e.target.value)} className="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1 text-sm text-slate-200" />
                   </div>
                 </div>
 
                 <div className="col-span-2">
-                  <label className="text-[10px] text-slate-500 uppercase font-bold">Hypothesis under test</label>
-                  <input type="text" required placeholder="Describe what variables are under observation..." value={hypothesis} onChange={(e) => setHypothesis(e.target.value)} className="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-teal-500" />
+                  <label className="text-[13px] text-slate-500 font-bold">Hypothesis under test</label>
+                  <input type="text" required placeholder="Describe what variables are under observation..." value={hypothesis} onChange={(e) => setHypothesis(e.target.value)} className="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1 text-sm text-slate-200 focus:outline-none focus:border-[#8b5cf6]" />
                 </div>
 
                 <div>
-                  <label className="text-[10px] text-slate-500 uppercase font-bold">Methodology Steps</label>
-                  <textarea rows={2} placeholder="Volume, temperature, reagent volumes..." value={methodology} onChange={(e) => setMethodology(e.target.value)} className="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-slate-200" />
+                  <label className="text-[13px] text-slate-500 font-bold">Methodology Steps</label>
+                  <textarea rows={2} placeholder="Volume, temperature, reagent volumes..." value={methodology} onChange={(e) => setMethodology(e.target.value)} className="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-sm text-slate-200" />
                 </div>
 
                 <div>
-                  <label className="text-[10px] text-slate-500 uppercase font-bold">Experimental Results</label>
-                  <textarea rows={2} placeholder="Observations, peaks, slopes recorded..." value={result} onChange={(e) => setResult(e.target.value)} className="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-slate-200" />
+                  <label className="text-[13px] text-slate-500 font-bold">Experimental Results</label>
+                  <textarea rows={2} placeholder="Observations, peaks, slopes recorded..." value={result} onChange={(e) => setResult(e.target.value)} className="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-sm text-slate-200" />
                 </div>
 
                 <div className="col-span-2">
-                  <label className="text-[10px] text-slate-500 uppercase font-bold">Concluding takeaway</label>
-                  <input type="text" placeholder="Do findings resolve positive or falsify hypothesis?" value={conclusion} onChange={(e) => setConclusion(e.target.value)} className="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1 text-xs text-slate-200" />
+                  <label className="text-[13px] text-slate-500 font-bold">Concluding takeaway</label>
+                  <input type="text" placeholder="Do findings resolve positive or falsify hypothesis?" value={conclusion} onChange={(e) => setConclusion(e.target.value)} className="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1 text-sm text-slate-200" />
                 </div>
               </div>
 
               <button
                 id="logger-log-add"
                 type="submit"
-                className="w-full py-1.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold rounded text-xs cursor-pointer flex items-center justify-center gap-1 transition-colors"
+                className="w-full py-1.5 bg-[#8b5cf6] hover:bg-[#8b5cf6] text-slate-950 font-bold rounded text-sm cursor-pointer flex items-center justify-center gap-1 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" /> Commit Log Entry to Index
               </button>

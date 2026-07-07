@@ -538,24 +538,41 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
         ]}
         onDismiss={() => {}}
         iconSvg={(
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-8 h-8 text-teal-400">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-8 h-8 text-[#c4b5fd]">
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         )}
       />
-      
+
+      {/* Console header — brass corner brackets instead of a generic card */}
+      <div className="relative border border-nt-border bg-nt-surface px-6 py-5">
+        <span className="absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-[#8b5cf6]" />
+        <span className="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-[#8b5cf6]" />
+        <span className="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-[#8b5cf6]" />
+        <span className="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-[#8b5cf6]" />
+        <p className="text-[13px] font-mono font-bold tracking-widest text-[#8b5cf6] flex items-center gap-1.5 mb-1.5">
+          <Search className="w-3 h-3" /> Module — Search Literature
+        </p>
+        <h2 className="text-2xl font-black text-nt-text font-display tracking-tight">
+          Sonar Array
+        </h2>
+        <p className="text-nt-text-sec text-sm mt-1 leading-relaxed max-w-2xl">
+          Structure your question with PICO/PEO, generate a PubMed-ready Boolean search string, screen results through a PRISMA pipeline, and assess study quality — all in one console.
+        </p>
+      </div>
+
       {/* LEARN THIS MODE TOGGLE */}
-      <div className="flex items-center justify-between bg-[#071420] border-2 border-[#1A3347] p-4">
+      <div className="flex items-center justify-between bg-[#1f1634] border-2 border-[#322154] p-4">
         <div className="flex items-center gap-2">
-          <GraduationCap className="w-4 h-4 text-[#00C2A8]" />
-          <span className="text-sm font-bold text-white">Learn This Mode</span>
+          <GraduationCap className="w-4 h-4 text-[#8b5cf6]" />
+          <span className="text-base font-bold text-white">Learn This Mode</span>
         </div>
         <button
           onClick={() => setLearnThisMode(!learnThisMode)}
-          className={`px-3 py-1.5 text-xs font-mono font-bold uppercase transition-all ${
+          className={`px-3 py-1.5 text-sm font-mono font-bold transition-all ${
             learnThisMode 
-              ? "bg-[#00C2A8] text-slate-950" 
-              : "bg-[#020B12] text-[#7BA3B8] hover:text-white border border-[#1A3347]"
+              ? "bg-[#8b5cf6] text-black" 
+              : "bg-[#0a080f] text-[#8b5cf6] hover:text-white border border-[#322154]"
           }`}
         >
           {learnThisMode ? "Active" : "Enable"}
@@ -573,14 +590,14 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
       
       {/* GUIDED MODE NAVIGATION STEPS FOR SYSTEMATIC REVIEW */}
       {guidedMode && (
-        <div className="bg-[#071420] border-2 border-[#1A3347] p-5">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1A3347] pb-4">
+        <div className="bg-[#1f1634] border-2 border-[#322154] p-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#322154] pb-4">
             
             <div className="space-y-1">
-              <span className="text-[9px] font-mono font-black text-nt-primary uppercase tracking-widest">
+              <span className="text-[12px] font-mono font-black text-nt-primary tracking-widest">
                 Scaffolded Inquiry Module · STEP {step} OF 5
               </span>
-              <h3 className="text-sm font-bold text-white uppercase font-display">
+              <h3 className="text-base font-bold text-white font-display">
                 {step === 1 && "Formulate Your Research Query"}
                 {step === 2 && "Structure the PICO Framework"}
                 {step === 3 && "Synthesise Academic Search Syntax"}
@@ -594,14 +611,14 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
               <button
                 disabled={step === 1}
                 onClick={() => setStep(step - 1)}
-                className="p-1 px-3 bg-[#0C1F30] border border-[#1A3347] hover:border-nt-primary text-xs font-mono font-bold uppercase transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                className="p-1 px-3 bg-[#322154] border border-[#322154] hover:border-nt-primary text-sm font-mono font-bold transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40"
               >
                 <ChevronLeft className="w-3.5 h-3.5" /> Prev
               </button>
               <button
                 disabled={step === 5}
                 onClick={() => setStep(step + 1)}
-                className="p-1 px-3 bg-nt-primary text-slate-950 hover:bg-nt-primary/95 text-xs font-mono font-bold uppercase transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                className="p-1 px-3 bg-nt-primary text-black hover:bg-nt-primary/95 text-sm font-mono font-bold transition-all flex items-center gap-1 cursor-pointer disabled:opacity-40"
               >
                 Next <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -614,7 +631,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
             {/* Real Horizontal line connector progress bar */}
             <div className="relative flex items-center justify-between px-4">
               {/* Background grey line */}
-              <div className="absolute top-1/2 left-4 right-4 h-1 bg-[#1A3347] -translate-y-1/2 z-0"></div>
+              <div className="absolute top-1/2 left-4 right-4 h-1 bg-[#322154] -translate-y-1/2 z-0"></div>
               {/* Highlighted progress line */}
               <div 
                 className="absolute top-1/2 left-4 h-1 bg-nt-primary -translate-y-1/2 z-0 transition-all duration-300"
@@ -636,16 +653,16 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                     onClick={() => setStep(v.num)}
                     className="relative z-10 flex flex-col items-center group focus:outline-none cursor-pointer"
                   >
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold font-mono text-xs border-2 transition-all ${
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold font-mono text-sm border-2 transition-all ${
                       isActive 
-                        ? "bg-[#071420] border-nt-primary text-[#00C2A8]" 
+                        ? "bg-[#1f1634] border-nt-primary text-[#8b5cf6]" 
                         : isPast 
-                          ? "bg-nt-primary border-nt-primary text-slate-950" 
-                          : "bg-[#020B12] border-[#1A3347] text-nt-text-muted"
+                          ? "bg-nt-primary border-nt-primary text-black" 
+                          : "bg-[#0a080f] border-[#322154] text-nt-text-muted"
                     }`}>
                       {v.num}
                     </div>
-                    <span className={`absolute top-10 text-[9px] font-mono font-bold uppercase tracking-wider text-center whitespace-nowrap hidden md:block ${
+                    <span className={`absolute top-10 text-[12px] font-mono font-bold tracking-wider text-center whitespace-nowrap hidden md:block ${
                       isActive ? "text-nt-primary font-bold" : "text-nt-text-muted"
                     }`}>
                       {v.name}
@@ -662,7 +679,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
 
       {/* STANDARD NAVIGATION TABS (Visible only when Guided Mode is OFF) */}
       {!guidedMode && (
-        <div className="flex border-b border-[#1A3347] select-none text-xs font-mono font-bold uppercase tracking-wider overflow-x-auto">
+        <div className="flex border-b border-[#322154] select-none text-sm font-mono font-bold tracking-wider overflow-x-auto">
           {[
             { id: "pico", title: "PICO Generator & Search Strategy", icon: Table },
             { id: "screening", title: "Study Screening (PRISMA Kanban)", icon: Layers },
@@ -676,13 +693,13 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`py-3 px-5 border-b-2 font-mono text-xs  flex items-center gap-2 transition-all hover:text-white ${
+                className={`py-3 px-5 border-b-2 font-mono text-sm  flex items-center gap-2 transition-all hover:text-white ${
                   active
-                    ? "border-nt-primary text-white bg-[#071420]"
+                    ? "border-nt-primary text-white bg-[#1f1634]"
                     : "border-transparent text-nt-text-sec"
                 }`}
               >
-                <Icon className={`w-4 h-4 ${active ? "text-nt-primary" : "text-[#3D6478]"}`} />
+                <Icon className={`w-4 h-4 ${active ? "text-nt-primary" : "text-[rgba(196,181,253,0.5)]"}`} />
                 {tab.title}
               </button>
             );
@@ -695,23 +712,23 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in text-left">
           
           {/* Scientific Mentor Panel */}
-          <div className="lg:col-span-5 bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4">
+          <div className="lg:col-span-5 bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4">
             <div className="flex items-start gap-2 text-nt-brass mb-1">
               <Sparkles className="w-4 h-4 text-nt-primary mt-0.5" />
-              <h4 className="text-xs font-bold font-mono uppercase tracking-widest text-[#E8F4F8]">
+              <h4 className="text-sm font-bold font-mono tracking-widest text-[#c4b5fd]">
                 Scientific Mentor Briefing
               </h4>
             </div>
 
-            <p className="text-xs text-[#7BA3B8] leading-relaxed">
+            <p className="text-sm text-[#8b5cf6] leading-relaxed">
               A robust systematic review begins with a highly specific, focused question. A common pitfall is proposing broad, descriptive labels like <em className="text-white">"Does pollution cause bronchitis?"</em>.
             </p>
-            <p className="text-xs text-[#7BA3B8] leading-relaxed">
+            <p className="text-sm text-[#8b5cf6] leading-relaxed">
               Instead, define your study using specific parameters: the exact exposure limits, a cohort of age ranges, and quantitative spirometric measurement protocols.
             </p>
 
-            <div className="bg-[#020B12] border border-[#1A3347] p-3 text-[11px] space-y-2 leading-relaxed">
-              <strong className="text-nt-brass block uppercase text-[10px]">Recommended Scaffolded Template:</strong>
+            <div className="bg-[#0a080f] border border-[#322154] p-3 text-[14px] space-y-2 leading-relaxed">
+              <strong className="text-nt-brass block text-[13px]">Recommended Scaffolded Template:</strong>
               <span className="text-white block font-sans italic">
                 "Does environmental [Atmospheric Exposure Parameter] increase the risk of [Specific Bronchial Diagnosis] in [Target Pediatric Age Cohort] compared to [Defined Background Baseline Controls]?"
               </span>
@@ -720,9 +737,9 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
 
           {/* Action workspace */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="bg-[#071420] border-2 border-[#1A3347] p-6 space-y-4">
+            <div className="bg-[#1f1634] border-2 border-[#322154] p-6 space-y-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-mono font-black uppercase text-[#E8F4F8]">
+                <label className="block text-sm font-mono font-black text-[#c4b5fd]">
                   Specify your active research hypothesis/question:
                 </label>
                 <textarea
@@ -730,7 +747,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}
                   placeholder="e.g. Does bedroom HEPA filtration compared to standard HVAC ventilation decrease the yearly incidence of asthma exacerbations in teenage patients?"
-                  className="w-full bg-[#020B12] border border-[#1A3347] rounded p-3 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-nt-primary font-sans leading-relaxed"
+                  className="w-full bg-[#0a080f] border border-[#322154] rounded p-3 text-sm text-white placeholder-nt-text-muted focus:outline-none focus:border-nt-primary font-sans leading-relaxed"
                 />
               </div>
 
@@ -738,7 +755,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                 <button
                   onClick={() => queryMentor("validate_question")}
                   disabled={loadingMentor || !question.trim()}
-                  className="flex-1 py-2.5 px-4 bg-nt-primary hover:bg-nt-primary/90 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 disabled:opacity-45"
+                  className="flex-1 py-2.5 px-4 bg-nt-primary hover:bg-nt-primary/90 text-black font-bold text-sm tracking-wider flex items-center justify-center gap-1.5 disabled:opacity-45"
                 >
                   {loadingMentor ? (
                     <>
@@ -755,7 +772,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                 <button
                   type="button"
                   onClick={() => window.dispatchEvent(new CustomEvent("open-helix", { detail: { question: "Help me evaluate if my research question is high-school or junior-peer level." } }))}
-                  className="py-2.5 px-4 bg-[#C8963E]/10 border border-[#C8963E]/40 text-[#C8963E] hover:bg-[#C8963E]/20 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  className="py-2.5 px-4 bg-[#a3e635]/10 border border-[#a3e635]/40 text-[#a3e635] hover:bg-[#a3e635]/20 font-bold text-sm tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <GraduationCap className="w-4 h-4" />
                   Ask Mentor
@@ -765,12 +782,12 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
 
             {/* Live Mentor Feedback box */}
             {mentorEvaluation && (
-              <div className="bg-[#071420] border border-[#C8963E]/40 p-5 rounded-lg space-y-2 text-xs border-l-4 border-l-nt-brass animate-fade-in">
-                <div className="flex items-center gap-1.5 font-bold text-[#C8963E] uppercase font-mono text-[10px]">
+              <div className="bg-[#1f1634] border border-[#a3e635]/40 p-5 rounded-lg space-y-2 text-sm border-l-4 border-l-nt-brass animate-fade-in">
+                <div className="flex items-center gap-1.5 font-bold text-[#a3e635] font-mono text-[13px]">
                   <Activity className="w-4 h-4" />
                   Academic Assessment Coordinates
                 </div>
-                <div className="text-[#E8F4F8] leading-relaxed whitespace-pre-wrap select-text font-sans mt-2">
+                <div className="text-[#c4b5fd] leading-relaxed whitespace-pre-wrap select-text font-sans mt-2">
                   {mentorEvaluation}
                 </div>
               </div>
@@ -785,18 +802,18 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
       {guidedMode && step === 2 && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in text-left">
           
-          <div className="lg:col-span-5 bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4">
-            <div className="flex items-start gap-2 text-[#00C2A8] mb-1">
+          <div className="lg:col-span-5 bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4">
+            <div className="flex items-start gap-2 text-[#8b5cf6] mb-1">
               <Table className="w-4.5 h-4.5 text-nt-primary" />
-              <h4 className="text-xs font-bold font-mono uppercase tracking-widest text-white">
+              <h4 className="text-sm font-bold font-mono tracking-widest text-white">
                 The PICO Framework Scaffold
               </h4>
             </div>
 
-            <p className="text-xs text-[#7BA3B8] leading-relaxed">
+            <p className="text-sm text-[#8b5cf6] leading-relaxed">
               Once you have defined your query, you must slice it into structurally testable coordinates:
             </p>
-            <ul className="text-[11px] text-[#7BA3B8] space-y-1.5 pl-3 border-l border-[#1A3347]">
+            <ul className="text-[14px] text-[#8b5cf6] space-y-1.5 pl-3 border-l border-[#322154]">
               <li><strong>P (Population)</strong>: Who are the subjects (e.g. pediatric patients)?</li>
               <li><strong>I (Intervention)</strong>: What therapeutic variable is enforced (e.g. active HEPA filters)?</li>
               <li><strong>C (Comparison)</strong>: What acts as controls (e.g. passive HVAC loop)?</li>
@@ -807,14 +824,14 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
               <button
                 onClick={() => queryMentor("explain_pico")}
                 disabled={loadingMentor}
-                className="flex-1 py-2 bg-[#0C1F30] border border-[#1A3347] hover:border-nt-primary text-[#E8F4F8] hover:text-nt-primary text-[10px] font-mono font-bold uppercase transition-all"
+                className="flex-1 py-2 bg-[#322154] border border-[#322154] hover:border-nt-primary text-[#c4b5fd] hover:text-nt-primary text-[13px] font-mono font-bold transition-all"
               >
                 Why does PICO matter?
               </button>
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent("open-helix", { detail: { question: "How do I build a search query string?" } }))}
-                className="py-2 px-3 bg-[#C8963E]/10 border border-[#C8963E]/40 text-[#C8963E] hover:bg-[#C8963E]/20 font-bold text-[10px] font-mono uppercase transition-all flex items-center justify-center gap-1 cursor-pointer"
+                className="py-2 px-3 bg-[#a3e635]/10 border border-[#a3e635]/40 text-[#a3e635] hover:bg-[#a3e635]/20 font-bold text-[13px] font-mono transition-all flex items-center justify-center gap-1 cursor-pointer"
               >
                 <GraduationCap className="w-3.5 h-3.5" />
                 Ask Mentor
@@ -824,18 +841,18 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
 
           <div className="lg:col-span-7 space-y-4">
             
-            <div className="bg-[#071420] border-2 border-[#1A3347] p-6 space-y-4">
-              <span className="text-[9px] font-mono text-[#7BA3B8] uppercase block">
+            <div className="bg-[#1f1634] border-2 border-[#322154] p-6 space-y-4">
+              <span className="text-[12px] font-mono text-[#8b5cf6] block">
                 Target question: "{question || "Pre-fill active benchmarking question..."}"
               </span>
 
-              <div className="flex justify-between items-center bg-[#020B12] p-2 border border-[#1A3347]">
-                <div className="flex items-center gap-1.5 text-xs text-[#E8F4F8] font-mono font-bold">
+              <div className="flex justify-between items-center bg-[#0a080f] p-2 border border-[#322154]">
+                <div className="flex items-center gap-1.5 text-sm text-[#c4b5fd] font-mono font-bold">
                   <span>FRAMEWORK TYPE:</span>
                   <select
                     value={framework}
                     onChange={(e) => setFramework(e.target.value as any)}
-                    className="bg-transparent border-none text-nt-primary text-xs font-bold font-mono focus:outline-none focus:ring-0 cursor-pointer"
+                    className="bg-transparent border-none text-nt-primary text-sm font-bold font-mono focus:outline-none focus:ring-0 cursor-pointer"
                   >
                     <option value="PICO">PICO (Clinical Interventions)</option>
                     <option value="PEO">PEO (Environmental Exposures)</option>
@@ -846,16 +863,16 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
               <button
                 onClick={handleParsePico}
                 disabled={parsingPico || !question.trim()}
-                className="w-full py-2.5 bg-nt-primary hover:bg-nt-primary/90 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 disabled:opacity-45"
+                className="w-full py-2.5 bg-nt-primary hover:bg-nt-primary/90 text-black font-black text-sm tracking-wider flex items-center justify-center gap-1.5 disabled:opacity-45"
               >
                 {parsingPico ? (
                   <>
-                    <RefreshCw className="w-4 h-4 animate-spin text-slate-950" />
+                    <RefreshCw className="w-4 h-4 animate-spin text-black" />
                     Segmenting thematic variables...
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-4 h-4 text-slate-950" />
+                    <Sparkles className="w-4 h-4 text-black" />
                     Extract PICO Coordinates via AI
                   </>
                 )}
@@ -864,33 +881,33 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
               {/* Editable PICO grid representation */}
               {picoResult && (
                 <div className="space-y-3.5 pt-2 animate-fade-in">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                    <div className="space-y-1 p-2.5 bg-[#020B12] border border-[#1A3347]">
-                      <span className="text-[9px] font-mono font-bold text-nt-primary uppercase tracking-wider block">Population (P)</span>
-                      <input type="text" value={popInput} onChange={(e) => setPopInput(e.target.value)} className="w-full bg-transparent border-none text-[#E8F4F8] text-[11px] focus:outline-none focus:ring-0 mt-0.5" />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                    <div className="space-y-1 p-2.5 bg-[#0a080f] border border-[#322154]">
+                      <span className="text-[12px] font-mono font-bold text-nt-primary tracking-wider block">Population (P)</span>
+                      <input type="text" value={popInput} onChange={(e) => setPopInput(e.target.value)} className="w-full bg-transparent border-none text-[#c4b5fd] text-[14px] focus:outline-none focus:ring-0 mt-0.5" />
                     </div>
 
                     {framework === "PICO" ? (
                       <>
-                        <div className="space-y-1 p-2.5 bg-[#020B12] border border-[#1A3347]">
-                          <span className="text-[9px] font-mono font-bold text-nt-primary uppercase tracking-wider block">Intervention (I)</span>
-                          <input type="text" value={intInput} onChange={(e) => setIntInput(e.target.value)} className="w-full bg-transparent border-none text-[#E8F4F8] text-[11px] focus:outline-none focus:ring-0 mt-0.5" />
+                        <div className="space-y-1 p-2.5 bg-[#0a080f] border border-[#322154]">
+                          <span className="text-[12px] font-mono font-bold text-nt-primary tracking-wider block">Intervention (I)</span>
+                          <input type="text" value={intInput} onChange={(e) => setIntInput(e.target.value)} className="w-full bg-transparent border-none text-[#c4b5fd] text-[14px] focus:outline-none focus:ring-0 mt-0.5" />
                         </div>
-                        <div className="space-y-1 p-2.5 bg-[#020B12] border border-[#1A3347]">
-                          <span className="text-[9px] font-mono font-bold text-nt-primary uppercase tracking-wider block">Comparison (C)</span>
-                          <input type="text" value={compInput} onChange={(e) => setCompInput(e.target.value)} className="w-full bg-transparent border-none text-[#E8F4F8] text-[11px] focus:outline-none focus:ring-0 mt-0.5" />
+                        <div className="space-y-1 p-2.5 bg-[#0a080f] border border-[#322154]">
+                          <span className="text-[12px] font-mono font-bold text-nt-primary tracking-wider block">Comparison (C)</span>
+                          <input type="text" value={compInput} onChange={(e) => setCompInput(e.target.value)} className="w-full bg-transparent border-none text-[#c4b5fd] text-[14px] focus:outline-none focus:ring-0 mt-0.5" />
                         </div>
                       </>
                     ) : (
-                      <div className="space-y-1 p-2.5 bg-[#020B12] border border-[#1A3347]">
-                        <span className="text-[9px] font-mono font-bold text-nt-primary uppercase tracking-wider block">Exposure (E)</span>
-                        <input type="text" value={expInput} onChange={(e) => setExpInput(e.target.value)} className="w-full bg-transparent border-none text-[#E8F4F8] text-[11px] focus:outline-none focus:ring-0 mt-0.5" />
+                      <div className="space-y-1 p-2.5 bg-[#0a080f] border border-[#322154]">
+                        <span className="text-[12px] font-mono font-bold text-nt-primary tracking-wider block">Exposure (E)</span>
+                        <input type="text" value={expInput} onChange={(e) => setExpInput(e.target.value)} className="w-full bg-transparent border-none text-[#c4b5fd] text-[14px] focus:outline-none focus:ring-0 mt-0.5" />
                       </div>
                     )}
 
-                    <div className="space-y-1 p-2.5 bg-[#020B12] border border-[#1A3347] md:col-span-2">
-                      <span className="text-[9px] font-mono font-bold text-nt-primary uppercase tracking-wider block">Measured Outcome (O)</span>
-                      <input type="text" value={outInput} onChange={(e) => setOutInput(e.target.value)} className="w-full bg-transparent border-none text-[#E8F4F8] text-[11px] focus:outline-none focus:ring-0 mt-0.5" />
+                    <div className="space-y-1 p-2.5 bg-[#0a080f] border border-[#322154] md:col-span-2">
+                      <span className="text-[12px] font-mono font-bold text-nt-primary tracking-wider block">Measured Outcome (O)</span>
+                      <input type="text" value={outInput} onChange={(e) => setOutInput(e.target.value)} className="w-full bg-transparent border-none text-[#c4b5fd] text-[14px] focus:outline-none focus:ring-0 mt-0.5" />
                     </div>
                   </div>
                 </div>
@@ -898,7 +915,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
             </div>
 
             {mentorEvaluation && (
-              <div className="bg-[#071420] border border-[#1A3347] p-5 rounded-lg text-xs leading-relaxed animate-fade-in select-text text-[#E8F4F8]">
+              <div className="bg-[#1f1634] border border-[#322154] p-5 rounded-lg text-sm leading-relaxed animate-fade-in select-text text-[#c4b5fd]">
                 {mentorEvaluation}
               </div>
             )}
@@ -912,18 +929,18 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
       {guidedMode && step === 3 && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in text-left">
           
-          <div className="lg:col-span-5 bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4">
+          <div className="lg:col-span-5 bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4">
             <div className="flex items-start gap-2 text-nt-primary mb-1">
               <Search className="w-4.5 h-4.5" />
-              <h4 className="text-xs font-bold font-mono uppercase tracking-widest text-white">
+              <h4 className="text-sm font-bold font-mono tracking-widest text-white">
                 PubMed MeSH Search Logic
               </h4>
             </div>
 
-            <p className="text-xs text-[#7BA3B8] leading-relaxed">
+            <p className="text-sm text-[#8b5cf6] leading-relaxed">
               Databases like PubMed do not read standard English sentences. To conduct a certified review, you must formulate logical Boolean queries linking indexed Medical Subject Headings (MeSH).
             </p>
-            <p className="text-xs text-[#7BA3B8] leading-relaxed">
+            <p className="text-sm text-[#8b5cf6] leading-relaxed">
               If search strings lack precise groupings of brackets and quotes, the algorithm will either flood you with 50,000 noise coordinates, or return nothing at all.
             </p>
 
@@ -931,14 +948,14 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
               <button
                 onClick={() => queryMentor("explain_mesh")}
                 disabled={loadingMentor}
-                className="flex-1 py-2 bg-[#0C1F30] border border-[#1A3347] hover:border-nt-primary text-[#E8F4F8] hover:text-nt-primary text-[10px] font-mono font-bold uppercase transition-all"
+                className="flex-1 py-2 bg-[#322154] border border-[#322154] hover:border-nt-primary text-[#c4b5fd] hover:text-nt-primary text-[13px] font-mono font-bold transition-all"
               >
                 What are MeSH terms?
               </button>
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent("open-helix", { detail: { question: "What are MeSH terms?" } }))}
-                className="py-2 px-3 bg-[#C8963E]/10 border border-[#C8963E]/40 text-[#C8963E] hover:bg-[#C8963E]/20 font-bold text-[10px] font-mono uppercase transition-all flex items-center justify-center gap-1 cursor-pointer"
+                className="py-2 px-3 bg-[#a3e635]/10 border border-[#a3e635]/40 text-[#a3e635] hover:bg-[#a3e635]/20 font-bold text-[13px] font-mono transition-all flex items-center justify-center gap-1 cursor-pointer"
               >
                 <GraduationCap className="w-3.5 h-3.5" />
                 Ask Mentor
@@ -948,20 +965,20 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
 
           <div className="lg:col-span-7 space-y-4">
             
-            <div className="bg-[#071420] border-2 border-[#1A3347] p-6 space-y-4">
-              <span className="text-[10px] font-mono text-[#7BA3B8] uppercase block">Search Configuration</span>
+            <div className="bg-[#1f1634] border-2 border-[#322154] p-6 space-y-4">
+              <span className="text-[13px] font-mono text-[#8b5cf6] block">Search Configuration</span>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[9px] font-mono font-bold text-slate-400 uppercase">Target Library Engine</label>
-                  <select value={database} onChange={(e) => setDatabase(e.target.value as any)} className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-xs text-nt-primary font-mono focus:outline-none focus:border-nt-primary">
+                  <label className="text-[12px] font-mono font-bold text-nt-text-muted ">Target Library Engine</label>
+                  <select value={database} onChange={(e) => setDatabase(e.target.value as any)} className="w-full bg-[#0a080f] border border-[#322154] p-2 text-sm text-nt-primary font-mono focus:outline-none focus:border-nt-primary">
                     <option value="PubMed">PubMed Central (Medline)</option>
                     <option value="Scopus">Elsevier Scopus Index</option>
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[9px] font-mono font-bold text-slate-400 uppercase">Verification Mode</label>
-                  <div className="p-2 bg-[#020B12] border border-[#1A3347] text-[10px] text-emerald-400 font-mono tracking-wider font-bold">
+                  <label className="text-[12px] font-mono font-bold text-nt-text-muted ">Verification Mode</label>
+                  <div className="p-2 bg-[#0a080f] border border-[#322154] text-[13px] text-emerald-400 font-mono tracking-wider font-bold">
                     SYSTEMATIC PROTOCOL STRICT
                   </div>
                 </div>
@@ -970,29 +987,29 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
               <button
                 onClick={handleGenerateString}
                 disabled={generatingString || !picoResult}
-                className="w-full py-2.5 bg-nt-primary hover:bg-nt-primary/90 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 disabled:opacity-45"
+                className="w-full py-2.5 bg-nt-primary hover:bg-nt-primary/90 text-black font-black text-sm tracking-wider flex items-center justify-center gap-1.5 disabled:opacity-45"
               >
                 {generatingString ? (
                   <>
-                    <RefreshCw className="w-4 h-4 animate-spin text-slate-950" />
+                    <RefreshCw className="w-4 h-4 animate-spin text-black" />
                     Transmitting logic variables...
                   </>
                 ) : (
                   <>
-                    <RefreshCw className="w-4 h-4 text-slate-950" />
+                    <RefreshCw className="w-4 h-4 text-black" />
                     Generate PubMed Search String Coordinates
                   </>
                 )}
               </button>
 
               {searchStringResult && (
-                <div className="space-y-3.5 pt-2 animate-fade-in border-t border-[#1A3347]">
-                  <div className="bg-[#020B12] border border-[#1A3347] p-3 space-y-2 text-xs">
-                    <span className="text-[9px] font-mono font-bold text-[#7BA3B8] uppercase block">Calculated Search Operator Syntax</span>
-                    <p className="text-[#E8F4F8] font-mono text-[10px] bg-[#0C1F30] p-2 border border-[#1A3347] select-all break-all overflow-y-auto max-h-[80px]">
+                <div className="space-y-3.5 pt-2 animate-fade-in border-t border-[#322154]">
+                  <div className="bg-[#0a080f] border border-[#322154] p-3 space-y-2 text-sm">
+                    <span className="text-[12px] font-mono font-bold text-[#8b5cf6] block">Calculated Search Operator Syntax</span>
+                    <p className="text-[#c4b5fd] font-mono text-[13px] bg-[#322154] p-2 border border-[#322154] select-all break-all overflow-y-auto max-h-[80px]">
                       {searchStringResult.query}
                     </p>
-                    <div className="flex justify-between text-[10px] font-mono font-bold text-nt-primary pt-1">
+                    <div className="flex justify-between text-[13px] font-mono font-bold text-nt-primary pt-1">
                       <span>VERIFIED RESULTS: {searchStringResult.count} EXCLUSIONS FOUND</span>
                       <button
                         onClick={() => {
@@ -1011,14 +1028,14 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
             </div>
 
             {pastedStatus && (
-              <div className="p-3 bg-nt-primary/10 border border-nt-primary/20 text-nt-primary text-xs rounded flex items-center gap-2">
+              <div className="p-3 bg-nt-primary/10 border border-nt-primary/20 text-nt-primary text-sm rounded flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-nt-primary" />
                 {pastedStatus}
               </div>
             )}
 
             {mentorEvaluation && (
-              <div className="bg-[#071420] border border-[#1A3347] p-5 rounded-lg text-xs leading-relaxed text-[#E8F4F8] select-text">
+              <div className="bg-[#1f1634] border border-[#322154] p-5 rounded-lg text-sm leading-relaxed text-[#c4b5fd] select-text">
                 {mentorEvaluation}
               </div>
             )}
@@ -1032,12 +1049,12 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
       {guidedMode && step === 4 && (
         <div className="space-y-4 animate-fade-in text-left">
           
-          <div className="bg-[#071420] border-2 border-[#1A3347] p-5 space-y-2">
-            <h4 className="text-xs font-bold font-mono uppercase tracking-widest text-[#E8F4F8] flex items-center gap-1.5">
+          <div className="bg-[#1f1634] border-2 border-[#322154] p-5 space-y-2">
+            <h4 className="text-sm font-bold font-mono tracking-widest text-[#c4b5fd] flex items-center gap-1.5">
               <Layers className="w-4.5 h-4.5 text-nt-primary" />
               PRISMA Literature Screening Stage
             </h4>
-            <p className="text-xs text-[#7BA3B8] leading-relaxed">
+            <p className="text-sm text-[#8b5cf6] leading-relaxed">
               Excellent! Your PubMed queries resolved several papers. Now, let's screen them using the PRISMA systematic pipeline.
               Screen papers by dragging or clicking on them to move them across columns based on their <strong>Titles and Abstracts</strong>. Complete the screening stage by dragging at least one paper to <strong className="text-nt-primary">Full-text / Included</strong>!
             </p>
@@ -1053,28 +1070,28 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                 "Step 4: Included RCTs";
               
               return (
-                <div key={colName} className="bg-[#071420] border-2 border-[#1A3347] p-3 space-y-3 flex flex-col min-h-[300px]">
-                  <div className="border-b border-[#1A3347] pb-2">
-                    <span className="text-[10px] font-mono font-black text-[#E8F4F8] uppercase block">{colLabel}</span>
-                    <span className="text-[9px] font-mono text-[#7BA3B8] uppercase block">N = {items.length} records</span>
+                <div key={colName} className="bg-[#1f1634] border-2 border-[#322154] p-3 space-y-3 flex flex-col min-h-[300px]">
+                  <div className="border-b border-[#322154] pb-2">
+                    <span className="text-[13px] font-mono font-black text-[#c4b5fd] block">{colLabel}</span>
+                    <span className="text-[12px] font-mono text-[#8b5cf6] block">N = {items.length} records</span>
                   </div>
 
                   <div className="flex-1 space-y-2.5 overflow-y-auto select-none">
                     {items.length === 0 && (
-                      <div className="flex flex-col items-center justify-center h-full text-center p-4 border border-dashed border-[#1A3347]/50 rounded bg-[#020B12]/40 text-slate-500 font-sans min-h-[180px]">
-                        <AlertCircle className="w-4 h-4 mb-1 text-slate-600" />
-                        <p className="text-[10px] font-medium leading-relaxed">No papers inside column</p>
+                      <div className="flex flex-col items-center justify-center h-full text-center p-4 border border-dashed border-[#322154]/50 rounded bg-[#0a080f]/40 text-nt-text-muted font-sans min-h-[180px]">
+                        <AlertCircle className="w-4 h-4 mb-1 text-nt-text-muted" />
+                        <p className="text-[13px] font-medium leading-relaxed">No papers inside column</p>
                         {colName === "identified" && (
-                          <p className="text-[9px] text-[#7BA3B8]/60 mt-1">Execute "Synthesize with Deep Research" in Tab 1 to harvest real literature!</p>
+                          <p className="text-[12px] text-[#8b5cf6]/60 mt-1">Execute "Synthesize with Deep Research" in Tab 1 to harvest real literature!</p>
                         )}
                       </div>
                     )}
                     {items.map((item) => (
-                      <div key={item.id} className="bg-[#020B12] border border-[#1A3347] p-2.5 space-y-2 hover:border-nt-primary/30 transition-all cursor-grab active:cursor-grabbing">
-                        <div className="text-[11px] font-bold text-white uppercase font-display leading-tight">{item.title}</div>
-                        <p className="text-[9.5px] text-[#7BA3B8] line-clamp-2 leading-relaxed">{item.abstract}</p>
+                      <div key={item.id} className="bg-[#0a080f] border border-[#322154] p-2.5 space-y-2 hover:border-nt-primary/30 transition-all cursor-grab active:cursor-grabbing">
+                        <div className="text-[14px] font-bold text-white font-display leading-tight">{item.title}</div>
+                        <p className="text-[12px] text-[#8b5cf6] line-clamp-2 leading-relaxed">{item.abstract}</p>
                         
-                        <div className="flex flex-wrap gap-1.5 pt-1.5 border-t border-[#1A3347]/50">
+                        <div className="flex flex-wrap gap-1.5 pt-1.5 border-t border-[#322154]/50">
                           {colName !== "included" && (
                             <button
                               onClick={() => {
@@ -1083,7 +1100,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                                   colName === "screen_title" ? "full_text" : "included";
                                 movePaper(item.id, colName, nextCol);
                               }}
-                              className="text-[8px] font-mono font-bold uppercase bg-nt-primary/10 text-nt-primary border border-nt-primary/20 px-1.5 py-0.5 hover:bg-nt-primary/20 focus:outline-none"
+                              className="text-[11px] font-mono font-bold bg-nt-primary/10 text-nt-primary border border-nt-primary/20 px-1.5 py-0.5 hover:bg-nt-primary/20 focus:outline-none"
                             >
                               Approve Screen
                             </button>
@@ -1096,7 +1113,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                                   colName === "full_text" ? "screen_title" : "identified";
                                 movePaper(item.id, colName, prevCol);
                               }}
-                              className="text-[8px] font-mono font-bold uppercase bg-red-500/10 text-red-400 border border-red-500/20 px-1.5 py-0.5 hover:bg-red-500/20 focus:outline-none"
+                              className="text-[11px] font-mono font-bold bg-red-500/10 text-red-400 border border-red-500/20 px-1.5 py-0.5 hover:bg-red-500/20 focus:outline-none"
                             >
                               Reject/Revert
                             </button>
@@ -1117,19 +1134,19 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
       {guidedMode && step === 5 && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in text-left">
           
-          <div className="lg:col-span-5 bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4">
+          <div className="lg:col-span-5 bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4">
             <div className="flex items-start gap-2 text-nt-primary mb-1">
               <ShieldCheck className="w-4.5 h-4.5" />
-              <h4 className="text-xs font-bold font-mono uppercase tracking-widest text-[#E8F4F8]">
+              <h4 className="text-sm font-bold font-mono tracking-widest text-[#c4b5fd]">
                 Cochrane Risk of Bias Tool
               </h4>
             </div>
 
-            <p className="text-xs text-[#7BA3B8] leading-relaxed">
+            <p className="text-sm text-[#8b5cf6] leading-relaxed">
               Clinical research is not perfect. Students must rigorously assess the potential <strong>"Risk of Bias"</strong>. The Cochrane RoB 2 tool assesses randomized trials across 5 critical domains:
             </p>
             
-            <ol className="text-[11px] text-[#7BA3B8] space-y-1.5 pl-3 border-l border-[#1A3347]">
+            <ol className="text-[14px] text-[#8b5cf6] space-y-1.5 pl-3 border-l border-[#322154]">
               <li><strong>Domain 1</strong>: Bias arising from the randomization sequence.</li>
               <li><strong>Domain 2</strong>: Bias due to deviations from intended intervention cells.</li>
               <li><strong>Domain 3</strong>: Bias due to missing outcomes or selective dropouts.</li>
@@ -1138,17 +1155,17 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
             </ol>
           </div>
 
-          <div className="lg:col-span-7 space-y-4 border-t border-[#1A3347] lg:border-t-0 lg:pt-0 pt-4">
+          <div className="lg:col-span-7 space-y-4 border-t border-[#322154] lg:border-t-0 lg:pt-0 pt-4">
             
-            <div className="bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4">
+            <div className="bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-400 uppercase">
+                <label className="block text-sm font-semibold text-nt-text-muted ">
                   Assessment standard
                 </label>
                 <select
                   value={selectedTool}
                   onChange={(e) => setSelectedTool(e.target.value as any)}
-                  className="w-full bg-[#020B12] border border-[#1A3347] rounded py-2.5 px-3 text-xs text-nt-primary focus:outline-none focus:border-nt-primary"
+                  className="w-full bg-[#0a080f] border border-[#322154] rounded py-2.5 px-3 text-sm text-nt-primary focus:outline-none focus:border-nt-primary"
                 >
                   <option value="RoB 2">RoB 2 (Cochrane Randomized Trials)</option>
                   <option value="NOS">Newcastle-Ottawa Scale (NOS - Observational)</option>
@@ -1165,7 +1182,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                 if (allPapers.length === 0) return null;
                 return (
                   <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-slate-400 uppercase">
+                    <label className="block text-sm font-semibold text-nt-text-muted ">
                       Load screened paper abstract
                     </label>
                     <select
@@ -1174,7 +1191,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                         if (found) setAbstractText(found.abstract);
                       }}
                       defaultValue=""
-                      className="w-full bg-[#020B12] border border-[#1A3347] rounded py-2 px-3 text-xs text-white focus:outline-none focus:border-nt-primary"
+                      className="w-full bg-[#0a080f] border border-[#322154] rounded py-2 px-3 text-sm text-white focus:outline-none focus:border-nt-primary"
                     >
                       <option value="" disabled>-- Select a paper from screening --</option>
                       {allPapers.map((p) => (
@@ -1188,7 +1205,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
               })()}
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-400 uppercase">
+                <label className="block text-sm font-semibold text-nt-text-muted ">
                   Verbatim abstract methodology excerpt:
                 </label>
                 <textarea
@@ -1196,23 +1213,23 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                   value={abstractText}
                   onChange={(e) => setAbstractText(e.target.value)}
                   placeholder="Paste paper methodology to verify randomized sequence controls..."
-                  className="w-full bg-[#020B12] border border-[#1A3347] rounded p-3 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-nt-primary font-sans leading-relaxed"
+                  className="w-full bg-[#0a080f] border border-[#322154] rounded p-3 text-sm text-white placeholder-nt-text-muted focus:outline-none focus:border-nt-primary font-sans leading-relaxed"
                 />
               </div>
 
               <button
                 onClick={handleAssessBias}
                 disabled={assessing || !abstractText.trim()}
-                className="w-full py-2.5 px-4 bg-nt-primary hover:bg-nt-primary/90 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 disabled:opacity-45"
+                className="w-full py-2.5 px-4 bg-nt-primary hover:bg-nt-primary/90 text-black font-black text-sm tracking-wider flex items-center justify-center gap-1.5 disabled:opacity-45"
               >
                 {assessing ? (
                   <>
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin text-slate-950" />
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin text-black" />
                     Auditing bias sequences...
                   </>
                 ) : (
                   <>
-                    <FileText className="w-4 h-4 text-slate-950" />
+                    <FileText className="w-4 h-4 text-black" />
                     Verify Quality & Assess Bias Risk
                   </>
                 )}
@@ -1220,8 +1237,8 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
             </div>
 
             {qualityError && (
-              <div className="bg-[#071420] border border-[#1A3347] p-5 rounded-lg space-y-2 animate-fade-in text-rose-400 text-xs">
-                <h3 className="font-bold border-b border-[#1A3347] pb-2 text-rose-300 uppercase font-mono text-[9px] tracking-widest flex items-center gap-1.5">
+              <div className="bg-[#1f1634] border border-[#322154] p-5 rounded-lg space-y-2 animate-fade-in text-rose-400 text-sm">
+                <h3 className="font-bold border-b border-[#322154] pb-2 text-rose-300 font-mono text-[12px] tracking-widest flex items-center gap-1.5">
                   <AlertCircle className="w-4 h-4 text-rose-400" />
                   Quality Assessment Failed
                 </h3>
@@ -1230,8 +1247,8 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
             )}
 
             {assessmentResult && (
-              <div className="bg-[#071420] border border-[#1A3347] p-5 rounded-lg space-y-4 animate-fade-in text-xs leading-relaxed text-[#E8F4F8]">
-                <div className="font-bold border-b border-[#1A3347] pb-2 uppercase font-mono text-[9px] tracking-widest text-[#C8963E]">
+              <div className="bg-[#1f1634] border border-[#322154] p-5 rounded-lg space-y-4 animate-fade-in text-sm leading-relaxed text-[#c4b5fd]">
+                <div className="font-bold border-b border-[#322154] pb-2 font-mono text-[12px] tracking-widest text-[#a3e635]">
                   Cochrane Risk Grid Generated
                 </div>
                 {Object.entries(assessmentResult).map(([domain, obj]) => {
@@ -1239,10 +1256,10 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                   const isSome = obj.rating.includes("Some") || obj.rating.includes("Moderate");
                   
                   return (
-                    <div key={domain} className="p-3 bg-[#020B12] border border-[#1A3347] space-y-1">
-                      <div className="flex justify-between items-start gap-4 text-xs font-sans text-left">
+                    <div key={domain} className="p-3 bg-[#0a080f] border border-[#322154] space-y-1">
+                      <div className="flex justify-between items-start gap-4 text-sm font-sans text-left">
                         <strong className="text-white font-medium leading-snug">{domain}</strong>
-                        <span className={`px-2 py-0.5 text-[8px] uppercase font-bold tracking-wider ${
+                        <span className={`px-2 py-0.5 text-[11px] font-bold tracking-wider ${
                           isHigh ? "bg-rose-500/10 text-rose-400 border border-rose-500/20" :
                           isSome ? "bg-amber-500/10 text-amber-500 border border-amber-500/20" :
                           "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
@@ -1250,7 +1267,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                           {obj.rating}
                         </span>
                       </div>
-                      <p className="text-[#7BA3B8] text-[10px] text-left leading-relaxed">{obj.rationale}</p>
+                      <p className="text-[#8b5cf6] text-[13px] text-left leading-relaxed">{obj.rationale}</p>
                     </div>
                   );
                 })}
@@ -1269,23 +1286,23 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
           {activeTab === "pico" && (
             <div className="space-y-6 animate-fade-in text-left">
               {/* Dual Mode Switcher */}
-              <div className="flex border border-[#1A3347] bg-[#020B12] rounded p-1 max-w-md select-none">
+              <div className="flex border border-[#322154] bg-[#0a080f] rounded p-1 max-w-md select-none">
                 <button 
                   onClick={() => setDeepResearchMode(false)}
-                  className={`flex-1 py-1.5 text-center font-mono text-[10px] font-bold uppercase transition-all cursor-pointer ${
+                  className={`flex-1 py-1.5 text-center font-mono text-[13px] font-bold transition-all cursor-pointer ${
                     !deepResearchMode 
-                      ? "bg-nt-primary text-slate-950 rounded shadow font-black" 
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-nt-primary text-black rounded shadow font-black" 
+                      : "text-nt-text-muted hover:text-white"
                   }`}
                 >
                   Standard PICO Builder
                 </button>
                 <button 
                   onClick={() => setDeepResearchMode(true)}
-                  className={`flex-1 py-1.5 text-center font-mono text-[10px] font-bold uppercase transition-all cursor-pointer ${
+                  className={`flex-1 py-1.5 text-center font-mono text-[13px] font-bold transition-all cursor-pointer ${
                     deepResearchMode 
-                      ? "bg-nt-primary text-slate-950 rounded shadow font-black" 
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-nt-primary text-black rounded shadow font-black" 
+                      : "text-nt-text-muted hover:text-white"
                   }`}
                 >
                   Deep Research (Literature Suite)
@@ -1295,91 +1312,91 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
               {!deepResearchMode ? (
                 /* STANDARD PICO MODE */
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                  <div id="pico-form-container" className="lg:col-span-5 bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4 h-fit">
-                    <h3 className="font-semibold text-sm text-white flex items-center gap-1.5 pb-2 border-b border-[#1A3347]">
+                  <div id="pico-form-container" className="lg:col-span-5 bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4 h-fit">
+                    <h3 className="font-semibold text-base text-white flex items-center gap-1.5 pb-2 border-b border-[#322154]">
                       <Table className="w-4.5 h-4.5 text-nt-primary" />
                       PICO Segmenter
                     </h3>
 
-                    <div className="space-y-1.5 text-xs">
-                      <label className="font-semibold text-slate-400 uppercase">Framework</label>
-                      <select value={framework} onChange={(e) => setFramework(e.target.value as any)} className="w-full bg-[#020B12] border border-[#1A3347] rounded p-2 text-xs text-white">
+                    <div className="space-y-1.5 text-sm">
+                      <label className="font-semibold text-nt-text-muted ">Framework</label>
+                      <select value={framework} onChange={(e) => setFramework(e.target.value as any)} className="w-full bg-[#0a080f] border border-[#322154] rounded p-2 text-sm text-white">
                         <option value="PICO">PICO (Therapeutic Outcomes)</option>
                         <option value="PEO">PEO (Exposure Signatures)</option>
                       </select>
                     </div>
 
-                    <div className="space-y-1.5 text-xs">
+                    <div className="space-y-1.5 text-sm">
                       <div className="flex justify-between items-center">
-                        <label className="font-semibold text-slate-400 uppercase">Interactive Query Input</label>
+                        <label className="font-semibold text-nt-text-muted ">Interactive Query Input</label>
                       </div>
-                      <textarea rows={4} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Formulate clinical query..." className="w-full bg-[#020B12] border border-[#1A3347] rounded p-2.5 text-xs text-white" />
+                      <textarea rows={4} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Formulate clinical query..." className="w-full bg-[#0a080f] border border-[#322154] rounded p-2.5 text-sm text-white" />
                     </div>
 
-                    <button onClick={handleParsePico} disabled={parsingPico || !question.trim()} className="w-full py-2 bg-nt-primary text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer">
-                      {parsingPico ? <RefreshCw className="w-4 h-4 animate-spin text-slate-950" /> : "Deconstruct Query Coordinates"}
+                    <button onClick={handleParsePico} disabled={parsingPico || !question.trim()} className="w-full py-2 bg-nt-primary text-black font-bold text-sm tracking-wider flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer">
+                      {parsingPico ? <RefreshCw className="w-4 h-4 animate-spin text-black" /> : "Deconstruct Query Coordinates"}
                     </button>
                   </div>
 
                   <div className="lg:col-span-7 space-y-4">
                     {picoResult ? (
-                      <div className="bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4 animate-fade-in text-xs">
-                        <h3 className="font-bold border-b border-[#1A3347] pb-2 text-white">Thematic Extracted Segments</h3>
+                      <div className="bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4 animate-fade-in text-sm">
+                        <h3 className="font-bold border-b border-[#322154] pb-2 text-white">Thematic Extracted Segments</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           <div>
-                            <label className="text-[10px] font-bold text-slate-400 uppercase">Population (P)</label>
-                            <input type="text" value={popInput} onChange={(e) => setPopInput(e.target.value)} className="w-full bg-[#020B12] border border-[#1A3347] p-2 mt-1 rounded text-white" />
+                            <label className="text-[13px] font-bold text-nt-text-muted ">Population (P)</label>
+                            <input type="text" value={popInput} onChange={(e) => setPopInput(e.target.value)} className="w-full bg-[#0a080f] border border-[#322154] p-2 mt-1 rounded text-white" />
                           </div>
                           {framework === "PICO" ? (
                             <>
                               <div>
-                                <label className="text-[10px] font-bold text-slate-400 uppercase">Intervention (I)</label>
-                                <input type="text" value={intInput} onChange={(e) => setIntInput(e.target.value)} className="w-full bg-[#020B12] border border-[#1A3347] p-2 mt-1 rounded text-white" />
+                                <label className="text-[13px] font-bold text-nt-text-muted ">Intervention (I)</label>
+                                <input type="text" value={intInput} onChange={(e) => setIntInput(e.target.value)} className="w-full bg-[#0a080f] border border-[#322154] p-2 mt-1 rounded text-white" />
                               </div>
                               <div>
-                                <label className="text-[10px] font-bold text-slate-400 uppercase">Comparison (C)</label>
-                                <input type="text" value={compInput} onChange={(e) => setCompInput(e.target.value)} className="w-full bg-[#020B12] border border-[#1A3347] p-2 mt-1 rounded text-white" />
+                                <label className="text-[13px] font-bold text-nt-text-muted ">Comparison (C)</label>
+                                <input type="text" value={compInput} onChange={(e) => setCompInput(e.target.value)} className="w-full bg-[#0a080f] border border-[#322154] p-2 mt-1 rounded text-white" />
                               </div>
                             </>
                           ) : (
                             <div>
-                              <label className="text-[10px] font-bold text-slate-400 uppercase">Exposure (E)</label>
-                              <input type="text" value={expInput} onChange={(e) => setExpInput(e.target.value)} className="w-full bg-[#020B12] border border-[#1A3347] p-2 mt-1 rounded text-white" />
+                              <label className="text-[13px] font-bold text-nt-text-muted ">Exposure (E)</label>
+                              <input type="text" value={expInput} onChange={(e) => setExpInput(e.target.value)} className="w-full bg-[#0a080f] border border-[#322154] p-2 mt-1 rounded text-white" />
                             </div>
                           )}
                           <div className="col-span-2">
-                            <label className="text-[10px] font-bold text-slate-400 uppercase">Outcome (O)</label>
-                            <input type="text" value={outInput} onChange={(e) => setOutInput(e.target.value)} className="w-full bg-[#020B12] border border-[#1A3347] p-2 mt-1 rounded text-white" />
+                            <label className="text-[13px] font-bold text-nt-text-muted ">Outcome (O)</label>
+                            <input type="text" value={outInput} onChange={(e) => setOutInput(e.target.value)} className="w-full bg-[#0a080f] border border-[#322154] p-2 mt-1 rounded text-white" />
                           </div>
                         </div>
 
-                        <div id="database-select-container" className="border-t border-[#1A3347] pt-4 grid grid-cols-2 gap-3">
+                        <div id="database-select-container" className="border-t border-[#322154] pt-4 grid grid-cols-2 gap-3">
                           <div>
-                            <label className="text-[10px] font-bold text-slate-400 uppercase">Database target</label>
-                            <select value={database} onChange={(e) => setDatabase(e.target.value as any)} className="w-full bg-[#020B12] border border-[#1A3347] p-2 mt-1 rounded text-white font-mono">
+                            <label className="text-[13px] font-bold text-nt-text-muted ">Database target</label>
+                            <select value={database} onChange={(e) => setDatabase(e.target.value as any)} className="w-full bg-[#0a080f] border border-[#322154] p-2 mt-1 rounded text-white font-mono">
                               <option value="PubMed">PubMed Medline</option>
                               <option value="Scopus">Scopus</option>
                             </select>
                           </div>
                           <div className="flex items-end">
-                            <button onClick={handleGenerateString} disabled={generatingString} className="w-full py-2 bg-nt-primary hover:bg-nt-primary/95 text-slate-950 font-bold uppercase transition-all cursor-pointer">
+                            <button onClick={handleGenerateString} disabled={generatingString} className="w-full py-2 bg-nt-primary hover:bg-nt-primary/95 text-black font-bold transition-all cursor-pointer">
                               {generatingString ? "Assembling Search..." : "Generate Search String"}
                             </button>
                           </div>
                         </div>
 
                         {searchStringResult && (
-                          <div className="bg-[#020B12] border border-[#1A3347] p-3 rounded space-y-2 mt-4 animate-fade-in font-mono text-[9px] text-left">
-                            <strong className="text-[#E8F4F8] block uppercase">Compiled Boolean Query:</strong>
-                            <p className="bg-[#0c1f30] p-2 select-all border border-[#1A3347] max-h-[80px] overflow-y-auto">{searchStringResult.query}</p>
+                          <div className="bg-[#0a080f] border border-[#322154] p-3 rounded space-y-2 mt-4 animate-fade-in font-mono text-[12px] text-left">
+                            <strong className="text-[#c4b5fd] block ">Compiled Boolean Query:</strong>
+                            <p className="bg-[#322154] p-2 select-all border border-[#322154] max-h-[80px] overflow-y-auto">{searchStringResult.query}</p>
                             <span className="text-nt-primary block font-bold">Resolved articles: {searchStringResult.count} papers matching query.</span>
                           </div>
                         )}
                       </div>
                     ) : (
-                      <div className="bg-[#071420]/30 border-2 border-dashed border-[#1A3347] p-8 text-center rounded flex flex-col items-center justify-center space-y-2 h-[200px]">
-                        <Search className="w-6 h-6 text-slate-600" />
-                        <span className="text-xs text-slate-400">Please formulate your research query on the left to extract segments.</span>
+                      <div className="bg-[#1f1634]/30 border-2 border-dashed border-[#322154] p-8 text-center rounded flex flex-col items-center justify-center space-y-2 h-[200px]">
+                        <Search className="w-6 h-6 text-nt-text-muted" />
+                        <span className="text-sm text-nt-text-muted">Please formulate your research query on the left to extract segments.</span>
                       </div>
                     )}
                   </div>
@@ -1388,23 +1405,23 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                 /* DEEP RESEARCH MODE (LITERATURE RESEARCH SUITE) */
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                   {/* Left Controls column */}
-                  <div className="lg:col-span-5 bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4 h-fit">
-                    <div className="border-b border-[#1A3347] pb-2 flex items-center justify-between">
-                      <h3 className="font-semibold text-sm text-white flex items-center gap-1.5">
-                        <Sparkles className="w-4.5 h-4.5 text-[#00C2A8]" />
+                  <div className="lg:col-span-5 bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4 h-fit">
+                    <div className="border-b border-[#322154] pb-2 flex items-center justify-between">
+                      <h3 className="font-semibold text-base text-white flex items-center gap-1.5">
+                        <Sparkles className="w-4.5 h-4.5 text-[#8b5cf6]" />
                         Literature Research Suite
                       </h3>
-                      <span className="text-[8px] font-mono font-bold bg-[#00C2A8]/15 text-[#00C2A8] border border-[#00C2A8]/30 px-1.5 py-0.5 rounded tracking-widest uppercase animate-pulse">
+                      <span className="text-[11px] font-mono font-bold bg-[#8b5cf6]/15 text-[#8b5cf6] border border-[#8b5cf6]/30 px-1.5 py-0.5 rounded tracking-widest animate-pulse">
                         Pro Active
                       </span>
                     </div>
 
-                    <div className="space-y-1.5 text-xs">
+                    <div className="space-y-1.5 text-sm">
                       <div className="flex justify-between items-center">
-                        <label className="font-semibold text-slate-400 uppercase">Core Investigation Question</label>
+                        <label className="font-semibold text-nt-text-muted ">Core Investigation Question</label>
                         <button 
                           onClick={() => setQuestion("What are the molecular biomarkers of silver nanoparticle cellular toxicity in microalgae?")} 
-                          className="text-[#00C2A8] hover:underline text-[10px] font-mono uppercase cursor-pointer"
+                          className="text-[#8b5cf6] hover:underline text-[13px] font-mono cursor-pointer"
                         >
                           Fill Sample
                         </button>
@@ -1414,16 +1431,16 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                         value={question} 
                         onChange={(e) => setQuestion(e.target.value)} 
                         placeholder="E.g., What are the molecular biomarkers of silver nanoparticle toxicity in microalgae?" 
-                        className="w-full bg-[#020B12] border border-[#1A3347] rounded p-2.5 text-xs text-white placeholder-slate-600 focus:border-[#00C2A8] focus:outline-none" 
+                        className="w-full bg-[#0a080f] border border-[#322154] rounded p-2.5 text-sm text-white placeholder-nt-text-muted focus:border-[#8b5cf6] focus:outline-none" 
                       />
                     </div>
 
-                    <div className="space-y-1.5 text-xs">
-                      <label className="font-semibold text-slate-400 uppercase">Research-Focused AI Model</label>
+                    <div className="space-y-1.5 text-sm">
+                      <label className="font-semibold text-nt-text-muted ">Research-Focused AI Model</label>
                       <select 
                         value={deepModel} 
                         onChange={(e) => setDeepModel(e.target.value)} 
-                        className="w-full bg-[#020B12] border border-[#1A3347] rounded p-2 text-xs text-white font-mono cursor-pointer focus:border-[#00C2A8] focus:outline-none"
+                        className="w-full bg-[#0a080f] border border-[#322154] rounded p-2 text-sm text-white font-mono cursor-pointer focus:border-[#8b5cf6] focus:outline-none"
                       >
                         <option value="Claude 3.5 Sonnet">Claude 3.5 Sonnet (High Accuracy)</option>
                         <option value="GPT-4o">GPT-4o (Reasoning Core)</option>
@@ -1433,9 +1450,9 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                     </div>
 
                     {/* Pipeline Stages checklist with real-time indicators */}
-                    <div className="space-y-2 border-t border-[#1A3347]/60 pt-3">
-                      <label className="font-semibold text-slate-400 uppercase text-[10px] tracking-wider block">Synthesis Pipeline Stages</label>
-                      <div className="space-y-2 text-xs">
+                    <div className="space-y-2 border-t border-[#322154]/60 pt-3">
+                      <label className="font-semibold text-nt-text-muted text-[13px] tracking-wider block">Synthesis Pipeline Stages</label>
+                      <div className="space-y-2 text-sm">
                         {[
                           { id: 1, label: "Query Expansion", desc: "Translates topic into 8 precise Boolean strings" },
                           { id: 2, label: "Parallel PubMed Search", desc: "Gathers up to 40 relevant study abstracts in parallel" },
@@ -1449,24 +1466,24 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                             <div 
                               key={stage.id} 
                               className={`p-2 border transition-all ${
-                                isActive ? "bg-[#0C1F30] border-[#00C2A8]" :
-                                isCompleted ? "bg-[#042426]/30 border-emerald-500/30" : "bg-[#020B12]/40 border-[#1A3347]/50"
+                                isActive ? "bg-[#322154] border-[#8b5cf6]" :
+                                isCompleted ? "bg-[#042426]/30 border-emerald-500/30" : "bg-[#0a080f]/40 border-[#322154]/50"
                               } rounded flex items-start gap-2.5`}
                             >
                               <div className="mt-0.5">
                                 {isCompleted ? (
-                                  <span className="text-emerald-400 font-bold font-mono">✓</span>
+                                  <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
                                 ) : isActive ? (
-                                  <span className="w-3.5 h-3.5 block border-2 border-[#00C2A8] border-t-transparent rounded-full animate-spin" />
+                                  <span className="w-3.5 h-3.5 block border-2 border-[#8b5cf6] border-t-transparent rounded-full animate-spin" />
                                 ) : (
-                                  <span className="text-slate-600 font-mono text-[10px]">{stage.id}</span>
+                                  <span className="text-nt-text-muted font-mono text-[13px]">{stage.id}</span>
                                 )}
                               </div>
                               <div>
-                                <p className={`font-semibold text-[11px] ${
-                                  isCompleted ? "text-emerald-400" : isActive ? "text-[#00C2A8]" : "text-slate-400"
+                                <p className={`font-semibold text-[14px] ${
+                                  isCompleted ? "text-emerald-400" : isActive ? "text-[#8b5cf6]" : "text-nt-text-muted"
                                 }`}>{stage.label}</p>
-                                <p className="text-[9px] text-slate-500">{stage.desc}</p>
+                                <p className="text-[12px] text-nt-text-muted">{stage.desc}</p>
                               </div>
                             </div>
                           );
@@ -1477,7 +1494,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                     <button 
                       onClick={handleDeepResearch} 
                       disabled={deepRunning || !question.trim()} 
-                      className="w-full py-2.5 bg-[#00C2A8] hover:bg-[#00C2A8]/95 text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 disabled:opacity-50 transition-all cursor-pointer"
+                      className="w-full py-2.5 bg-[#8b5cf6] hover:bg-[#8b5cf6]/95 text-black font-bold text-sm tracking-wider flex items-center justify-center gap-1.5 disabled:opacity-50 transition-all cursor-pointer"
                     >
                       {deepRunning ? (
                         <>
@@ -1491,20 +1508,20 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                   {/* Right Outputs column */}
                   <div className="lg:col-span-7 space-y-4">
                     {!deepRunning && !deepResult && (
-                      <div className="bg-[#071420] border-2 border-[#1A3347] p-8 text-center rounded-xl flex flex-col items-center justify-center space-y-3 min-h-[350px]">
+                      <div className="bg-[#1f1634] border-2 border-[#322154] p-8 text-center rounded-xl flex flex-col items-center justify-center space-y-3 min-h-[350px]">
                         {deepError ? (
                           <>
                             <AlertCircle className="w-8 h-8 text-rose-500 animate-bounce" />
-                            <h3 className="font-mono text-xs font-bold text-white uppercase tracking-widest text-rose-400">Deep Research Failed</h3>
-                            <p className="text-xs text-rose-300 max-w-sm bg-rose-500/10 border border-rose-500/20 p-3 rounded">
+                            <h3 className="font-mono text-sm font-bold text-white tracking-widest text-rose-400">Deep Research Failed</h3>
+                            <p className="text-sm text-rose-300 max-w-sm bg-rose-500/10 border border-rose-500/20 p-3 rounded">
                               {deepError}
                             </p>
                           </>
                         ) : (
                           <>
-                            <Sparkles className="w-8 h-8 text-[#00C2A8] animate-pulse" />
-                            <h3 className="font-mono text-xs font-bold text-white uppercase tracking-widest">Awaiting Deep Research Query</h3>
-                            <p className="text-xs text-slate-400 max-w-sm">
+                            <Sparkles className="w-8 h-8 text-[#8b5cf6] animate-pulse" />
+                            <h3 className="font-mono text-sm font-bold text-white tracking-widest">Awaiting Deep Research Query</h3>
+                            <p className="text-sm text-nt-text-muted max-w-sm">
                               Formulate your primary research question on the left panel, and click "Synthesize with Deep Research" to run the 5-stage automated PubMed pipeline.
                             </p>
                           </>
@@ -1513,12 +1530,12 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                     )}
 
                     {deepRunning && (
-                      <div className="bg-[#071420] border-2 border-[#1A3347] p-8 rounded-xl flex flex-col items-center justify-center space-y-4 min-h-[350px]">
+                      <div className="bg-[#1f1634] border-2 border-[#322154] p-8 rounded-xl flex flex-col items-center justify-center space-y-4 min-h-[350px]">
                         <div className="relative w-16 h-16 flex items-center justify-center">
-                          <span className="absolute inset-0 border-4 border-[#00C2A8]/20 border-t-[#00C2A8] rounded-full animate-spin" />
-                          <Sparkles className="w-6 h-6 text-[#00C2A8] animate-pulse" />
+                          <span className="absolute inset-0 border-4 border-[#8b5cf6]/20 border-t-[#8b5cf6] rounded-full animate-spin" />
+                          <Sparkles className="w-6 h-6 text-[#8b5cf6] animate-pulse" />
                         </div>
-                        <h3 className="font-mono text-xs font-bold text-white uppercase tracking-widest animate-pulse">
+                        <h3 className="font-mono text-sm font-bold text-white tracking-widest animate-pulse">
                           Active Stage: {
                             deepStage === 1 ? "Query Expansion..." :
                             deepStage === 2 ? "PubMed Abstract Harvesting..." :
@@ -1526,7 +1543,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                             deepStage === 4 ? "Synthesizing Reports..." : "Factual Verification & Audit..."
                           }
                         </h3>
-                        <p className="text-xs text-slate-400 max-w-xs text-center">
+                        <p className="text-sm text-nt-text-muted max-w-xs text-center">
                           Performing deep multi-tiered literature alignment. This can take up to 30 seconds due to extensive citation cross-referencing.
                         </p>
                       </div>
@@ -1535,14 +1552,14 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                     {deepResult && (
                       <div className="space-y-6 animate-fade-in">
                         {/* Lit synthesis report container */}
-                        <div className="bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4 rounded-xl text-left">
-                          <div className="flex justify-between items-center border-b border-[#1A3347] pb-3">
+                        <div className="bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4 rounded-xl text-left">
+                          <div className="flex justify-between items-center border-b border-[#322154] pb-3">
                             <div>
-                              <h3 className="font-bold text-sm text-white flex items-center gap-1.5">
-                                <FileText className="w-4 h-4 text-[#00C2A8]" />
+                              <h3 className="font-bold text-base text-white flex items-center gap-1.5">
+                                <FileText className="w-4 h-4 text-[#8b5cf6]" />
                                 Synthesized Literature Review
                               </h3>
-                              <p className="text-[10px] text-slate-500 font-mono mt-0.5">
+                              <p className="text-[13px] text-nt-text-muted font-mono mt-0.5">
                                 Harvested {deepResult.papersCount} papers; scored and synthesized top {deepResult.topPapers.length} articles.
                               </p>
                             </div>
@@ -1553,7 +1570,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                                   setCopiedId("report");
                                   setTimeout(() => setCopiedId(null), 1500);
                                 }} 
-                                className="px-2.5 py-1.5 bg-[#0C1F30] border border-[#1A3347] text-[#00C2A8] text-[10px] font-mono uppercase font-bold hover:border-[#00C2A8] transition-colors cursor-pointer"
+                                className="px-2.5 py-1.5 bg-[#322154] border border-[#322154] text-[#8b5cf6] text-[13px] font-mono font-bold hover:border-[#8b5cf6] transition-colors cursor-pointer"
                               >
                                 {copiedId === "report" ? "Copied!" : "Copy Report"}
                               </button>
@@ -1568,7 +1585,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                                   a.click();
                                   document.body.removeChild(a);
                                 }} 
-                                className="px-2.5 py-1.5 bg-[#00C2A8] text-slate-950 text-[10px] font-mono uppercase font-black hover:bg-[#00C2A8]/90 transition-colors cursor-pointer"
+                                className="px-2.5 py-1.5 bg-[#8b5cf6] text-black text-[13px] font-mono font-black hover:bg-[#8b5cf6]/90 transition-colors cursor-pointer"
                               >
                                 Download MD
                               </button>
@@ -1576,42 +1593,42 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                           </div>
 
                           {/* Markdown renderer */}
-                          <div className="markdown-body text-xs text-slate-200 leading-relaxed max-h-[380px] overflow-y-auto pr-1 space-y-4">
+                          <div className="markdown-body text-sm text-nt-text leading-relaxed max-h-[380px] overflow-y-auto pr-1 space-y-4">
                             <MarkdownRenderer>{deepResult.report}</MarkdownRenderer>
                           </div>
                         </div>
 
                         {/* Verified claims checklist widget */}
-                        <div className="bg-[#071420] border-2 border-[#1A3347] p-5 rounded-xl space-y-3 text-left">
-                          <h4 className="font-mono font-bold text-[#00C2A8] text-xs uppercase tracking-wider flex items-center gap-2">
-                            <ShieldCheck className="w-4 h-4 text-[#00C2A8]" />
+                        <div className="bg-[#1f1634] border-2 border-[#322154] p-5 rounded-xl space-y-3 text-left">
+                          <h4 className="font-mono font-bold text-[#8b5cf6] text-sm tracking-wider flex items-center gap-2">
+                            <ShieldCheck className="w-4 h-4 text-[#8b5cf6]" />
                             Verified Literature Claims
                           </h4>
-                          <p className="text-[10px] text-slate-400 leading-relaxed">
+                          <p className="text-[13px] text-nt-text-muted leading-relaxed">
                             These critical scientific assertions were extracted automatically from the report text and vetted against core abstracts for direct factual compliance.
                           </p>
 
                           <div className="space-y-2.5 pt-1">
                             {deepResult.verifiedClaims && deepResult.verifiedClaims.map((claim: any, idx: number) => (
-                              <div key={idx} className="bg-[#020B12] border border-[#1A3347] p-3 rounded flex items-start gap-2.5">
+                              <div key={idx} className="bg-[#0a080f] border border-[#322154] p-3 rounded flex items-start gap-2.5">
                                 <span className={`w-2.5 h-2.5 mt-1 rounded-full shrink-0 ${
                                   claim.verdict === "supported" ? "bg-emerald-500 shadow-[0_0_8px_#10B981]" :
                                   claim.verdict === "partial" ? "bg-amber-500 shadow-[0_0_8px_#F59E0B]" : "bg-rose-500 shadow-[0_0_8px_#EF4444]"
                                 }`} />
                                 <div className="flex-1 space-y-1">
-                                  <p className="text-xs text-slate-200 font-medium leading-relaxed font-sans">"{claim.claim}"</p>
-                                  <div className="flex justify-between items-center text-[9px] font-mono pt-1">
-                                    <span className="text-slate-400 uppercase">Verdict: <strong className={
+                                  <p className="text-sm text-nt-text font-medium leading-relaxed font-sans">"{claim.claim}"</p>
+                                  <div className="flex justify-between items-center text-[12px] font-mono pt-1">
+                                    <span className="text-nt-text-muted ">Verdict: <strong className={
                                       claim.verdict === "supported" ? "text-emerald-400" :
                                       claim.verdict === "partial" ? "text-amber-400" : "text-rose-400"
-                                    }>{claim.verdict.toUpperCase()}</strong></span>
-                                    <span className="text-slate-500 italic">Source: {claim.citation}</span>
+                                    }>{claim.verdict}</strong></span>
+                                    <span className="text-nt-text-muted italic">Source: {claim.citation}</span>
                                   </div>
                                 </div>
                               </div>
                             ))}
                             {(!deepResult.verifiedClaims || deepResult.verifiedClaims.length === 0) && (
-                              <p className="text-[10px] text-slate-500">No verifiable scientific claims parsed from the synthesis report.</p>
+                              <p className="text-[13px] text-nt-text-muted">No verifiable scientific claims parsed from the synthesis report.</p>
                             )}
                           </div>
                         </div>
@@ -1630,38 +1647,38 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                 {(["identified", "screen_title", "full_text", "included"] as const).map((colName) => {
                   const items = columns[colName];
                   return (
-                    <div key={colName} className="bg-[#071420] border-2 border-[#1A3347] p-3 space-y-3 flex flex-col min-h-[300px]">
-                      <div className="border-b border-[#1A3347] pb-2">
-                        <span className="text-[10px] font-mono font-black text-[#E8F4F8] uppercase block">{colName}</span>
-                        <span className="text-[9px] font-mono text-[#7BA3B8] uppercase block">N = {items.length} records</span>
+                    <div key={colName} className="bg-[#1f1634] border-2 border-[#322154] p-3 space-y-3 flex flex-col min-h-[300px]">
+                      <div className="border-b border-[#322154] pb-2">
+                        <span className="text-[13px] font-mono font-black text-[#c4b5fd] block">{colName}</span>
+                        <span className="text-[12px] font-mono text-[#8b5cf6] block">N = {items.length} records</span>
                       </div>
 
                       <div className="flex-1 space-y-2.5 overflow-y-auto">
                         {items.length === 0 && (
-                          <div className="flex flex-col items-center justify-center h-full text-center p-4 border border-dashed border-[#1A3347]/50 rounded bg-[#020B12]/40 text-slate-500 font-sans min-h-[180px]">
-                            <AlertCircle className="w-4 h-4 mb-1 text-slate-600" />
-                            <p className="text-[10px] font-medium leading-relaxed">No papers inside column</p>
+                          <div className="flex flex-col items-center justify-center h-full text-center p-4 border border-dashed border-[#322154]/50 rounded bg-[#0a080f]/40 text-nt-text-muted font-sans min-h-[180px]">
+                            <AlertCircle className="w-4 h-4 mb-1 text-nt-text-muted" />
+                            <p className="text-[13px] font-medium leading-relaxed">No papers inside column</p>
                             {colName === "identified" && (
-                              <p className="text-[9px] text-[#7BA3B8]/60 mt-1">Execute "Synthesize with Deep Research" in Tab 1 to harvest real literature!</p>
+                              <p className="text-[12px] text-[#8b5cf6]/60 mt-1">Execute "Synthesize with Deep Research" in Tab 1 to harvest real literature!</p>
                             )}
                           </div>
                         )}
                         {items.map((item) => (
-                          <div key={item.id} className="bg-[#020B12] border border-[#1A3347] p-2.5 space-y-2">
-                            <div className="text-[11px] font-bold text-white uppercase font-display leading-tight">{item.title}</div>
-                            <p className="text-[9.5px] text-[#7BA3B8] line-clamp-2">{item.abstract}</p>
-                            <div className="flex gap-1.5 pt-1 border-t border-[#1A3347]/50 mt-1">
+                          <div key={item.id} className="bg-[#0a080f] border border-[#322154] p-2.5 space-y-2">
+                            <div className="text-[14px] font-bold text-white font-display leading-tight">{item.title}</div>
+                            <p className="text-[12px] text-[#8b5cf6] line-clamp-2">{item.abstract}</p>
+                            <div className="flex gap-1.5 pt-1 border-t border-[#322154]/50 mt-1">
                               {colName !== "included" && (
                                 <button onClick={() => {
                                   const nextCol = colName === "identified" ? "screen_title" : colName === "screen_title" ? "full_text" : "included";
                                   movePaper(item.id, colName, nextCol);
-                                }} className="text-[8px] font-mono font-bold bg-nt-primary/15 text-nt-primary px-2 py-0.5 border border-nt-primary/25">Approve</button>
+                                }} className="text-[11px] font-mono font-bold bg-nt-primary/15 text-nt-primary px-2 py-0.5 border border-nt-primary/25">Approve</button>
                               )}
                               {colName !== "identified" && (
                                 <button onClick={() => {
                                   const prevCol = colName === "included" ? "full_text" : colName === "full_text" ? "screen_title" : "identified";
                                   movePaper(item.id, colName, prevCol);
-                                }} className="text-[8px] font-mono font-bold bg-rose-500/15 text-rose-400 px-2 py-0.5 border border-rose-500/25">Reject</button>
+                                }} className="text-[11px] font-mono font-bold bg-rose-500/15 text-rose-400 px-2 py-0.5 border border-rose-500/25">Reject</button>
                               )}
                             </div>
                           </div>
@@ -1677,14 +1694,14 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
           {/* TAB 3: DATA EXTRACTION GRID VIEW */}
           {activeTab === "templates" && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in text-left">
-              <div className="lg:col-span-5 bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4">
-                <h3 className="font-semibold text-sm text-white flex items-center gap-1.5 pb-2 border-b border-[#1A3347]">
-                  <FileText className="w-4.5 h-4.5 text-purple-400" />
+              <div className="lg:col-span-5 bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4">
+                <h3 className="font-semibold text-base text-white flex items-center gap-1.5 pb-2 border-b border-[#322154]">
+                  <FileText className="w-4.5 h-4.5 text-[#8b5cf6]" />
                   Data Extraction
                 </h3>
 
                 <div className="space-y-1">
-                  <select value={extractionTemplateType} onChange={(e) => setExtractionTemplateType(e.target.value as any)} className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-xs text-white">
+                  <select value={extractionTemplateType} onChange={(e) => setExtractionTemplateType(e.target.value as any)} className="w-full bg-[#0a080f] border border-[#322154] p-2 text-sm text-white">
                     <option value="rct">Cochrane RCT Template</option>
                     <option value="cohort">Newcastle-Ottawa Cohort</option>
                   </select>
@@ -1692,36 +1709,36 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
 
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase">Literature Abstract text</label>
+                    <label className="text-[13px] font-bold text-nt-text-muted ">Literature Abstract text</label>
                   </div>
-                  <textarea rows={6} value={extractionAbstract} onChange={(e) => setExtractionAbstract(e.target.value)} placeholder="Paste clinical text block..." className="w-full bg-[#020B12] border border-[#1A3347] p-2.5 text-xs text-white" />
+                  <textarea rows={6} value={extractionAbstract} onChange={(e) => setExtractionAbstract(e.target.value)} placeholder="Paste clinical text block..." className="w-full bg-[#0a080f] border border-[#322154] p-2.5 text-sm text-white" />
                 </div>
 
-                <button onClick={handlePreFillExtractionAI} disabled={extracting || !extractionAbstract.trim()} className="w-full py-2 bg-purple-500 text-slate-950 font-bold uppercase text-xs flex justify-center items-center gap-1.5">
+                <button onClick={handlePreFillExtractionAI} disabled={extracting || !extractionAbstract.trim()} className="w-full py-2 bg-nt-primary text-black font-bold text-sm flex justify-center items-center gap-1.5">
                   {extracting ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : "Deconstruct to Grid Variables"}
                 </button>
               </div>
 
               <div className="lg:col-span-7">
                 {extractionTemplateType === "rct" ? (
-                  <div className="bg-[#071420] border-2 border-[#1A3347] p-5 space-y-3 text-xs">
-                    <h3 className="font-bold border-b border-[#1A3347] pb-2 text-white">RCT Cochrane Records</h3>
+                  <div className="bg-[#1f1634] border-2 border-[#322154] p-5 space-y-3 text-sm">
+                    <h3 className="font-bold border-b border-[#322154] pb-2 text-white">RCT Cochrane Records</h3>
                     <div className="space-y-2">
                       {Object.entries(rctForm).map(([k, v]) => (
-                        <div key={k} className="p-2.5 bg-[#020B12] border border-[#1A3347] flex justify-between">
-                          <span className="text-slate-400 font-mono text-[10px] uppercase">{k.replace("_", " ")}:</span>
+                        <div key={k} className="p-2.5 bg-[#0a080f] border border-[#322154] flex justify-between">
+                          <span className="text-nt-text-muted font-mono text-[13px] ">{k.replace("_", " ")}:</span>
                           <span className="text-white text-right font-sans">{v}</span>
                         </div>
                       ))}
                     </div>
                   </div>
                 ) : (
-                  <div className="bg-[#071420] border-2 border-[#1A3347] p-5 space-y-3 text-xs">
-                    <h3 className="font-bold border-b border-[#1A3347] pb-2 text-white">Newcastle Cohort Records</h3>
+                  <div className="bg-[#1f1634] border-2 border-[#322154] p-5 space-y-3 text-sm">
+                    <h3 className="font-bold border-b border-[#322154] pb-2 text-white">Newcastle Cohort Records</h3>
                     <div className="space-y-2">
                       {Object.entries(cohortForm).map(([k, v]) => (
-                        <div key={k} className="p-2.5 bg-[#020B12] border border-[#1A3347] flex justify-between">
-                          <span className="text-slate-400 font-mono text-[10px] uppercase">{k.replace("_", " ")}:</span>
+                        <div key={k} className="p-2.5 bg-[#0a080f] border border-[#322154] flex justify-between">
+                          <span className="text-nt-text-muted font-mono text-[13px] ">{k.replace("_", " ")}:</span>
                           <span className="text-white text-right font-sans">{v}</span>
                         </div>
                       ))}
@@ -1735,15 +1752,15 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
           {/* TAB 4: QUALITY VIEW */}
           {activeTab === "quality" && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in text-left">
-              <div className="lg:col-span-5 bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4">
-                <h3 className="font-semibold text-sm text-white flex items-center gap-1.5 pb-2 border-b border-[#1A3347]">
-                  <ShieldCheck className="w-4.5 h-4.5 text-emerald-400" />
+              <div className="lg:col-span-5 bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4">
+                <h3 className="font-semibold text-base text-white flex items-center gap-1.5 pb-2 border-b border-[#322154]">
+                  <ShieldCheck className="w-4.5 h-4.5 text-[#a3e635]" />
                   RoB 2 Bias Assessment
                 </h3>
 
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase">Assessment Standard</label>
-                  <select value={selectedTool} onChange={(e) => setSelectedTool(e.target.value as any)} className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-xs text-white">
+                  <label className="text-[13px] font-bold text-nt-text-muted ">Assessment Standard</label>
+                  <select value={selectedTool} onChange={(e) => setSelectedTool(e.target.value as any)} className="w-full bg-[#0a080f] border border-[#322154] p-2 text-sm text-white">
                     <option value="RoB 2">Cochrane RoB 2 (RCTs)</option>
                     <option value="NOS">Newcastle-Ottawa Scale</option>
                   </select>
@@ -1759,14 +1776,14 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                   if (allPapers.length === 0) return null;
                   return (
                     <div className="space-y-1.5">
-                      <label className="text-[10px] font-bold text-slate-400 uppercase">Load screened paper abstract</label>
+                      <label className="text-[13px] font-bold text-nt-text-muted ">Load screened paper abstract</label>
                       <select
                         onChange={(e) => {
                           const found = allPapers.find(p => p.id === e.target.value);
                           if (found) setAbstractText(found.abstract);
                         }}
                         defaultValue=""
-                        className="w-full bg-[#020B12] border border-[#1A3347] p-2 text-xs text-white"
+                        className="w-full bg-[#0a080f] border border-[#322154] p-2 text-sm text-white"
                       >
                         <option value="" disabled>-- Select a paper from screening --</option>
                         {allPapers.map((p) => (
@@ -1781,20 +1798,20 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
 
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase">Abstract methodology text</label>
+                    <label className="text-[13px] font-bold text-nt-text-muted ">Abstract methodology text</label>
                   </div>
-                  <textarea rows={5} value={abstractText} onChange={(e) => setAbstractText(e.target.value)} placeholder="Paste clinical trial text..." className="w-full bg-[#020B12] border border-[#1A3347] p-2.5 text-xs text-white" />
+                  <textarea rows={5} value={abstractText} onChange={(e) => setAbstractText(e.target.value)} placeholder="Paste clinical trial text..." className="w-full bg-[#0a080f] border border-[#322154] p-2.5 text-sm text-white" />
                 </div>
 
-                <button onClick={handleAssessBias} disabled={assessing || !abstractText.trim()} className="w-full py-2 bg-emerald-500 text-slate-950 font-bold uppercase text-xs">
+                <button onClick={handleAssessBias} disabled={assessing || !abstractText.trim()} className="w-full py-2 bg-nt-primary text-black font-bold text-sm">
                   {assessing ? "Auditing bias risk..." : "Run Cochrane Audit"}
                 </button>
               </div>
 
               <div className="lg:col-span-7">
                 {qualityError && (
-                  <div className="bg-[#071420] border-2 border-[#1A3347] p-5 space-y-2 animate-fade-in text-rose-400 text-xs">
-                    <h3 className="font-bold border-b border-[#1A3347] pb-2 text-rose-300 uppercase font-mono text-[9px] tracking-widest flex items-center gap-1.5">
+                  <div className="bg-[#1f1634] border-2 border-[#322154] p-5 space-y-2 animate-fade-in text-rose-400 text-sm">
+                    <h3 className="font-bold border-b border-[#322154] pb-2 text-rose-300 font-mono text-[12px] tracking-widest flex items-center gap-1.5">
                       <AlertCircle className="w-4 h-4" />
                       Quality Assessment Failed
                     </h3>
@@ -1803,16 +1820,16 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                 )}
 
                 {assessmentResult && (
-                  <div className="bg-[#071420] border-2 border-[#1A3347] p-5 space-y-4 animate-fade-in text-xs">
-                    <h3 className="font-bold border-b border-[#1A3347] pb-2 text-white">Bias Risk Allocations</h3>
+                  <div className="bg-[#1f1634] border-2 border-[#322154] p-5 space-y-4 animate-fade-in text-sm">
+                    <h3 className="font-bold border-b border-[#322154] pb-2 text-white">Bias Risk Allocations</h3>
                     <div className="space-y-3">
                       {Object.entries(assessmentResult).map(([domain, obj]) => (
-                        <div key={domain} className="p-3 bg-[#020B12] border border-[#1A3347] space-y-1">
+                        <div key={domain} className="p-3 bg-[#0a080f] border border-[#322154] space-y-1">
                           <div className="flex justify-between text-white font-medium">
                             <span>{domain}:</span>
-                            <span className="text-amber-400 font-mono uppercase text-[10px]">{obj.rating}</span>
+                            <span className="text-amber-400 font-mono text-[13px]">{obj.rating}</span>
                           </div>
-                          <p className="text-[#7BA3B8] text-[10px] mt-1">{obj.rationale}</p>
+                          <p className="text-[#8b5cf6] text-[13px] mt-1">{obj.rationale}</p>
                         </div>
                       ))}
                     </div>
@@ -1824,14 +1841,14 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
 
           {/* TAB 5: SEARCH HISTORY VIEW */}
           {activeTab === "history" && (
-            <div id="search-history-canvas" className="bg-[#071420] border-2 border-[#1A3347] p-6 space-y-6 text-left animate-fade-in">
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-[#1A3347]">
+            <div id="search-history-canvas" className="bg-[#1f1634] border-2 border-[#322154] p-6 space-y-6 text-left animate-fade-in">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-[#322154]">
                 <div>
-                  <h3 className="text-sm font-bold text-white uppercase flex items-center gap-2 font-display">
-                    <History className="w-5 h-5 text-[#00C2A8]" />
+                  <h3 className="text-base font-bold text-white flex items-center gap-2 font-display">
+                    <History className="w-5 h-5 text-[#8b5cf6]" />
                     Query Formula Archives
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-sm text-nt-text-muted mt-1">
                     Review and retrieve previously formulated Boolean search syntax expressions cached in local database blocks.
                   </p>
                 </div>
@@ -1839,20 +1856,20 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                   <div className="flex items-center gap-2">
                     {showClearConfirm ? (
                       <div className="flex items-center gap-1.5 p-1 bg-red-950/20 border border-red-500/30 rounded">
-                        <span className="text-[10px] text-red-300 font-mono">Confirm?</span>
+                        <span className="text-[13px] text-red-300 font-mono">Confirm?</span>
                         <button
                           onClick={() => {
                             setSearchHistory([]);
                             localStorage.removeItem("systematic-search-history");
                             setShowClearConfirm(false);
                           }}
-                          className="px-2 py-0.5 bg-red-650 hover:bg-red-600 text-white text-[10px] font-mono rounded"
+                          className="px-2 py-0.5 bg-rose-600 hover:bg-rose-500 text-white text-[13px] font-mono rounded"
                         >
                           Yes
                         </button>
                         <button
                           onClick={() => setShowClearConfirm(false)}
-                          className="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-mono rounded"
+                          className="px-2 py-0.5 bg-nt-elevated hover:bg-nt-elevated/70 text-nt-text-sec text-[13px] font-mono rounded"
                         >
                           No
                         </button>
@@ -1860,7 +1877,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                     ) : (
                       <button
                         onClick={() => setShowClearConfirm(true)}
-                        className="px-3 py-1.5 bg-[#0C1F30] hover:bg-red-950/35 border border-[#1A3347] hover:border-red-600/40 text-rose-450 hover:text-rose-300 text-xs font-mono uppercase tracking-wider transition-all rounded cursor-pointer"
+                        className="px-3 py-1.5 bg-[#322154] hover:bg-red-950/35 border border-[#322154] hover:border-red-600/40 text-rose-400 hover:text-rose-300 text-sm font-mono tracking-wider transition-all rounded cursor-pointer"
                       >
                         Clear Search Archive
                       </button>
@@ -1870,23 +1887,23 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
               </div>
 
               {searchHistory.length === 0 ? (
-                <div className="text-center py-12 bg-[#020B12] border border-[#1A3347] rounded-lg">
-                  <History className="w-8 h-8 text-[#1A3347] mx-auto mb-3 animate-pulse" />
-                  <span className="text-slate-400 text-xs font-mono uppercase tracking-widest block">No Queries Cached</span>
-                  <p className="text-slate-500 text-[11px] max-w-md mx-auto mt-1 leading-relaxed">
+                <div className="text-center py-12 bg-[#0a080f] border border-[#322154] rounded-lg">
+                  <History className="w-8 h-8 text-[#322154] mx-auto mb-3 animate-pulse" />
+                  <span className="text-nt-text-muted text-sm font-mono tracking-widest block">No Queries Cached</span>
+                  <p className="text-nt-text-muted text-[14px] max-w-md mx-auto mt-1 leading-relaxed">
                     Once you construct and compile PICO study filters or systematic Boolean search arrays in PubMed or Scopus, they will reside here for instant retrieval.
                   </p>
                 </div>
               ) : (
                 <div className="space-y-4">
                   {searchHistory.map((item) => (
-                    <div key={item.id} className="p-4 bg-[#020B12] border border-[#1A3347] rounded-lg hover:border-[#204a6e] transition-all space-y-3.5 relative group">
-                      <div className="flex flex-wrap justify-between items-start gap-2 border-b border-[#1A3347]/50 pb-2">
+                    <div key={item.id} className="p-4 bg-[#0a080f] border border-[#322154] rounded-lg hover:border-[#204a6e] transition-all space-y-3.5 relative group">
+                      <div className="flex flex-wrap justify-between items-start gap-2 border-b border-[#322154]/50 pb-2">
                         <div className="space-y-1">
-                          <span className="text-[9px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 bg-[#00C2A8]/10 text-[#00C2A8] border border-[#00C2A8]/20 rounded mr-2">
+                          <span className="text-[12px] font-mono font-bold tracking-widest px-2 py-0.5 bg-[#8b5cf6]/10 text-[#8b5cf6] border border-[#8b5cf6]/20 rounded mr-2">
                             {item.database}
                           </span>
-                          <span className="text-[10px] text-slate-500 font-mono">Recorded: {item.timestamp}</span>
+                          <span className="text-[13px] text-nt-text-muted font-mono">Recorded: {item.timestamp}</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <button
@@ -1895,7 +1912,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                               setQuestion(item.question);
                               setSearchStringResult({ query: item.query, count: 0 });
                             }}
-                            className="text-[10px] text-teal-400 hover:text-teal-300 font-mono uppercase tracking-wider flex items-center gap-1 bg-[#00C2A8]/5 px-2.5 py-1 border border-[#00C2A8]/10 hover:border-[#00C2A8]/40 transition-all rounded cursor-pointer"
+                            className="text-[13px] text-[#c4b5fd] hover:text-[#c4b5fd] font-mono tracking-wider flex items-center gap-1 bg-[#8b5cf6]/5 px-2.5 py-1 border border-[#8b5cf6]/10 hover:border-[#8b5cf6]/40 transition-all rounded cursor-pointer"
                           >
                             <RefreshCw className="w-3 h-3" />
                             Load Back
@@ -1908,7 +1925,7 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                                 return list;
                               });
                             }}
-                            className="text-[10px] text-rose-450 hover:text-rose-300 font-mono uppercase font-black cursor-pointer bg-rose-500/5 hover:bg-rose-500/10 p-1 border border-rose-500/10 rounded"
+                            className="text-[13px] text-rose-400 hover:text-rose-300 font-mono font-black cursor-pointer bg-rose-500/5 hover:bg-rose-500/10 p-1 border border-rose-500/10 rounded"
                             title="Delete query record"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1917,13 +1934,13 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                       </div>
 
                       <div className="space-y-1">
-                        <span className="text-[9px] font-mono text-slate-550 uppercase tracking-widest block">Inquiry Topic</span>
-                        <p className="text-xs font-semibold text-slate-200">{item.question}</p>
+                        <span className="text-[12px] font-mono text-nt-text-muted tracking-widest block">Inquiry Topic</span>
+                        <p className="text-sm font-semibold text-nt-text">{item.question}</p>
                       </div>
 
                       <div className="space-y-1.5 pt-1">
                         <div className="flex justify-between items-center">
-                          <span className="text-[9px] font-mono text-slate-550 uppercase tracking-widest block">Synthesized Boolean Formula</span>
+                          <span className="text-[12px] font-mono text-nt-text-muted tracking-widest block">Synthesized Boolean Formula</span>
                           <button
                             onClick={() => {
                               try {
@@ -1945,13 +1962,13 @@ Format your answer as direct, helpful peer review remarks. Limit to 3 short bull
                                 console.error("Clipboard fallback failed", err);
                               }
                             }}
-                            className="text-[9px] text-[#00C2A8] hover:underline uppercase font-mono flex items-center gap-1 cursor-pointer bg-[#00C2A8]/5 hover:bg-[#00C2A8]/10 px-2 py-1 rounded transition-all border border-[#00C2A8]/15"
+                            className="text-[12px] text-[#8b5cf6] hover:underline font-mono flex items-center gap-1 cursor-pointer bg-[#8b5cf6]/5 hover:bg-[#8b5cf6]/10 px-2 py-1 rounded transition-all border border-[#8b5cf6]/15"
                           >
                             <Copy className="w-3 h-3" />
                             {copiedId === item.id ? "COPIED!" : "Copy Formula"}
                           </button>
                         </div>
-                        <div className="p-3 bg-slate-950/80 border border-[#1A3347] rounded font-mono text-[11px] text-[#00C2A8] break-all select-all leading-relaxed whitespace-pre-wrap">
+                        <div className="p-3 bg-nt-bg/80 border border-[#322154] rounded font-mono text-[14px] text-[#8b5cf6] break-all select-all leading-relaxed whitespace-pre-wrap">
                           {item.query}
                         </div>
                       </div>

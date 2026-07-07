@@ -15,14 +15,14 @@ interface TrustBadgeProps {
 
 const LEVEL_CONFIG: Record<TrustLevel, { label: string; color: string; bg: string; border: string; icon: React.ReactNode }> = {
   verified: {
-    label: '✓ Verified Against Literature',
+    label: 'Verified Against Literature',
     color: 'text-emerald-400',
     bg: 'bg-emerald-950/30',
     border: 'border-emerald-600/30',
     icon: <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />,
   },
   partial: {
-    label: '⚠ Partially Verified',
+    label: 'Partially Verified',
     color: 'text-amber-400',
     bg: 'bg-amber-950/30',
     border: 'border-amber-600/30',
@@ -36,7 +36,7 @@ const LEVEL_CONFIG: Record<TrustLevel, { label: string; color: string; bg: strin
     icon: <HelpCircle className="w-3.5 h-3.5 text-gray-400" />,
   },
   low: {
-    label: '⚠ Low Confidence — Verify with Caution',
+    label: 'Low Confidence — Verify with Caution',
     color: 'text-red-400',
     bg: 'bg-red-950/30',
     border: 'border-red-600/30',
@@ -49,7 +49,7 @@ export default function TrustBadge({ level, verifiedCount, totalCount, sources, 
 
   if (compact) {
     return (
-      <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[9px] font-mono font-bold border ${config.bg} ${config.border} ${config.color}`}>
+      <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-[12px] font-mono font-bold border ${config.bg} ${config.border} ${config.color}`}>
         {config.icon}
         {config.label}
       </span>
@@ -62,11 +62,11 @@ export default function TrustBadge({ level, verifiedCount, totalCount, sources, 
         {config.icon}
       </div>
       <div className="flex-1 min-w-0">
-        <p className={`text-[10px] font-mono font-bold uppercase tracking-wider ${config.color}`}>
+        <p className={`text-[13px] font-mono font-bold tracking-wider ${config.color}`}>
           {config.label}
         </p>
         {tooltip && (
-          <p className="text-[9px] text-gray-500 mt-0.5 leading-relaxed">{tooltip}</p>
+          <p className="text-[12px] text-gray-500 mt-0.5 leading-relaxed">{tooltip}</p>
         )}
         {verifiedCount !== undefined && totalCount !== undefined && totalCount > 0 && (
           <div className="flex items-center gap-2 mt-1">
@@ -78,7 +78,7 @@ export default function TrustBadge({ level, verifiedCount, totalCount, sources, 
                 style={{ width: `${(verifiedCount / totalCount) * 100}%` }}
               />
             </div>
-            <span className={`text-[9px] font-mono ${config.color}`}>
+            <span className={`text-[12px] font-mono ${config.color}`}>
               {verifiedCount}/{totalCount}
             </span>
           </div>
@@ -86,7 +86,7 @@ export default function TrustBadge({ level, verifiedCount, totalCount, sources, 
         {sources && sources.length > 0 && !compact && (
           <div className="flex flex-wrap gap-1 mt-1.5">
             {sources.map((src, i) => (
-              <span key={i} className="text-[8px] px-1.5 py-0.5 bg-gray-900 border border-gray-700 text-gray-400 font-mono">
+              <span key={i} className="text-[11px] px-1.5 py-0.5 bg-gray-900 border border-gray-700 text-gray-400 font-mono">
                 {src}
               </span>
             ))}
@@ -100,7 +100,7 @@ export default function TrustBadge({ level, verifiedCount, totalCount, sources, 
                 href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 text-[8px] px-1 py-0.5 bg-[#00C2A8]/15 text-[#00C2A8] border border-[#00C2A8]/30 font-mono hover:bg-[#00C2A8]/25 transition-colors"
+                className="inline-flex items-center gap-0.5 text-[11px] px-1 py-0.5 bg-[#8b5cf6]/15 text-[#8b5cf6] border border-[#8b5cf6]/30 font-mono hover:bg-[#8b5cf6]/25 transition-colors"
               >
                 PMID:{pmid} <ExternalLink className="w-2 h-2" />
               </a>

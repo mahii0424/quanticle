@@ -6,12 +6,12 @@ import AIResponseRenderer, { FollowUpChips } from "./AIResponseRenderer";
 import MarkdownRenderer from "./MarkdownRenderer";
 import CitationStrip from "./CitationStrip";
 import TrustBadge from "./TrustBadge";
-import { 
-  X, Send, HelpCircle, Sparkles, Clock, Trash2, Download, Award, 
-  CheckCircle2, Volume2, VolumeX, FileText, Layers, Compass, 
-  BrainCircuit, RefreshCw, Play, Square, RotateCcw, Code, ListChecks, 
-  UserCheck, ShieldAlert, Cpu, Keyboard, ChevronRight, Zap, Atom, 
-  Lightbulb, BookOpen
+import {
+  X, Send, HelpCircle, Sparkles, Clock, Trash2, Download, Award,
+  CheckCircle2, Volume2, VolumeX, FileText, Layers, Compass,
+  BrainCircuit, RefreshCw, Play, Square, RotateCcw, Code, ListChecks,
+  UserCheck, ShieldAlert, Cpu, Keyboard, ChevronRight, Zap, Atom,
+  Lightbulb, BookOpen, BarChart2
 } from "lucide-react";
 
 interface HelixMascotProps {
@@ -517,7 +517,7 @@ export default function HelixMascot({ activeTab, activeProjectId }: HelixMascotP
             // Append alert to messages
             setMessages(m => [
               ...m, 
-              { role: "assistant", content: `⏱️ [LAB TIMER ALERT] Your assay "${timerPresetName || "Assay Incubation"}" has completed successfully!` }
+              { role: "assistant", content: `[LAB TIMER ALERT] Your assay "${timerPresetName || "Assay Incubation"}" has completed successfully!` }
             ]);
             return 0;
           }
@@ -573,13 +573,13 @@ export default function HelixMascot({ activeTab, activeProjectId }: HelixMascotP
         };
       default:
         return {
-          primary: "text-teal-400",
-          border: "border-teal-500/30",
-          borderActive: "border-teal-400",
-          bg: "bg-teal-950/15",
-          avatarColor: "text-teal-500",
-          avatarBg: "bg-teal-950/25",
-          btn: "bg-teal-500 hover:bg-teal-400 text-slate-950",
+          primary: "text-[#8b5cf6]",
+          border: "border-[#8b5cf6]/30",
+          borderActive: "border-[#8b5cf6]",
+          bg: "bg-[#322154]/15",
+          avatarColor: "text-[#8b5cf6]",
+          avatarBg: "bg-[#322154]/25",
+          btn: "bg-[#8b5cf6] hover:bg-[#8b5cf6] text-slate-950",
           pulse: "shadow-[0_0_12px_rgba(20,184,166,0.35)]",
           glowHex: "#14B8A6"
         };
@@ -593,7 +593,7 @@ export default function HelixMascot({ activeTab, activeProjectId }: HelixMascotP
     setCurrentStepIndex(0);
     
     setMessages([
-      { role: "assistant", content: `Hello! I am Helix, your AI guide. Ask me any question about the '${activeTab.toUpperCase()}' workspace.` }
+      { role: "assistant", content: `Hello! I am Helix, your AI guide. Ask me any question about the '${activeTab}' workspace.` }
     ]);
   }, [activeTab]);
 
@@ -903,11 +903,11 @@ export default function HelixMascot({ activeTab, activeProjectId }: HelixMascotP
   // Export Supplementary Report (Feature 12)
   const handleExportSupplementaryReport = () => {
     try {
-      const transcript = messages.map(m => `### ${m.role.toUpperCase()}:\n${m.content}\n`).join("\n");
+      const transcript = messages.map(m => `### ${m.role}:\n${m.content}\n`).join("\n");
       const reportMarkdown = `# Supplementary Academic Report: Helix Co-Pilot Log
 **Date**: ${new Date().toLocaleDateString()}
-**Workspace Active**: ${activeTab.toUpperCase()}
-**Persona Mode**: ${persona.toUpperCase()}
+**Workspace Active**: ${activeTab}
+**Persona Mode**: ${persona}
 
 ---
 
@@ -1031,13 +1031,13 @@ ${transcript}
       <style>{`.helix-spin { animation: helixSpin 8s linear infinite; } .helix-spin-fast { animation: helixSpin 0.8s linear infinite; }`}</style>
       <g className={spin ? 'helix-spin-fast' : 'helix-spin'}>
         {/* Strand 1 */}
-        <path d="M4 2 C4 2 8 6 12 10 C16 14 20 18 20 22" stroke="#00C2A8" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+        <path d="M4 2 C4 2 8 6 12 10 C16 14 20 18 20 22" stroke="#8b5cf6" strokeWidth="2.5" fill="none" strokeLinecap="round" />
         {/* Strand 2 */}
         <path d="M4 22 C4 22 8 18 12 14 C16 10 20 6 20 2" stroke="#14B8A6" strokeWidth="2.5" fill="none" strokeLinecap="round" opacity="0.7" />
         {/* Cross-links */}
-        <line x1="8" y1="6" x2="12" y2="10" stroke="#00C2A8" strokeWidth="1" opacity="0.5" />
+        <line x1="8" y1="6" x2="12" y2="10" stroke="#8b5cf6" strokeWidth="1" opacity="0.5" />
         <line x1="12" y1="10" x2="16" y2="14" stroke="#14B8A6" strokeWidth="1" opacity="0.5" />
-        <line x1="10" y1="12" x2="14" y2="16" stroke="#00C2A8" strokeWidth="1" opacity="0.5" />
+        <line x1="10" y1="12" x2="14" y2="16" stroke="#8b5cf6" strokeWidth="1" opacity="0.5" />
         <line x1="14" y1="8" x2="10" y2="12" stroke="#14B8A6" strokeWidth="1" opacity="0.5" />
       </g>
     </svg>
@@ -1067,21 +1067,21 @@ ${transcript}
       {introBubble && (
         <div
           style={{ position: 'fixed', bottom: '90px', right: '80px', zIndex: 9999, maxWidth: '260px' }}
-          className="bg-[#071420] border border-[#00C2A8] rounded-lg px-4 py-3 shadow-lg animate-fade-in"
+          className="bg-[#1f1634] border border-[#8b5cf6] rounded-lg px-4 py-3 shadow-lg animate-fade-in"
         >
-          <div className="text-[11px] text-[#00C2A8] font-mono font-bold mb-1">HELIX</div>
-          <p className="text-xs text-white leading-relaxed">{introBubble}</p>
+          <div className="text-[14px] text-[#8b5cf6] font-mono font-bold mb-1">Helix</div>
+          <p className="text-sm text-white leading-relaxed">{introBubble}</p>
           <button
             onClick={() => setIntroBubble(null)}
-            className="absolute top-2 right-2 text-gray-500 hover:text-white text-xs cursor-pointer"
-          >✕</button>
+            className="absolute top-2 right-2 text-gray-500 hover:text-white text-sm cursor-pointer"
+          ><X className="w-3 h-3" /></button>
           {/* Triangle pointer pointing down-right toward Helix button */}
           <div style={{
             position: 'absolute', bottom: '-8px', right: '16px',
             width: 0, height: 0,
             borderLeft: '8px solid transparent',
             borderRight: '8px solid transparent',
-            borderTop: '8px solid #00C2A8'
+            borderTop: '8px solid #8b5cf6'
           }} />
         </div>
       )}
@@ -1089,9 +1089,9 @@ ${transcript}
       {/* Proactive pop-up tooltip */}
       {showProactiveTip && !panelOpen && (
         <div className="fixed bottom-24 right-4 z-50 pointer-events-auto select-none">
-          <div className="bg-slate-950 border border-[#00C2A8]/40 px-4 py-2 rounded-lg shadow-xl flex items-center gap-2 helix-wiggle">
-            <Lightbulb className="w-4 h-4 text-[#C8963E]" />
-            <span className="text-xs text-slate-200 font-sans">{proactiveTipText}</span>
+          <div className="bg-slate-950 border border-[#8b5cf6]/40 px-4 py-2 rounded-lg shadow-xl flex items-center gap-2 helix-wiggle">
+            <Lightbulb className="w-4 h-4 text-[#a3e635]" />
+            <span className="text-sm text-slate-200 font-sans">{proactiveTipText}</span>
             <button
               onClick={(e) => { e.stopPropagation(); setShowProactiveTip(false); }}
               className="text-slate-500 hover:text-white ml-1 cursor-pointer"
@@ -1109,7 +1109,7 @@ ${transcript}
           style={bubbleStyle}
         >
           <div className="flex items-center justify-between border-b border-slate-850 pb-1.5 mb-2">
-            <span className={`text-[10px] font-mono font-bold tracking-wider uppercase ${skinStyles.primary}`}>
+            <span className={`text-[13px] font-mono font-bold tracking-wider ${skinStyles.primary}`}>
               Helix Co-Pilot ({currentStepIndex + 1}/{activeTourSteps.length})
             </span>
             <button 
@@ -1120,20 +1120,20 @@ ${transcript}
             </button>
           </div>
 
-          <p className="text-xs text-slate-300 leading-relaxed font-sans mb-3 font-medium">
+          <p className="text-sm text-slate-300 leading-relaxed font-sans mb-3 font-medium">
             {currentStep.text}
           </p>
 
           <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-850">
             <button 
               onClick={handleCompleteTour} 
-              className="text-[10px] text-slate-500 hover:text-slate-300 uppercase font-mono tracking-wider font-bold cursor-pointer"
+              className="text-[13px] text-slate-500 hover:text-slate-300 font-mono tracking-wider font-bold cursor-pointer"
             >
               Skip tour
             </button>
             <button
               onClick={handleNextStep}
-              className={`px-3 py-1 text-[10px] font-mono font-bold uppercase rounded cursor-pointer ${skinStyles.btn}`}
+              className={`px-3 py-1 text-[13px] font-mono font-bold rounded cursor-pointer ${skinStyles.btn}`}
             >
               {currentStepIndex === activeTourSteps.length - 1 ? "Finish" : "Next →"}
             </button>
@@ -1146,14 +1146,14 @@ ${transcript}
         <div className="fixed bottom-4 right-4 z-50 pointer-events-auto select-none flex flex-col items-center cursor-pointer" onClick={() => { setPanelOpen(true); setShowProactiveTip(false); setShowBadge(false); }}>
           {/* Badge dot */}
           {showBadge && (
-            <div style={{ borderRadius: '50%' }} className="absolute -top-1 -right-1 w-4 h-4 bg-[#00C2A8] flex items-center justify-center animate-pulse z-10">
-              <span className="text-[7px] font-bold text-slate-950">!</span>
+            <div style={{ borderRadius: '50%' }} className="absolute -top-1 -right-1 w-4 h-4 bg-[#8b5cf6] flex items-center justify-center animate-pulse z-10">
+              <span className="text-[10px] font-bold text-slate-950">!</span>
             </div>
           )}
           <div style={{ borderRadius: '50%' }} className={`w-14 h-14 border-2 bg-slate-950 flex items-center justify-center transition-all hover:scale-110 ${skinStyles.borderActive} shadow-[0_0_20px_rgba(0,194,168,0.4)] ${animationClass === 'animate-bounce duration-3000' ? 'helix-bounce-idle' : animationClass}`}>
             <DoubleHelixIcon size={32} spin={false} />
           </div>
-          <div className="absolute -top-9 px-2 py-1 bg-slate-950 border border-slate-800 text-slate-400 text-[9px] uppercase font-mono font-bold tracking-widest opacity-0 group-hover:opacity-100 transition-opacity rounded whitespace-nowrap group">
+          <div className="absolute -top-9 px-2 py-1 bg-slate-950 border border-slate-800 text-slate-400 text-[12px] font-mono font-bold tracking-widest opacity-0 group-hover:opacity-100 transition-opacity rounded whitespace-nowrap group">
             Ask Helix Co-Pilot
           </div>
         </div>
@@ -1170,11 +1170,11 @@ ${transcript}
             <div className="flex items-center gap-2">
               <DoubleHelixIcon size={28} spin={false} />
               <div>
-                <span className="text-xs font-mono font-bold text-slate-200 uppercase tracking-wider block flex items-center gap-1.5">
+                <span className="text-sm font-mono font-bold text-slate-200 tracking-wider block flex items-center gap-1.5">
                   Helix
-                  <span className="text-[8px] font-normal text-slate-500 lowercase not-italic">— {persona === 'guide' ? 'Guide' : persona === 'reviewer' ? 'Reviewer' : persona === 'statistician' ? 'Statistician' : persona === 'methodologist' ? 'Methodologist' : persona === 'writing_coach' ? 'Writing Coach' : 'Idea Generator'}</span>
+                  <span className="text-[11px] font-normal text-slate-500 lowercase not-italic">— {persona === 'guide' ? 'Guide' : persona === 'reviewer' ? 'Reviewer' : persona === 'statistician' ? 'Statistician' : persona === 'methodologist' ? 'Methodologist' : persona === 'writing_coach' ? 'Writing Coach' : 'Idea Generator'}</span>
                 </span>
-                <span className="text-[9px] font-mono text-slate-500 block">
+                <span className="text-[12px] font-mono text-slate-500 block">
                   Scientific Research Assistant
                 </span>
               </div>
@@ -1207,11 +1207,11 @@ ${transcript}
           {/* Persona Chips — Task 5 */}
           <div className="flex items-center gap-1.5 px-3 py-2 border-b border-[#1a1f3a] overflow-x-auto scrollbar-none">
   {[
-    { id: 'default', label: 'Helix', emoji: '🧬' },
-    { id: 'statistician', label: 'Stats', emoji: '📊' },
-    { id: 'methodologist', label: 'Methods', emoji: '🔬' },
-    { id: 'writing_coach', label: 'Writing', emoji: '✍️' },
-    { id: 'ideation', label: 'Ideas', emoji: '💡' },
+    { id: 'default', label: 'Helix', icon: Compass },
+    { id: 'statistician', label: 'Stats', icon: BarChart2 },
+    { id: 'methodologist', label: 'Methods', icon: ListChecks },
+    { id: 'writing_coach', label: 'Writing', icon: FileText },
+    { id: 'ideation', label: 'Ideas', icon: Lightbulb },
   ].map(p => (
     <button
       key={p.id}
@@ -1221,13 +1221,13 @@ ${transcript}
         playSynthesizedChime();
         setMessages(prev => [...prev, { role: "assistant", content: `Hi! I'm your ${p.label}. Ready to help with your research today.` }]);
       }}
-      className={`px-2.5 py-1 rounded-full text-[11px] font-mono whitespace-nowrap transition-all border cursor-pointer ${
+      className={`px-2.5 py-1 rounded-full text-[14px] font-mono whitespace-nowrap transition-all border cursor-pointer flex items-center gap-1 ${
         (persona === 'guide' && p.id === 'default') || persona === p.id
-          ? 'bg-[#00C2A8] text-black border-[#00C2A8] font-bold'
-          : 'bg-[#1a1f3a] text-gray-400 border-[#2a3050] hover:border-[#00C2A8] hover:text-[#00C2A8]'
+          ? 'bg-[#8b5cf6] text-black border-[#8b5cf6] font-bold'
+          : 'bg-[#1a1f3a] text-gray-400 border-[#2a3050] hover:border-[#8b5cf6] hover:text-[#8b5cf6]'
       }`}
     >
-      <span>{p.emoji}</span> {p.label}
+      <p.icon className="w-3 h-3" /> {p.label}
     </button>
   ))}
 </div>
@@ -1236,21 +1236,21 @@ ${transcript}
           <div className="flex bg-slate-900 border-b border-slate-850 p-1 gap-1">
             <button 
               onClick={() => setActiveSubTab("chat")}
-              className={`flex-1 py-1 text-[9px] font-mono font-bold uppercase rounded transition-all cursor-pointer text-center truncate ${activeSubTab === "chat" ? "bg-slate-850 text-white" : "text-slate-500 hover:text-slate-300"}`}
+              className={`flex-1 py-1 text-[12px] font-mono font-bold rounded transition-all cursor-pointer text-center truncate ${activeSubTab === "chat" ? "bg-slate-850 text-white" : "text-slate-500 hover:text-slate-300"}`}
             >
-              💬 Copilot
+              Copilot
             </button>
             <button 
               onClick={() => setActiveSubTab("timer")}
-              className={`flex-1 py-1 text-[9px] font-mono font-bold uppercase rounded transition-all cursor-pointer text-center truncate ${activeSubTab === "timer" ? "bg-slate-850 text-white" : "text-slate-500 hover:text-slate-300"}`}
+              className={`flex-1 py-1 text-[12px] font-mono font-bold rounded transition-all cursor-pointer text-center truncate ${activeSubTab === "timer" ? "bg-slate-850 text-white" : "text-slate-500 hover:text-slate-300"}`}
             >
-              ⏱️ Timer
+              Timer
             </button>
             <button 
               onClick={() => setActiveSubTab("checklist")}
-              className={`flex-1 py-1 text-[9px] font-mono font-bold uppercase rounded transition-all cursor-pointer text-center truncate ${activeSubTab === "checklist" ? "bg-slate-850 text-white" : "text-slate-500 hover:text-slate-300"}`}
+              className={`flex-1 py-1 text-[12px] font-mono font-bold rounded transition-all cursor-pointer text-center truncate ${activeSubTab === "checklist" ? "bg-slate-850 text-white" : "text-slate-500 hover:text-slate-300"}`}
             >
-              📋 Prep
+              Prep
             </button>
           </div>
 
@@ -1261,14 +1261,14 @@ ${transcript}
               
 
               {/* Chat messages */}
-              <div className="flex-1 p-3 overflow-y-auto flex flex-col gap-3 font-sans text-xs">
+              <div className="flex-1 p-3 overflow-y-auto flex flex-col gap-3 font-sans text-sm">
                 {socraticMode && (
-                  <div className="text-center text-[9px] text-amber-400 font-mono py-1 bg-amber-500/10 rounded">
-                    🧠 Socratic mode active — Helix will guide you with questions
+                  <div className="text-center text-[12px] text-amber-400 font-mono py-1 bg-amber-500/10 rounded">
+                    Socratic mode active — Helix will guide you with questions
                   </div>
                 )}                {conversationLoaded && messages.length > 1 && (
     <div className="text-center py-1">
-      <span className="text-[10px] text-gray-600 font-mono bg-[#1a1f3a] px-2 py-0.5 rounded">
+      <span className="text-[13px] text-gray-600 font-mono bg-[#1a1f3a] px-2 py-0.5 rounded">
         \u2191 Previous conversation \u00b7 /clear to reset
       </span>
     </div>
@@ -1284,7 +1284,7 @@ ${transcript}
                       </div>
                     )}
                     {msg.role === "user" ? (
-                      <div className={`p-2.5 rounded-lg bg-[#14B8A6]/10 border border-[#14B8A6]/20 text-teal-400`}>
+                      <div className={`p-2.5 rounded-lg bg-[#14B8A6]/10 border border-[#14B8A6]/20 text-[#8b5cf6]`}>
                         {msg.content}
                       </div>
                     ) : msg.structured ? (
@@ -1315,7 +1315,7 @@ ${transcript}
                       </div>
                     ) : (
                       <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-850 text-slate-200 space-y-2">
-                        <div className="text-slate-200 text-xs leading-relaxed"><MarkdownRenderer>{msg.content}</MarkdownRenderer></div>
+                        <div className="text-slate-200 text-sm leading-relaxed"><MarkdownRenderer>{msg.content}</MarkdownRenderer></div>
                         {/* TrustBadge — always shown for every AI response */}
                         <div className="mt-2">
                           <TrustBadge
@@ -1341,7 +1341,7 @@ ${transcript}
                 ))}
                 {chatLoading && (
                   <div className="flex gap-2 items-start max-w-[88%]">
-                    <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-teal-950/25">
+                    <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-[#322154]/25">
                       <DoubleHelixIcon size={20} spin={true} />
                     </div>
                     <div className="bg-slate-900 border border-slate-850 text-slate-400 p-2.5 rounded-lg animate-pulse flex items-center gap-1">
@@ -1354,12 +1354,12 @@ ${transcript}
               {/* Suggested Questions & Actions */}
               <div className="px-3 pb-2 flex flex-col gap-1 border-t border-slate-850/60 pt-2 bg-slate-950/80">
                 <div className="flex items-center justify-between">
-                  <span className="text-[9px] font-mono font-bold text-slate-500 uppercase tracking-widest">
+                  <span className="text-[12px] font-mono font-bold text-slate-500 tracking-widest">
                     Context Prompts ({activeQuestions.length})
                   </span>
                   <button 
                     onClick={handleExportSupplementaryReport}
-                    className="text-[9px] font-mono text-teal-400 hover:text-teal-300 flex items-center gap-1 cursor-pointer"
+                    className="text-[12px] font-mono text-[#8b5cf6] hover:text-[#c4b5fd] flex items-center gap-1 cursor-pointer"
                     title="Export academic transcript"
                   >
                     <Download className="w-3 h-3" /> Report
@@ -1371,7 +1371,7 @@ ${transcript}
                       key={idx}
                       onClick={() => askHelixAI(q)}
                       disabled={chatLoading}
-                      className="w-full text-left p-1 text-[10px] text-slate-300 hover:text-teal-400 bg-slate-900/50 border border-slate-850 hover:border-teal-500/20 font-sans truncate transition-colors cursor-pointer"
+                      className="w-full text-left p-1 text-[13px] text-slate-300 hover:text-[#8b5cf6] bg-slate-900/50 border border-slate-850 hover:border-[#8b5cf6]/20 font-sans truncate transition-colors cursor-pointer"
                     >
                       {q}
                     </button>
@@ -1396,12 +1396,12 @@ ${transcript}
                   onChange={(e) => setChatInput(e.target.value)}
                   placeholder="Ask Helix or try /timer, /translate..." 
                   disabled={chatLoading}
-                  className="flex-1 bg-slate-950 border border-slate-800 text-xs text-white px-2.5 py-1.5 focus:border-teal-500 focus:outline-none placeholder-slate-500 font-sans rounded"
+                  className="flex-1 bg-slate-950 border border-slate-800 text-sm text-white px-2.5 py-1.5 focus:border-[#8b5cf6] focus:outline-none placeholder-slate-500 font-sans rounded"
                 />
                 <button 
                   type="submit"
                   disabled={chatLoading || !chatInput.trim()}
-                  className={`p-1.5 bg-teal-500 text-slate-950 hover:bg-teal-400 transition-colors flex items-center justify-center disabled:opacity-40 cursor-pointer rounded ${skinStyles.btn}`}
+                  className={`p-1.5 bg-[#8b5cf6] text-slate-950 hover:bg-[#8b5cf6] transition-colors flex items-center justify-center disabled:opacity-40 cursor-pointer rounded ${skinStyles.btn}`}
                 >
                   <Send className="w-3.5 h-3.5" />
                 </button>
@@ -1413,14 +1413,14 @@ ${transcript}
 
           {/* SUBTAB 3: WET-LAB INCUBATION TIMER */}
           {activeSubTab === "timer" && (
-            <div className="flex-1 p-3 overflow-y-auto space-y-4 text-xs font-sans text-slate-300">
+            <div className="flex-1 p-3 overflow-y-auto space-y-4 text-sm font-sans text-slate-300">
               {/* Feature 2: Incubation Countdown Timer */}
               <div className="border border-slate-850 bg-slate-900/40 rounded-lg p-4 space-y-4 text-center">
-                <span className="font-mono text-[10px] font-bold text-teal-400 uppercase tracking-wider block flex items-center justify-center gap-1">
+                <span className="font-mono text-[13px] font-bold text-[#8b5cf6] tracking-wider block flex items-center justify-center gap-1">
                   <Clock className="w-3.5 h-3.5" /> Lab Incubation Countdown
                 </span>
 
-                <div className="font-mono text-3xl font-black text-white tracking-widest py-2 bg-slate-950 rounded border border-slate-900">
+                <div className="font-mono text-4xl font-black text-white tracking-widest py-2 bg-slate-950 rounded border border-slate-900">
                   {Math.floor(timerSeconds / 60).toString().padStart(2, "0")}:
                   {(timerSeconds % 60).toString().padStart(2, "0")}
                 </div>
@@ -1428,7 +1428,7 @@ ${transcript}
                 {totalTimerDuration > 0 && (
                   <div className="w-full bg-slate-900 h-1.5 rounded overflow-hidden">
                     <div 
-                      className="bg-teal-500 h-full transition-all duration-300"
+                      className="bg-[#8b5cf6] h-full transition-all duration-300"
                       style={{ width: `${(timerSeconds / totalTimerDuration) * 100}%` }}
                     />
                   </div>
@@ -1445,14 +1445,14 @@ ${transcript}
                         }
                       }}
                       disabled={timerSeconds === 0}
-                      className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-[10px] rounded flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                      className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-[13px] rounded flex items-center gap-1 cursor-pointer disabled:opacity-40"
                     >
                       <Play className="w-3.5 h-3.5" /> START
                     </button>
                   ) : (
                     <button
                       onClick={() => setTimerActive(false)}
-                      className="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white font-mono font-bold text-[10px] rounded flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white font-mono font-bold text-[13px] rounded flex items-center gap-1 cursor-pointer"
                     >
                       <Square className="w-3.5 h-3.5" /> PAUSE
                     </button>
@@ -1464,7 +1464,7 @@ ${transcript}
                       setTotalTimerDuration(0);
                       setTimerPresetName(null);
                     }}
-                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono font-bold text-[10px] rounded flex items-center gap-1 cursor-pointer"
+                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono font-bold text-[13px] rounded flex items-center gap-1 cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" /> RESET
                   </button>
@@ -1472,7 +1472,7 @@ ${transcript}
 
                 {/* Preset intervals */}
                 <div className="space-y-1 text-left">
-                  <span className="text-[9px] font-mono font-bold text-slate-500 uppercase tracking-widest block">Timer Presets</span>
+                  <span className="text-[12px] font-mono font-bold text-slate-500 tracking-widest block">Timer Presets</span>
                   <div className="grid grid-cols-2 gap-1.5">
                     {[
                       { name: "PCR Denature", secs: 30 },
@@ -1489,9 +1489,9 @@ ${transcript}
                           setTimerActive(false);
                           playSynthesizedChime();
                         }}
-                        className="p-1 bg-slate-950 hover:bg-slate-900 border border-slate-900 hover:border-slate-800 text-[9px] font-mono text-slate-300 truncate rounded transition-all text-left cursor-pointer"
+                        className="p-1 bg-slate-950 hover:bg-slate-900 border border-slate-900 hover:border-slate-800 text-[12px] font-mono text-slate-300 truncate rounded transition-all text-left cursor-pointer"
                       >
-                        ⏱️ {p.name} ({p.secs >= 60 ? `${p.secs / 60}m` : `${p.secs}s`})
+                        {p.name} ({p.secs >= 60 ? `${p.secs / 60}m` : `${p.secs}s`})
                       </button>
                     ))}
                   </div>
@@ -1500,17 +1500,17 @@ ${transcript}
 
               {/* Feature 11: Ambient Sound Synthesizer */}
               <div className="border border-slate-850 bg-slate-900/40 rounded-lg p-3 space-y-2">
-                <span className="font-mono text-[10px] font-bold text-teal-400 uppercase tracking-wider block flex items-center gap-1">
+                <span className="font-mono text-[13px] font-bold text-[#8b5cf6] tracking-wider block flex items-center gap-1">
                   <Volume2 className="w-3.5 h-3.5" /> Ambient Wet-Lab Noise Generator
                 </span>
-                <p className="text-[10px] text-slate-500">
+                <p className="text-[13px] text-slate-500">
                   Synthesize high-frequency steady sound matching clinical devices to boost lab concentration.
                 </p>
                 <div className="grid grid-cols-3 gap-1.5">
                   {[
-                    { id: "off", name: "🔈 OFF" },
-                    { id: "centrifuge", name: "🌀 Centrifuge" },
-                    { id: "flow", name: "💧 Fluid Flow" }
+                    { id: "off", name: "OFF" },
+                    { id: "centrifuge", name: "Centrifuge" },
+                    { id: "flow", name: "Fluid Flow" }
                   ].map(s => (
                     <button
                       key={s.id}
@@ -1518,7 +1518,7 @@ ${transcript}
                         setAmbientSound(s.id as any);
                         playSynthesizedChime();
                       }}
-                      className={`p-1.5 text-[9px] font-mono rounded cursor-pointer border transition-all text-center ${ambientSound === s.id ? "bg-teal-500/15 text-teal-400 border-teal-500/35 font-bold" : "bg-slate-950 border-slate-900 text-slate-400 hover:text-slate-200"}`}
+                      className={`p-1.5 text-[12px] font-mono rounded cursor-pointer border transition-all text-center ${ambientSound === s.id ? "bg-[#8b5cf6]/15 text-[#8b5cf6] border-[#8b5cf6]/35 font-bold" : "bg-slate-950 border-slate-900 text-slate-400 hover:text-slate-200"}`}
                     >
                       {s.name}
                     </button>
@@ -1526,14 +1526,14 @@ ${transcript}
                 </div>
                 {ambientSound !== "off" && (
                   <div className="flex items-center gap-2 pt-1.5">
-                    <span className="text-[8px] text-slate-500 uppercase font-mono">Volume ({volume}%)</span>
+                    <span className="text-[11px] text-slate-500 font-mono">Volume ({volume}%)</span>
                     <input 
                       type="range" 
                       min="0" 
                       max="100" 
                       value={volume}
                       onChange={(e) => setVolume(parseInt(e.target.value))}
-                      className="flex-1 accent-teal-500 cursor-pointer h-1 rounded"
+                      className="flex-1 accent-[#8b5cf6] cursor-pointer h-1 rounded"
                     />
                   </div>
                 )}
@@ -1545,27 +1545,27 @@ ${transcript}
 
           {/* SUBTAB 5: ACTIVE PAGE PREPARATION CHECKLIST */}
           {activeSubTab === "checklist" && (
-            <div className="flex-1 p-3 overflow-y-auto space-y-4 text-xs font-sans text-slate-300">
+            <div className="flex-1 p-3 overflow-y-auto space-y-4 text-sm font-sans text-slate-300">
               
               {/* Feature 4: Tab Preparation checklist */}
               <div className="border border-slate-850 bg-slate-900/40 rounded-lg p-3 space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="font-mono text-[10px] font-bold text-teal-400 uppercase tracking-wider block flex items-center gap-1">
+                  <span className="font-mono text-[13px] font-bold text-[#8b5cf6] tracking-wider block flex items-center gap-1">
                     <ListChecks className="w-3.5 h-3.5" /> Workspace Preparation Audit
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-amber-400">{prepScore}%</span>
+                  <span className="text-[13px] font-mono font-bold text-amber-400">{prepScore}%</span>
                 </div>
                 <div className="w-full bg-slate-900 h-1.5 rounded overflow-hidden">
                   <div className="bg-amber-400 h-full transition-all duration-300" style={{ width: `${prepScore}%` }} />
                 </div>
                 <div className="space-y-1.5">
                   {preparationChecklist.map((item, idx) => (
-                    <div key={idx} className="flex items-center justify-between text-[10px] bg-slate-950/60 p-1.5 rounded border border-slate-900">
+                    <div key={idx} className="flex items-center justify-between text-[13px] bg-slate-950/60 p-1.5 rounded border border-slate-900">
                       <span className="text-slate-300">{item.name}</span>
                       {item.done ? (
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                       ) : (
-                        <span className="text-[8px] text-slate-500 uppercase font-mono">Pending</span>
+                        <span className="text-[11px] text-slate-500 font-mono">Pending</span>
                       )}
                     </div>
                   ))}
@@ -1574,15 +1574,15 @@ ${transcript}
 
               {/* Feature 15: Shortcuts guide */}
               <div className="border border-slate-850 bg-slate-900/40 rounded-lg p-3 space-y-2">
-                <span className="font-mono text-[10px] font-bold text-teal-400 uppercase tracking-wider block flex items-center gap-1">
+                <span className="font-mono text-[13px] font-bold text-[#8b5cf6] tracking-wider block flex items-center gap-1">
                   <Keyboard className="w-3.5 h-3.5" /> Lab Shortcuts Cheat Sheet
                 </span>
-                <p className="text-[10px] text-slate-500">
+                <p className="text-[13px] text-slate-500">
                   Global active hotkeys to quickly toggle analysis metrics and rescue compromised experimental trials.
                 </p>
                 <div className="space-y-1">
                   {KEYBOARD_SHORTCUTS.map(k => (
-                    <div key={k.keys} className="flex justify-between items-center p-1.5 bg-slate-950 rounded border border-slate-900 text-[9px] font-mono">
+                    <div key={k.keys} className="flex justify-between items-center p-1.5 bg-slate-950 rounded border border-slate-900 text-[12px] font-mono">
                       <span className="text-amber-500">{k.keys}</span>
                       <span className="text-slate-400">{k.action}</span>
                     </div>
@@ -1592,15 +1592,15 @@ ${transcript}
 
               {/* Feature 13: Floating Animation state config */}
               <div className="border border-slate-850 bg-slate-900/40 rounded-lg p-3 space-y-2">
-                <span className="font-mono text-[10px] font-bold text-teal-400 uppercase tracking-wider block flex items-center gap-1">
+                <span className="font-mono text-[13px] font-bold text-[#8b5cf6] tracking-wider block flex items-center gap-1">
                   <Cpu className="w-3.5 h-3.5" /> Co-Pilot Idle Animation Behavior
                 </span>
                 <div className="grid grid-cols-2 gap-1.5">
                   {[
-                    { id: "float", name: "🛸 Float Loop" },
-                    { id: "orbit", name: "🌀 DNA Orbit" },
-                    { id: "pulse", name: "💓 Pulse Aura" },
-                    { id: "standby", name: "🛑 Standby" }
+                    { id: "float", name: "Float Loop" },
+                    { id: "orbit", name: "DNA Orbit" },
+                    { id: "pulse", name: "Pulse Aura" },
+                    { id: "standby", name: "Standby" }
                   ].map(a => (
                     <button
                       key={a.id}
@@ -1608,7 +1608,7 @@ ${transcript}
                         setAnimationMode(a.id as any);
                         playSynthesizedChime();
                       }}
-                      className={`p-1.5 text-[9px] font-mono rounded cursor-pointer border transition-all text-center ${animationMode === a.id ? "bg-teal-500/15 text-teal-400 border-teal-500/35 font-bold" : "bg-slate-950 border-slate-900 text-slate-400 hover:text-slate-200"}`}
+                      className={`p-1.5 text-[12px] font-mono rounded cursor-pointer border transition-all text-center ${animationMode === a.id ? "bg-[#8b5cf6]/15 text-[#8b5cf6] border-[#8b5cf6]/35 font-bold" : "bg-slate-950 border-slate-900 text-slate-400 hover:text-slate-200"}`}
                     >
                       {a.name}
                     </button>
@@ -1619,7 +1619,7 @@ ${transcript}
           )}
 
           {/* Simple Compact Footer */}
-          <div className="p-2 border-t border-slate-850 bg-slate-900/40 text-[9px] font-mono text-slate-500 flex justify-between items-center">
+          <div className="p-2 border-t border-slate-850 bg-slate-900/40 text-[12px] font-mono text-slate-500 flex justify-between items-center">
             <span>Core Node Online</span>
             <span>v4.11.0</span>
           </div>

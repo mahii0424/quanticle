@@ -79,7 +79,6 @@ export default function TroubleshootingMaterials() {
       if (result.data.structured) {
         setStructuredResponse(result.data.structured);
       }
-      window.dispatchEvent(new CustomEvent('quanticle-xp', { detail: { action: 'deep_research' } }));
     } catch (err: any) {
       console.error(err);
       setErrorStatus(err.message || "Failed to contact the online AI diagnostician. Please check your network connection or try again.");
@@ -110,27 +109,27 @@ export default function TroubleshootingMaterials() {
   return (
     <div className="space-y-6 text-left">
       <div className="p-6 bg-slate-900/50 border border-slate-800 rounded-xl">
-        <h2 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-          <ShieldAlert className="w-5 h-5 text-teal-400" />
+        <h2 className="text-2xl font-bold text-slate-100 flex items-center gap-2">
+          <ShieldAlert className="w-5 h-5 text-[#8b5cf6]" />
           Evidence-Based Lab Troubleshooting & Materials Diagnostician
         </h2>
-        <p className="text-slate-400 text-sm mt-1">
+        <p className="text-slate-400 text-base mt-1">
           Having assay failures in the physical lab? Enter custom technique and physical symptoms to auto-generate peer-reviewed solutions, root-cause analyses, and reagent control strategies based on classic scientific literature.
         </p>
       </div>
 
       {/* Preset Row */}
       <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col space-y-2 text-left">
-        <span className="text-[10px] font-mono text-slate-400 font-bold uppercase tracking-wider">Common Lab Disasters (Select to Auto-Fill):</span>
+        <span className="text-[13px] font-mono text-slate-400 font-bold tracking-wider">Common Lab Disasters (Select to Auto-Fill):</span>
         <div className="flex flex-wrap gap-2 text-left">
           {incidentPresets.map((p, idx) => (
             <button
               key={idx}
               onClick={() => applyPreset(p)}
-              className="px-3 py-1.5 bg-slate-950 hover:bg-slate-80/40 border border-slate-850 hover:border-teal-500/20 text-slate-300 font-medium rounded-lg text-xs cursor-pointer transition-all flex items-center gap-1.5"
+              className="px-3 py-1.5 bg-slate-950 hover:bg-slate-80/40 border border-slate-850 hover:border-[#8b5cf6]/20 text-slate-300 font-medium rounded-lg text-sm cursor-pointer transition-all flex items-center gap-1.5"
             >
-              <BadgeInfo className="w-3.5 h-3.5 text-teal-500" />
-              <span className="font-bold text-[10px] text-teal-400 font-mono uppercase mr-1">{p.badge}:</span>
+              <BadgeInfo className="w-3.5 h-3.5 text-[#8b5cf6]" />
+              <span className="font-bold text-[13px] text-[#8b5cf6] font-mono mr-1">{p.badge}:</span>
               <span className="truncate max-w-[240px]">{p.symptom}</span>
             </button>
           ))}
@@ -141,13 +140,13 @@ export default function TroubleshootingMaterials() {
         {/* Input Panel */}
         <div className="lg:col-span-5 space-y-4 bg-slate-900 border border-slate-800 rounded-xl p-5 h-fit text-left">
           <div className="pb-3 border-b border-slate-850 flex items-center gap-1.5">
-            <Search className="w-4 h-4 text-teal-500" />
-            <h3 className="font-semibold text-slate-200 text-sm">Diagnostic Parameters</h3>
+            <Search className="w-4 h-4 text-[#8b5cf6]" />
+            <h3 className="font-semibold text-slate-200 text-base">Diagnostic Parameters</h3>
           </div>
 
-          <div className="space-y-4 text-xs text-left">
+          <div className="space-y-4 text-sm text-left">
             <div>
-              <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">
+              <label className="block text-[13px] font-bold text-slate-400 mb-1">
                 Laboratory Technique / Protocol Type
               </label>
               <input
@@ -155,12 +154,12 @@ export default function TroubleshootingMaterials() {
                 value={technique}
                 onChange={(e) => setTechnique(e.target.value)}
                 placeholder="e.g. PCR, ELISA, Western Blot, HPLC, CRISPR transfection"
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-teal-500 text-xs text-left"
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#8b5cf6] text-sm text-left"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">
+              <label className="block text-[13px] font-bold text-slate-400 mb-1">
                 Observed Symptom / Error Pattern
               </label>
               <textarea
@@ -168,12 +167,12 @@ export default function TroubleshootingMaterials() {
                 onChange={(e) => setSymptom(e.target.value)}
                 placeholder="Describe exactly what failed. (e.g. Faint smears instead of sharp single band, high background absorbance noise, complete cell mortality)."
                 rows={3}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-teal-500 text-xs text-left"
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#8b5cf6] text-sm text-left"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">
+              <label className="block text-[13px] font-bold text-slate-400 mb-1">
                 Reaction Parameters & Reagent Details (Optional)
               </label>
               <textarea
@@ -181,14 +180,14 @@ export default function TroubleshootingMaterials() {
                 onChange={(e) => setDetails(e.target.value)}
                 placeholder="Provide buffer concentrations, pH levels, thermal program coordinates, primer sequence content, or active concentrations."
                 rows={3}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-teal-500 text-xs text-left"
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-[#8b5cf6] text-sm text-left"
               />
             </div>
 
             <button
               onClick={handleRunTrouble}
               disabled={loading}
-              className="w-full py-2.5 bg-teal-500 hover:bg-teal-400 disabled:opacity-40 text-slate-950 font-bold rounded-lg text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow"
+              className="w-full py-2.5 bg-[#8b5cf6] hover:bg-[#8b5cf6] disabled:opacity-40 text-slate-950 font-bold rounded-lg text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow"
             >
               {loading ? (
                 <>
@@ -205,7 +204,7 @@ export default function TroubleshootingMaterials() {
           </div>
 
           {errorStatus && (
-            <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg flex items-start gap-2.5 text-xs text-rose-300 mt-2 text-left">
+            <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg flex items-start gap-2.5 text-sm text-rose-300 mt-2 text-left">
               <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
               <p>{errorStatus}</p>
             </div>
@@ -217,14 +216,14 @@ export default function TroubleshootingMaterials() {
           {troubleMarkdown ? (
             <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl flex flex-col h-full min-h-[500px]">
               <div className="bg-slate-950 p-4 border-b border-slate-850 flex items-center justify-between">
-                <span className="text-[10px] uppercase font-mono tracking-wider font-extrabold text-teal-400 flex items-center gap-1.5">
+                <span className="text-[13px] font-mono tracking-wider font-extrabold text-[#8b5cf6] flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                   LITERATURE-GROUNDED DIAGNOSTIC REPORT
                 </span>
                 <div className="flex gap-2">
                   <button
                     onClick={handleCopy}
-                    className="p-1 px-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 rounded text-xs transition-colors cursor-pointer flex items-center gap-1"
+                    className="p-1 px-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 rounded text-sm transition-colors cursor-pointer flex items-center gap-1"
                     title="Copy to clipboard"
                   >
                     <Copy className="w-3.5 h-3.5" />
@@ -232,7 +231,7 @@ export default function TroubleshootingMaterials() {
                   </button>
                   <button
                     onClick={handleDownload}
-                    className="p-1 px-2.5 bg-slate-900 hover:bg-slate-850 border border-slate-800 text-teal-400 rounded text-xs transition-colors cursor-pointer flex items-center gap-1"
+                    className="p-1 px-2.5 bg-slate-900 hover:bg-slate-850 border border-slate-800 text-[#8b5cf6] rounded text-sm transition-colors cursor-pointer flex items-center gap-1"
                     title="Download Report File"
                   >
                     <Download className="w-3.5 h-3.5" />
@@ -240,7 +239,7 @@ export default function TroubleshootingMaterials() {
                   </button>
                 </div>
               </div>
-              <div className="p-6 overflow-y-auto leading-relaxed markdown-body text-slate-300 font-sans text-xs max-h-[550px] overflow-x-hidden text-left">
+              <div className="p-6 overflow-y-auto leading-relaxed markdown-body text-slate-300 font-sans text-sm max-h-[550px] overflow-x-hidden text-left">
                 {structuredResponse ? (
                   <AIResponseRenderer response={structuredResponse} />
                 ) : (
@@ -252,8 +251,8 @@ export default function TroubleshootingMaterials() {
           ) : (
             <div className="bg-slate-900/40 border border-dashed border-slate-800 h-full min-h-[500px] flex flex-col items-center justify-center p-8 text-center rounded-xl">
               <HelpCircle className="w-12 h-12 text-slate-700 mb-3" />
-              <h4 className="text-sm font-bold text-slate-400">Diagnostic Canvas Ready</h4>
-              <p className="text-slate-500 text-xs max-w-sm mt-1">
+              <h4 className="text-base font-bold text-slate-400">Diagnostic Canvas Ready</h4>
+              <p className="text-slate-500 text-sm max-w-sm mt-1">
                 Select one of the incident templates above inside the red-topped presets bar or input manual laboratory symptoms and hit 'Run Advanced AI Diagnosis' to view evidence-based literature guides.
               </p>
             </div>

@@ -47,53 +47,53 @@ export default function GuidedOverlay({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in select-none">
-      <div className="w-full max-w-lg bg-[#0C1F30] border border-[#1A3347] rounded-none shadow-2xl overflow-hidden p-6 text-left relative flex flex-col space-y-6">
+      <div className="w-full max-w-lg bg-[#322154] border border-[#322154] rounded-none shadow-2xl overflow-hidden p-6 text-left relative flex flex-col space-y-6">
         
         {/* Header with Custom Drawn SVG Icon */}
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-teal-500/10 border border-teal-500/20 text-teal-400 rounded-none w-14 h-14 flex items-center justify-center">
+          <div className="p-3 bg-[#8b5cf6]/10 border border-[#8b5cf6]/20 text-[#8b5cf6] rounded-none w-14 h-14 flex items-center justify-center">
             {iconSvg}
           </div>
           <div>
-            <span className="text-[10px] font-mono font-bold text-amber-500 uppercase tracking-widest block mb-0.5">
+            <span className="text-[13px] font-mono font-bold text-amber-500 tracking-widest block mb-0.5">
               NEW TOOL PROTOCOL
             </span>
-            <h2 className="text-xl font-display font-bold text-slate-100 uppercase tracking-tight">
+            <h2 className="text-2xl font-display font-bold text-slate-100 tracking-tight">
               {title}
             </h2>
           </div>
         </div>
 
         {/* Dynamic Tool Overview Description */}
-        <p className="text-sm font-serif italic text-slate-300 leading-relaxed">
+        <p className="text-base font-serif italic text-slate-300 leading-relaxed">
           {description}
         </p>
 
         {/* 3 Step How It Works Map */}
         <div className="space-y-3.5 pt-2">
-          <h3 className="text-[10px] uppercase font-mono font-black text-amber-500 tracking-wider">
+          <h3 className="text-[13px] font-mono font-black text-amber-500 tracking-wider">
             Operational Roadmap (3 Steps)
           </h3>
           <div className="space-y-2.5">
             {steps.slice(0, 3).map((stepText, idx) => (
               <div key={idx} className="flex items-start gap-3">
-                <span className="w-5 h-5 rounded-full bg-amber-550 flex items-center justify-center font-mono text-[10px] font-bold text-slate-950 flex-shrink-0 border border-amber-400/40">
+                <span className="w-5 h-5 rounded-full bg-amber-550 flex items-center justify-center font-mono text-[13px] font-bold text-slate-950 flex-shrink-0 border border-amber-400/40">
                   {idx + 1}
                 </span>
-                <p className="text-xs text-slate-300 leading-relaxed font-sans">{stepText}</p>
+                <p className="text-sm text-slate-300 leading-relaxed font-sans">{stepText}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Form Controls Footer */}
-        <div className="pt-4 border-t border-[#1A3347] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <label className="flex items-center gap-2 cursor-pointer group text-xs text-slate-400 hover:text-slate-250 select-none">
+        <div className="pt-4 border-t border-[#322154] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <label className="flex items-center gap-2 cursor-pointer group text-sm text-slate-400 hover:text-slate-250 select-none">
             <input
               type="checkbox"
               checked={dontShowAgain}
               onChange={(e) => setDontShowAgain(e.target.checked)}
-              className="accent-teal-555 rounded-none outline-none border-[#1A3347] bg-slate-900 cursor-pointer"
+              className="accent-[#8b5cf6] rounded-none outline-none border-[#322154] bg-slate-900 cursor-pointer"
             />
             <span>Skip this welcome guide next time</span>
           </label>
@@ -102,7 +102,7 @@ export default function GuidedOverlay({
             <button
               onClick={handleStartOnOwn}
               type="button"
-              className="w-full sm:w-auto px-5 py-2 bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-mono font-bold uppercase tracking-wider cursor-pointer transition-colors shadow-lg"
+              className="w-full sm:w-auto px-5 py-2 bg-[#8b5cf6] hover:bg-[#8b5cf6] text-slate-950 text-sm font-mono font-bold tracking-wider cursor-pointer transition-colors shadow-lg"
             >
               Start Using Tool
             </button>

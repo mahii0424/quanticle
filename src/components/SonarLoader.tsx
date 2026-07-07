@@ -22,9 +22,9 @@ export default function SonarLoader({ message = "AI sonar scanning marine databa
       </div>
 
       <div className="space-y-1.5 max-w-sm">
-        <p className="text-[10px] text-nt-brass font-bold uppercase tracking-widest font-mono">Pressure System Active</p>
-        <p className="text-xs text-nt-text font-medium leading-relaxed">{message}</p>
-        <span className="text-[9px] text-nt-text-muted font-mono bg-nt-bg px-2 py-0.5 border border-nt-border inline-block uppercase">
+        <p className="text-[13px] text-nt-brass font-bold tracking-widest font-mono">Pressure System Active</p>
+        <p className="text-sm text-nt-text font-medium leading-relaxed">{message}</p>
+        <span className="text-[12px] text-nt-text-muted font-mono bg-nt-bg px-2 py-0.5 border border-nt-border inline-block ">
           Transmission Port 3000
         </span>
       </div>

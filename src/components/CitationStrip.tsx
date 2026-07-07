@@ -19,8 +19,8 @@ export default function CitationStrip({ citations, compact = false }: Props) {
 
   return (
     <div className={`border-t border-[#2a3050] ${compact ? 'mt-2 pt-2' : 'mt-4 pt-3'}`}>
-      <p className="text-[10px] font-mono text-gray-500 uppercase tracking-widest mb-1.5">
-        📚 Sources ({citations.length})
+      <p className="text-[13px] font-mono text-gray-500 tracking-widest mb-1.5">
+        Sources ({citations.length})
       </p>
       <div className="flex flex-col gap-1">
         {citations.map((c) => (
@@ -29,9 +29,9 @@ export default function CitationStrip({ citations, compact = false }: Props) {
             href={c.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-start gap-2 text-xs text-gray-400 hover:text-[#00C2A8] transition-colors"
+            className="group flex items-start gap-2 text-sm text-gray-400 hover:text-[#8b5cf6] transition-colors"
           >
-            <span className="font-mono bg-[#00C2A8]/15 text-[#00C2A8] text-[10px] px-1.5 py-0.5 rounded shrink-0 mt-0.5">
+            <span className="font-mono bg-[#8b5cf6]/15 text-[#8b5cf6] text-[13px] px-1.5 py-0.5 rounded shrink-0 mt-0.5">
               PMID:{c.pmid}
             </span>
             <span className="leading-snug group-hover:underline line-clamp-2">
@@ -65,7 +65,7 @@ export function renderInlineCitationText(text: string): React.ReactNode[] {
           href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-0.5 bg-[#00C2A8]/15 text-[#00C2A8] text-[10px] font-mono px-1 py-0.5 rounded hover:bg-[#00C2A8]/30 transition-colors mx-0.5"
+          className="inline-flex items-center gap-0.5 bg-[#8b5cf6]/15 text-[#8b5cf6] text-[13px] font-mono px-1 py-0.5 rounded hover:bg-[#8b5cf6]/30 transition-colors mx-0.5"
         >
           PMID:{pmid} ↗
         </a>

@@ -100,7 +100,6 @@ export default function CommandPalette({ isOpen, onClose, onNavigate }: CommandP
     { id: 'action-synthesis', type: 'action', title: 'Find research gaps', subtitle: 'Synthesize your papers', action: () => { onNavigate('synthesis'); onClose(); } },
     { id: 'action-manuscript', type: 'action', title: 'Draft a manuscript', subtitle: 'Generate paper from logs', action: () => { onNavigate('manuscript'); onClose(); } },
     { id: 'action-export', type: 'action', title: 'Export research data', subtitle: 'Download manuscripts, protocols, papers', action: () => { onNavigate('export'); onClose(); } },
-    { id: 'action-achievements', type: 'action', title: 'View achievements', subtitle: 'Track your badges and XP', action: () => { onNavigate('achievements'); onClose(); } },
   ];
   const [apiResults, setApiResults] = useState<any[]>([]);
   const [apiSearchLoading, setApiSearchLoading] = useState(false);
@@ -216,9 +215,9 @@ export default function CommandPalette({ isOpen, onClose, onNavigate }: CommandP
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
       
       {/* Modal */}
-      <div className="relative w-full max-w-2xl bg-[#0A1628] border border-[#1A3347] rounded-2xl shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-2xl bg-[#0A1628] border border-[#322154] rounded-2xl shadow-2xl overflow-hidden">
         {/* Search Input */}
-        <div className="flex items-center gap-3 px-4 py-4 border-b border-[#1A3347]">
+        <div className="flex items-center gap-3 px-4 py-4 border-b border-[#322154]">
           <Search className="w-5 h-5 text-slate-400" />
           <input
             ref={inputRef}
@@ -227,29 +226,29 @@ export default function CommandPalette({ isOpen, onClose, onNavigate }: CommandP
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Search projects, papers, logs..."
-            className="flex-1 bg-transparent text-white placeholder-slate-500 focus:outline-none text-sm"
+            className="flex-1 bg-transparent text-white placeholder-slate-500 focus:outline-none text-base"
           />
-          <kbd className="px-2 py-1 bg-[#1A3347] text-slate-400 text-xs rounded font-mono">ESC</kbd>
+          <kbd className="px-2 py-1 bg-[#322154] text-slate-400 text-sm rounded font-mono">ESC</kbd>
         </div>
 
         {/* Results */}
         <div className="max-h-96 overflow-y-auto">
           {loading || apiSearchLoading ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className="w-6 h-6 text-teal-500 animate-spin" />
+              <Loader2 className="w-6 h-6 text-[#8b5cf6] animate-spin" />
             </div>
           ) : query.trim() === "" ? (
             <div className="py-2">
-              <div className="px-4 py-2 text-[9px] font-mono font-bold text-slate-500 uppercase tracking-widest">Quick Actions</div>
+              <div className="px-4 py-2 text-[12px] font-mono font-bold text-slate-500 tracking-widest">Quick Actions</div>
               {QUICK_ACTIONS.map((action, i) => (
                 <button key={action.id} onClick={action.action}
-                  className={'w-full flex items-center gap-3 px-4 py-3 text-left transition-colors ' + (i === selectedIndex ? 'bg-teal-500/10' : 'hover:bg-[#1A3347]/50')}>
-                  <div className="p-2 bg-teal-500/10 rounded-lg text-teal-400">
+                  className={'w-full flex items-center gap-3 px-4 py-3 text-left transition-colors ' + (i === selectedIndex ? 'bg-[#8b5cf6]/10' : 'hover:bg-[#322154]/50')}>
+                  <div className="p-2 bg-[#8b5cf6]/10 rounded-lg text-[#8b5cf6]">
                     <Brain className="w-4 h-4" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-white text-sm font-medium truncate">{action.title}</p>
-                    {action.subtitle && <p className="text-slate-400 text-xs truncate">{action.subtitle}</p>}
+                    <p className="text-white text-base font-medium truncate">{action.title}</p>
+                    {action.subtitle && <p className="text-slate-400 text-sm truncate">{action.subtitle}</p>}
                   </div>
                   <ChevronRight className="w-4 h-4 text-slate-500 flex-shrink-0" />
                 </button>
@@ -257,8 +256,8 @@ export default function CommandPalette({ isOpen, onClose, onNavigate }: CommandP
             </div>
           ) : results.length === 0 ? (
             <div className="py-12 text-center">
-              <p className="text-slate-400 text-sm">No results for &quot;{query}&quot;</p>
-              <p className="text-slate-500 text-xs mt-2">Try a broader search term</p>
+              <p className="text-slate-400 text-base">No results for &quot;{query}&quot;</p>
+              <p className="text-slate-500 text-sm mt-2">Try a broader search term</p>
             </div>
           ) : (
             <div className="py-2">
@@ -266,14 +265,14 @@ export default function CommandPalette({ isOpen, onClose, onNavigate }: CommandP
                 <button
                   key={result.id}
                   onClick={result.action}
-                  className={'w-full flex items-center gap-3 px-4 py-3 text-left transition-colors ' + (index === selectedIndex ? 'bg-teal-500/10' : 'hover:bg-[#1A3347]/50')}>
-                  <div className="p-2 bg-teal-500/10 rounded-lg text-teal-400">
+                  className={'w-full flex items-center gap-3 px-4 py-3 text-left transition-colors ' + (index === selectedIndex ? 'bg-[#8b5cf6]/10' : 'hover:bg-[#322154]/50')}>
+                  <div className="p-2 bg-[#8b5cf6]/10 rounded-lg text-[#8b5cf6]">
                     {result.icon}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-white text-sm font-medium truncate">{result.title}</p>
+                    <p className="text-white text-base font-medium truncate">{result.title}</p>
                     {result.subtitle && (
-                      <p className="text-slate-400 text-xs truncate">{result.subtitle}</p>
+                      <p className="text-slate-400 text-sm truncate">{result.subtitle}</p>
                     )}
                   </div>
                   <ChevronRight className="w-4 h-4 text-slate-500 flex-shrink-0" />
@@ -282,16 +281,16 @@ export default function CommandPalette({ isOpen, onClose, onNavigate }: CommandP
             </div>
           )}
         </div>{/* Footer */}
-        <div className="px-4 py-2 border-t border-[#1A3347] flex items-center justify-between text-xs text-slate-500">
+        <div className="px-4 py-2 border-t border-[#322154] flex items-center justify-between text-sm text-slate-500">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-[#1A3347] rounded font-mono">↑↓</kbd> Navigate
+              <kbd className="px-1.5 py-0.5 bg-[#322154] rounded font-mono">↑↓</kbd> Navigate
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-[#1A3347] rounded font-mono">↵</kbd> Select
+              <kbd className="px-1.5 py-0.5 bg-[#322154] rounded font-mono">↵</kbd> Select
             </span>
           </div>
-          <span className="font-mono">QUANTICLE SEARCH</span>
+          <span className="font-mono">Quanticle Search</span>
         </div>
       </div>
     </div>

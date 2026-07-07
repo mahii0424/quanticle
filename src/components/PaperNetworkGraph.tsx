@@ -23,7 +23,7 @@ interface PaperNetworkGraphProps {
   onSelectPaper?: (paperId: string) => void;
 }
 
-const NODE_COLORS = ['#00C2A8', '#7C3AED', '#EA580C', '#0EA5E9', '#D97706', '#10B981'];
+const NODE_COLORS = ['#8b5cf6', '#7C3AED', '#EA580C', '#0EA5E9', '#D97706', '#10B981'];
 
 export default function PaperNetworkGraph({ accessToken, onSelectPaper }: PaperNetworkGraphProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -192,18 +192,18 @@ export default function PaperNetworkGraph({ accessToken, onSelectPaper }: PaperN
     <div className="relative bg-[#0a0e27] border border-[#2a3050] rounded-xl overflow-hidden">
       <div className="flex items-center justify-between px-4 py-2 border-b border-[#2a3050]">
         <div className="flex items-center gap-2">
-          <Network className="w-4 h-4 text-[#00C2A8]" />
-          <span className="text-xs font-bold text-white uppercase tracking-wider">Paper Network</span>
-          <span className="text-[10px] text-gray-500 font-mono">{nodes.length} papers · {edges.length} connections</span>
+          <Network className="w-4 h-4 text-[#8b5cf6]" />
+          <span className="text-sm font-bold text-white tracking-wider">Paper Network</span>
+          <span className="text-[13px] text-gray-500 font-mono">{nodes.length} papers · {edges.length} connections</span>
         </div>
-        <button onClick={fetchNetwork} className="text-gray-400 hover:text-[#00C2A8] transition-colors">
+        <button onClick={fetchNetwork} className="text-gray-400 hover:text-[#8b5cf6] transition-colors">
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
         </button>
       </div>
       {message ? (
-        <div className="flex items-center justify-center h-48 text-xs text-gray-500">{message}</div>
+        <div className="flex items-center justify-center h-48 text-sm text-gray-500">{message}</div>
       ) : loading ? (
-        <div className="flex items-center justify-center h-48 text-xs text-gray-500 animate-pulse">Building network...</div>
+        <div className="flex items-center justify-center h-48 text-sm text-gray-500 animate-pulse">Building network...</div>
       ) : (
         <div className="relative">
           <canvas
@@ -216,12 +216,12 @@ export default function PaperNetworkGraph({ accessToken, onSelectPaper }: PaperN
           />
           {hoveredNode && (
             <div className="absolute top-2 left-2 bg-[#1a1f3a] border border-[#2a3050] rounded-lg p-2.5 max-w-[220px] pointer-events-none">
-              <p className="text-xs font-bold text-white line-clamp-2">{hoveredNode.title}</p>
-              <p className="text-[10px] text-gray-400 mt-0.5">{hoveredNode.authors?.split(',')[0]} et al. · {hoveredNode.year}</p>
+              <p className="text-sm font-bold text-white line-clamp-2">{hoveredNode.title}</p>
+              <p className="text-[13px] text-gray-400 mt-0.5">{hoveredNode.authors?.split(',')[0]} et al. · {hoveredNode.year}</p>
               {hoveredNode.keywords?.length > 0 && (
-                <p className="text-[10px] text-[#00C2A8] mt-1">{hoveredNode.keywords.slice(0, 5).join(', ')}</p>
+                <p className="text-[13px] text-[#8b5cf6] mt-1">{hoveredNode.keywords.slice(0, 5).join(', ')}</p>
               )}
-              <p className="text-[10px] text-gray-500 mt-1">Click to view paper →</p>
+              <p className="text-[13px] text-gray-500 mt-1">Click to view paper →</p>
             </div>
           )}
         </div>

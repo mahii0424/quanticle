@@ -134,26 +134,26 @@ export default function OnboardingGuide({ onComplete, onClose }: OnboardingGuide
     <div className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-slate-950/80 backdrop-blur-md animate-fade-in font-sans">
       
       {/* Container */}
-      <div className="w-full max-w-lg bg-[#071420] border-2 border-[#1A3347] text-[#E8F4F8] p-7 space-y-6 relative flex flex-col justify-between shadow-2xl">
+      <div className="w-full max-w-lg bg-[#1f1634] border-2 border-[#322154] text-[#c4b5fd] p-7 space-y-6 relative flex flex-col justify-between shadow-2xl">
         
         {/* Decorative corner brackets or pings */}
-        <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#00C2A8]" />
-        <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#00C2A8]" />
-        <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#00C2A8]" />
-        <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#00C2A8]" />
+        <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#8b5cf6]" />
+        <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#8b5cf6]" />
+        <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#8b5cf6]" />
+        <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#8b5cf6]" />
 
         {/* Header indicator */}
-        <div className="flex items-center justify-between border-b border-[#1A3347] pb-3">
+        <div className="flex items-center justify-between border-b border-[#322154] pb-3">
           <div className="flex items-center gap-2">
-            <Compass className="w-5 h-5 text-[#00C2A8] animate-spin-slow" />
-            <span className="text-[10px] font-black uppercase tracking-widest font-mono text-[#00C2A8]">
+            <Compass className="w-5 h-5 text-[#8b5cf6] animate-spin-slow" />
+            <span className="text-[13px] font-black tracking-widest font-mono text-[#8b5cf6]">
               Nautilus Onboarding · Step {step} of 3
             </span>
           </div>
           <button 
             type="button" 
             onClick={onClose}
-            className="text-[#7BA3B8] hover:text-[#00C2A8] p-1 cursor-pointer"
+            className="text-[#8b5cf6] hover:text-[#8b5cf6] p-1 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -164,10 +164,10 @@ export default function OnboardingGuide({ onComplete, onClose }: OnboardingGuide
           
           {step === 1 && (
             <div className="space-y-4 animate-fade-in text-left">
-              <h3 className="text-sm font-bold font-display tracking-tight text-[#E8F4F8]">
+              <h3 className="text-base font-bold font-display tracking-tight text-[#c4b5fd]">
                 What scientific discipline defines your active investigation?
               </h3>
-              <p className="text-xs text-[#7BA3B8] leading-relaxed">
+              <p className="text-sm text-[#8b5cf6] leading-relaxed">
                 This configures the pre-settings inside the simulation dials and the context loaded by the AI Research Mentor.
               </p>
               
@@ -178,12 +178,12 @@ export default function OnboardingGuide({ onComplete, onClose }: OnboardingGuide
                     onClick={() => setDiscipline(d.value)}
                     className={`w-full text-left p-3.5 border transition-all cursor-pointer block ${
                       discipline === d.value
-                        ? "bg-[#00C2A8]/10 border-[#00C2A8] text-white"
-                        : "bg-[#0C1F30]/40 border-[#1A3347] text-[#7BA3B8] hover:border-[#4A9EBF]"
+                        ? "bg-[#8b5cf6]/10 border-[#8b5cf6] text-white"
+                        : "bg-[#322154]/40 border-[#322154] text-[#8b5cf6] hover:border-[#c4b5fd]"
                     }`}
                   >
-                    <div className="font-bold text-xs font-display">{d.name}</div>
-                    <div className="text-[10px] mt-1 opacity-85 font-sans leading-tight">{d.desc}</div>
+                    <div className="font-bold text-sm font-display">{d.name}</div>
+                    <div className="text-[13px] mt-1 opacity-85 font-sans leading-tight">{d.desc}</div>
                   </button>
                 ))}
               </div>
@@ -192,10 +192,10 @@ export default function OnboardingGuide({ onComplete, onClose }: OnboardingGuide
 
           {step === 2 && (
             <div className="space-y-4 animate-fade-in text-left">
-              <h3 className="text-sm font-bold font-display tracking-tight text-[#E8F4F8]">
+              <h3 className="text-base font-bold font-display tracking-tight text-[#c4b5fd]">
                 How would you self-rank your current research experience?
               </h3>
-              <p className="text-xs text-[#7BA3B8] leading-relaxed">
+              <p className="text-sm text-[#8b5cf6] leading-relaxed">
                 We calibrate mathematical notations, error margins, and explanation vocabularies according to your comfort.
               </p>
 
@@ -206,12 +206,12 @@ export default function OnboardingGuide({ onComplete, onClose }: OnboardingGuide
                     onClick={() => setExperience(lvl.value)}
                     className={`w-full text-left p-3.5 border transition-all cursor-pointer block ${
                       experience === lvl.value
-                        ? "bg-[#00C2A8]/10 border-[#00C2A8] text-white"
-                        : "bg-[#0C1F30]/40 border-[#1A3347] text-[#7BA3B8] hover:border-[#4A9EBF]"
+                        ? "bg-[#8b5cf6]/10 border-[#8b5cf6] text-white"
+                        : "bg-[#322154]/40 border-[#322154] text-[#8b5cf6] hover:border-[#c4b5fd]"
                     }`}
                   >
-                    <div className="font-bold text-xs font-display">{lvl.label}</div>
-                    <div className="text-[10px] mt-1 opacity-85 font-sans leading-tight">{lvl.desc}</div>
+                    <div className="font-bold text-sm font-display">{lvl.label}</div>
+                    <div className="text-[13px] mt-1 opacity-85 font-sans leading-tight">{lvl.desc}</div>
                   </button>
                 ))}
               </div>
@@ -220,10 +220,10 @@ export default function OnboardingGuide({ onComplete, onClose }: OnboardingGuide
 
           {step === 3 && (
             <div className="space-y-4 animate-fade-in text-left">
-              <h3 className="text-sm font-bold font-display tracking-tight text-[#E8F4F8]">
+              <h3 className="text-base font-bold font-display tracking-tight text-[#c4b5fd]">
                 What is your immediate, primary research objective?
               </h3>
-              <p className="text-xs text-[#7BA3B8] leading-relaxed">
+              <p className="text-sm text-[#8b5cf6] leading-relaxed">
                 We organize your workflow path to directly deliver outcomes for literature screening, protocols, or CSV datasets.
               </p>
 
@@ -234,12 +234,12 @@ export default function OnboardingGuide({ onComplete, onClose }: OnboardingGuide
                     onClick={() => setStage(stg.value)}
                     className={`w-full text-left p-3.5 border transition-all cursor-pointer block ${
                       stage === stg.value
-                        ? "bg-[#00C2A8]/10 border-[#00C2A8] text-white"
-                        : "bg-[#0C1F30]/40 border-[#1A3347] text-[#7BA3B8] hover:border-[#4A9EBF]"
+                        ? "bg-[#8b5cf6]/10 border-[#8b5cf6] text-white"
+                        : "bg-[#322154]/40 border-[#322154] text-[#8b5cf6] hover:border-[#c4b5fd]"
                     }`}
                   >
-                    <div className="font-bold text-xs font-display">{stg.label}</div>
-                    <div className="text-[10px] mt-1 opacity-85 font-sans leading-tight">{stg.desc}</div>
+                    <div className="font-bold text-sm font-display">{stg.label}</div>
+                    <div className="text-[13px] mt-1 opacity-85 font-sans leading-tight">{stg.desc}</div>
                   </button>
                 ))}
               </div>
@@ -249,11 +249,11 @@ export default function OnboardingGuide({ onComplete, onClose }: OnboardingGuide
         </div>
 
         {/* Footer controls */}
-        <div className="border-t border-[#1A3347] pt-4 flex justify-between items-center bg-[#071420]">
-          <span className="text-[9px] text-[#3D6478] font-mono">CALIBRATION CAPABILITY ACTIVE</span>
+        <div className="border-t border-[#322154] pt-4 flex justify-between items-center bg-[#1f1634]">
+          <span className="text-[12px] text-[rgba(196,181,253,0.5)] font-mono">Calibration Capability Active</span>
           <button
             onClick={nextStep}
-            className="px-5 py-2.5 bg-[#00C2A8] text-[#020B12] font-black text-xs uppercase tracking-wider hover:bg-[#00C2A8]/80 cursor-pointer flex items-center gap-1.5 focus:outline-none"
+            className="px-5 py-2.5 bg-[#8b5cf6] text-[#0a080f] font-black text-sm tracking-wider hover:bg-[#8b5cf6]/80 cursor-pointer flex items-center gap-1.5 focus:outline-none"
           >
             {step === 3 ? "Compile Blueprint" : "Next Protocol"} <ArrowRight className="w-3.5 h-3.5" />
           </button>
